@@ -1,0 +1,553 @@
+{
+ "inputs_verified": true,
+ "tables": {
+  "II": {
+   "Rango": {
+    "total": {
+     "proved": 3325,
+     "n": 10396,
+     "pct": 32.0
+    },
+    "by_project": {
+     "compcert": [
+      1977,
+      6091
+     ],
+     "fourcolor": [
+      212,
+      1341
+     ],
+     "math-classes": [
+      303,
+      763
+     ],
+     "buchberger": [
+      180,
+      658
+     ],
+     "reglang": [
+      42,
+      318
+     ],
+     "poltac": [
+      216,
+      259
+     ],
+     "huffman": [
+      82,
+      256
+     ],
+     "zfc": [
+      75,
+      207
+     ],
+     "zorns-lemma": [
+      51,
+      175
+     ],
+     "ext-lib": [
+      105,
+      165
+     ],
+     "dblib": [
+      74,
+      138
+     ],
+     "hoare-tut": [
+      8,
+      25
+     ]
+    }
+   },
+   "Tactician": {
+    "total": {
+     "proved": 2575,
+     "n": 10396,
+     "pct": 24.8
+    },
+    "by_project": {
+     "compcert": [
+      1427,
+      6091
+     ],
+     "fourcolor": [
+      155,
+      1341
+     ],
+     "math-classes": [
+      242,
+      763
+     ],
+     "buchberger": [
+      150,
+      658
+     ],
+     "reglang": [
+      38,
+      318
+     ],
+     "poltac": [
+      216,
+      259
+     ],
+     "huffman": [
+      57,
+      256
+     ],
+     "zfc": [
+      78,
+      207
+     ],
+     "zorns-lemma": [
+      36,
+      175
+     ],
+     "ext-lib": [
+      102,
+      165
+     ],
+     "dblib": [
+      67,
+      138
+     ],
+     "hoare-tut": [
+      7,
+      25
+     ]
+    }
+   },
+   "Proverbot": {
+    "total": {
+     "proved": 2007,
+     "n": 10396,
+     "pct": 19.3
+    },
+    "by_project": {
+     "compcert": [
+      1308,
+      6091
+     ],
+     "fourcolor": [
+      133,
+      1341
+     ],
+     "math-classes": [
+      98,
+      763
+     ],
+     "buchberger": [
+      103,
+      658
+     ],
+     "reglang": [
+      29,
+      318
+     ],
+     "poltac": [
+      140,
+      259
+     ],
+     "huffman": [
+      47,
+      256
+     ],
+     "zfc": [
+      37,
+      207
+     ],
+     "zorns-lemma": [
+      22,
+      175
+     ],
+     "ext-lib": [
+      32,
+      165
+     ],
+     "dblib": [
+      51,
+      138
+     ],
+     "hoare-tut": [
+      7,
+      25
+     ]
+    }
+   },
+   "Rango + Tactician": {
+    "proved": 3866,
+    "n": 10396,
+    "pct": 37.2
+   },
+   "Rango + Proverbot": {
+    "proved": 3724,
+    "n": 10396,
+    "pct": 35.8
+   },
+   "Graph2Tac subset": {
+    "Rango": {
+     "proved": 276,
+     "n": 496,
+     "pct": 55.6
+    },
+    "Graph2Tac": {
+     "proved": 265,
+     "n": 496,
+     "pct": 53.4
+    },
+    "combined": {
+     "proved": 319,
+     "n": 496,
+     "pct": 64.3
+    }
+   }
+  },
+  "III": {
+   "Rango": {
+    "proved": 352,
+    "n": 1171,
+    "pct": 30.1
+   },
+   "Tactician": {
+    "proved": 331,
+    "n": 1171,
+    "pct": 28.3
+   },
+   "Proverbot": {
+    "proved": 217,
+    "n": 1171,
+    "pct": 18.5
+   }
+  },
+  "IV": {
+   "Rango": {
+    "proved": 150,
+    "n": 500,
+    "pct": 30.0
+   },
+   "no lemmas": {
+    "proved": 145,
+    "n": 500,
+    "pct": 29.0
+   },
+   "no proofs": {
+    "proved": 102,
+    "n": 500,
+    "pct": 20.4
+   },
+   "no retrieval": {
+    "proved": 93,
+    "n": 500,
+    "pct": 18.6
+   }
+  },
+  "V": {
+   "Rango": {
+    "proved": 160,
+    "n": 500,
+    "pct": 32.0
+   },
+   "no lemmas (final)": {
+    "proved": 159,
+    "n": 500,
+    "pct": 31.8
+   },
+   "no proofs (final)": {
+    "proved": 111,
+    "n": 500,
+    "pct": 22.2
+   },
+   "no retrieval (final)": {
+    "proved": 89,
+    "n": 500,
+    "pct": 17.8
+   },
+   "Rango (random)": {
+    "proved": 184,
+    "n": 500,
+    "pct": 36.8
+   },
+   "no lemmas (random)": {
+    "proved": 177,
+    "n": 500,
+    "pct": 35.4
+   },
+   "no proofs (random)": {
+    "proved": 140,
+    "n": 500,
+    "pct": 28.0
+   },
+   "no retrieval (random)": {
+    "proved": 127,
+    "n": 500,
+    "pct": 25.4
+   }
+  },
+  "VI": {
+   "BM-25": {
+    "proved": 3325,
+    "n": 10396,
+    "pct": 32.0
+   },
+   "TF-IDF": {
+    "proved": 3291,
+    "n": 10396,
+    "pct": 31.7
+   },
+   "CodeBERT": {
+    "proved": 2283,
+    "n": 10396,
+    "pct": 22.0
+   }
+  },
+  "VII": {
+   "Rango": {
+    "proved": 3325,
+    "n": 10396,
+    "pct": 32.0
+   },
+   "PRE": {
+    "proved": 3259,
+    "n": 10396,
+    "pct": 31.3
+   },
+   "Hybrid": {
+    "proved": 3478,
+    "n": 10396,
+    "pct": 33.5
+   },
+   "Rango cutoff": {
+    "proved": 352,
+    "n": 1171,
+    "pct": 30.1
+   },
+   "PRE cutoff": {
+    "proved": 350,
+    "n": 1171,
+    "pct": 29.9
+   },
+   "Hybrid cutoff": {
+    "proved": 380,
+    "n": 1171,
+    "pct": 32.5
+   }
+  },
+  "VIII": {
+   "rollout": {
+    "proved": 150,
+    "n": 500,
+    "pct": 30.0
+   },
+   "best-first beam": {
+    "proved": 142,
+    "n": 500,
+    "pct": 28.4
+   },
+   "best-first temperature": {
+    "proved": 125,
+    "n": 500,
+    "pct": 25.0
+   }
+  }
+ },
+ "fig5": {
+  "Rango": {
+   "1-4": [
+    1911,
+    3204,
+    59.6
+   ],
+   "13-16": [
+    96,
+    807,
+    11.9
+   ],
+   "17-20": [
+    31,
+    574,
+    5.4
+   ],
+   "21+": [
+    41,
+    2111,
+    1.9
+   ],
+   "5-8": [
+    984,
+    2441,
+    40.3
+   ],
+   "9-12": [
+    262,
+    1259,
+    20.8
+   ]
+  },
+  "Tactician": {
+   "1-4": [
+    1586,
+    3204,
+    49.5
+   ],
+   "13-16": [
+    68,
+    807,
+    8.4
+   ],
+   "17-20": [
+    31,
+    574,
+    5.4
+   ],
+   "21+": [
+    42,
+    2111,
+    2.0
+   ],
+   "5-8": [
+    692,
+    2441,
+    28.3
+   ],
+   "9-12": [
+    156,
+    1259,
+    12.4
+   ]
+  },
+  "Proverbot": {
+   "1-4": [
+    1245,
+    3204,
+    38.9
+   ],
+   "13-16": [
+    37,
+    807,
+    4.6
+   ],
+   "17-20": [
+    17,
+    574,
+    3.0
+   ],
+   "21+": [
+    38,
+    2111,
+    1.8
+   ],
+   "5-8": [
+    579,
+    2441,
+    23.7
+   ],
+   "9-12": [
+    91,
+    1259,
+    7.2
+   ]
+  }
+ },
+ "dev_slice": {
+  "n": 438,
+  "projects": {
+   "compcert": 331,
+   "math-classes": 34,
+   "buchberger": 21,
+   "fourcolor": 17,
+   "poltac": 12,
+   "zfc": 8,
+   "huffman": 6,
+   "dblib": 4,
+   "ext-lib": 4,
+   "zorns-lemma": 1
+  },
+  "files": 46,
+  "proved": {
+   "rango": 139,
+   "rerun": 145,
+   "no_lemmas": 139,
+   "no_proofs": 93,
+   "no_retrieval": 77
+  },
+  "paired": {
+   "rango_vs_rerun": {
+    "both": 126,
+    "a_only": 13,
+    "b_only": 19,
+    "neither": 280,
+    "mcnemar_p": 0.37708558747544885,
+    "discordant_rate": 0.0731
+   },
+   "rango_vs_no_lemmas": {
+    "both": 115,
+    "a_only": 24,
+    "b_only": 24,
+    "neither": 275,
+    "mcnemar_p": 1.0,
+    "discordant_rate": 0.1096
+   },
+   "rango_vs_no_proofs": {
+    "both": 80,
+    "a_only": 59,
+    "b_only": 13,
+    "neither": 286,
+    "mcnemar_p": 3.808597848374418e-08,
+    "discordant_rate": 0.1644
+   },
+   "rango_vs_no_retrieval": {
+    "both": 62,
+    "a_only": 77,
+    "b_only": 15,
+    "neither": 284,
+    "mcnemar_p": 3.262400923439497e-11,
+    "discordant_rate": 0.21
+   }
+  },
+  "interval_width": {
+   "rerun": {
+    "diff_pp": -1.37,
+    "ci_pp": [
+     -3.41,
+     0.65
+    ],
+    "half_width_pp_dev": 2.03,
+    "projected_half_width_pp_n500": 1.9,
+    "design_effect": 0.643,
+    "mde_80pct_pp_n500_unclustered": 3.39
+   },
+   "no_lemmas": {
+    "diff_pp": 0.0,
+    "ci_pp": [
+     -4.23,
+     3.35
+    ],
+    "half_width_pp_dev": 3.79,
+    "projected_half_width_pp_n500": 3.55,
+    "design_effect": 1.493,
+    "mde_80pct_pp_n500_unclustered": 4.15
+   },
+   "no_proofs": {
+    "diff_pp": 10.5,
+    "ci_pp": [
+     4.39,
+     14.76
+    ],
+    "half_width_pp_dev": 5.19,
+    "projected_half_width_pp_n500": 4.85,
+    "design_effect": 1.866,
+    "mde_80pct_pp_n500_unclustered": 5.08
+   },
+   "no_retrieval": {
+    "diff_pp": 14.16,
+    "ci_pp": [
+     6.11,
+     19.09
+    ],
+    "half_width_pp_dev": 6.49,
+    "projected_half_width_pp_n500": 6.07,
+    "design_effect": 2.285,
+    "mde_80pct_pp_n500_unclustered": 5.74
+   }
+  }
+ }
+}

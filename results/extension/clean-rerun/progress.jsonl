@@ -1,0 +1,10 @@
+{"t": "02:32:25", "step": "start", "label": "clean-rerun"}
+{"t": "02:32:31", "step": "primary", "diff": 7.8, "ci": [4.73, 11.0]}
+{"t": "02:32:33", "step": "table2_tactician.json", "diff": 7.21, "ci": [5.8, 8.71]}
+{"t": "02:32:37", "step": "table2_proverbot.json", "diff": 12.68, "ci": [11.0, 14.34]}
+{"t": "02:32:38", "step": "cutoff_tactician", "diff": 1.79, "ci": [-2.9, 7.99]}
+{"t": "02:32:39", "step": "noise_second_run", "diff": -2.0, "ci": [-3.99, 0.0]}
+{"t": "02:32:41", "step": "table4_no_lemmas", "diff": 1.0, "ci": [-1.21, 3.19]}
+{"t": "02:32:42", "step": "table6_tfidf", "diff": 0.33, "ci": [-0.3, 0.96]}
+{"t": "02:32:43", "step": "table7_pre", "diff": 0.63, "ci": [-0.2, 1.43]}
+{"t": "02:32:43", "step": "done", "seconds": 17.9}

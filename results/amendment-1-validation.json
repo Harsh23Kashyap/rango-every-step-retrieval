@@ -1,0 +1,2759 @@
+{
+ "validator": "validate/validate_amendment_1.py",
+ "label": "separately implemented local validation",
+ "scope": "AMENDMENT-1.md Parts A and B on run a1; Part C has not run",
+ "inputs": {
+  "cache/src/coq-modeling/results/rango.json": "db219e7272bf0fafa7cd2f4be707535688e54cb129557d830f095c33591ff67f",
+  "cache/src/coq-modeling/results/tactician.json": "617e563aac21d4f446473e92ea32c6610e664fd0dd1cdc114f89c1a1610cc2e6",
+  "cache/src/coq-modeling/results/proverbot.json": "af432cd2d1235e8963b1ccfd457f23dfa2d1baa67134b4b7e7c2a2cdf993da8b",
+  "cache/src/coq-modeling/results/human.json": "37e16420d3919d94974b6b1139d0211735d291254137fa2de4c8c4d276414c50",
+  "cache/src/coq-modeling/results/rango-cutoff.json": "8b1ead15c16b77122cd4768c9341eb0d20d40411a8986c1661627596dbdfb191",
+  "cache/src/coq-modeling/results/tactician-cutoff.json": "a4b4e2249df58bc4dc2d75f5923b29ed6fed508f686b485c54a22940839482cd",
+  "cache/src/coq-modeling/results/proverbot-cutoff.json": "bb4542073a725107e9f85cd1b581a4246bd842d1efbd173663d29c1b107c975e",
+  "cache/src/coq-modeling/results/rango-abl-no-lemmas.json": "7c1ccce723a147623e1e026cb57eafd222532bd7578cb7cf7bc285e38dd31475",
+  "cache/src/coq-modeling/results/rango-abl-no-proofs.json": "152928223c39b06d69b82bd0369c47da39f52dbec697b2acc5093d1284104b44",
+  "cache/src/coq-modeling/results/rango-abl-no-retrieval.json": "1279363b997ef4d19289130418887e9f4c27d36085bf7d206c30a78b46f6999e",
+  "cache/src/coq-modeling/results/rango-abl-first-step.json": "4e1ed263127454d145ccfa9d497702a142d8cd15c01ae7b82f7328b454a05ea3",
+  "cache/src/coq-modeling/results/rango-abl-intersect-final.json": "57a139b93b4c2a79487b0256ecc9f0de22699c1beb7e7c44fd7a66aeab123d09",
+  "cache/src/coq-modeling/results/rango-abl-intersect-no-lemma-final.json": "f310836cd39fc791824020711e2bb57ff79ea0adcf982204f5f43b56d1aa0b7c",
+  "cache/src/coq-modeling/results/rango-abl-tfidf.json": "780c93522a080fd7409bdc14ff82df2871cc900aa2ab15aa845c6ab4fc1ba2ac",
+  "cache/src/coq-modeling/results/rango-abl-prefix.json": "78152dfad77cd2356a5b9e3dae4dcf3b988d3a545cb421ca1b0faddf7659cba1",
+  "results/amendment-1/a1/amendment-1-results.json": "f8e3f96c946456e5cef53471874bc0e4b62e147165e63c2866f81fe7d172871b",
+  "results/extension/primary/extension-results.json": "f34b20638d8b15e0d2050cf20795efdad70e5f550471a0e4b2e749db80b60056",
+  "AMENDMENT-1.md": "c5a1b2f553bc07224da2bd157f4316f1aba8540b6137e1c4a4de9e439e54976b",
+  "PROTOCOL.md": "025977cabffa068643f3249f0bf3986e0162143b2db827d278cf5bcc73c2e171",
+  "results/freeze.json": "de784c539e58ae5cad8024cc1605f3fc347f562fab7bec99972908e502564c3b",
+  "results/freeze-amendment-1.json": "2c9c25db191ea59e97ee531cdc9e4976f8b89abc88f841dce5f009fee464e583"
+ },
+ "passed": true,
+ "n_checks": 384,
+ "n_checks_failed": 0,
+ "tolerances": {
+  "counts_labels_and_decisions": "exact",
+  "rounded_estimate_pp": 0.0050000010000000004,
+  "four_decimal_values": 5.0000001000000005e-05,
+  "binomial_p_relative": 1e-06,
+  "ci95_bound_pp_own_draws": 0.25,
+  "ci95_ratio_own_draws": 0.01,
+  "share_bound_own_draws": 0.03,
+  "bonferroni_bound_pp_own_draws": 0.5,
+  "bonferroni_ratio_own_draws": 0.06,
+  "stream_vs_pooled_pp": 0.35,
+  "sign_flip_p": "within 4.0 binomial standard errors of the exact p, and within 0.01"
+ },
+ "resampler": "own draws: numpy Philox keys 9011, 9023, 9037, 9053, 9071, 10,000 resamples each, pooled; file mode draws multinomial file counts inside each project, theorem mode draws multinomial counts of theorem types inside each project; percentile bounds. The amendment's streams 11 to 71 are used only in the informational replica.",
+ "sign_flip_reference": "exact two-sided distribution of the signed file totals by convolution",
+ "development_runs": "private/validate-dev/a1-dev1.json (not a gate record): 288 of 290 checks passed. The Bonferroni upper bound of the 1-to-4-tactic stratum (reported 23.67, own draws 23.09) and the interaction lower bound (reported -17.96, own draws -17.38) missed the 0.5-point tolerance. The amendment-stream replica gives 23.67 and -17.96. After that run, point-scale Bonferroni bounds gained one count step of their smallest stratum, the replica checks were added, and matmul was replaced by einsum (spurious BLAS warnings; no non-finite values in the draws). private/validate-dev/a1-dev2.json ran those checks and passed; only check labels changed before the official run.",
+ "checks": [
+  {
+   "name": "input hash rango.json",
+   "ok": true,
+   "detail": "reported 'db219e7272bf0fafa7cd2f4be707535688e54cb129557d830f095c33591ff67f', recomputed 'db219e7272bf0fafa7cd2f4be707535688e54cb129557d830f095c33591ff67f'"
+  },
+  {
+   "name": "input hash tactician.json",
+   "ok": true,
+   "detail": "reported '617e563aac21d4f446473e92ea32c6610e664fd0dd1cdc114f89c1a1610cc2e6', recomputed '617e563aac21d4f446473e92ea32c6610e664fd0dd1cdc114f89c1a1610cc2e6'"
+  },
+  {
+   "name": "input hash proverbot.json",
+   "ok": true,
+   "detail": "reported 'af432cd2d1235e8963b1ccfd457f23dfa2d1baa67134b4b7e7c2a2cdf993da8b', recomputed 'af432cd2d1235e8963b1ccfd457f23dfa2d1baa67134b4b7e7c2a2cdf993da8b'"
+  },
+  {
+   "name": "input hash human.json",
+   "ok": true,
+   "detail": "reported '37e16420d3919d94974b6b1139d0211735d291254137fa2de4c8c4d276414c50', recomputed '37e16420d3919d94974b6b1139d0211735d291254137fa2de4c8c4d276414c50'"
+  },
+  {
+   "name": "input hash rango-cutoff.json",
+   "ok": true,
+   "detail": "reported '8b1ead15c16b77122cd4768c9341eb0d20d40411a8986c1661627596dbdfb191', recomputed '8b1ead15c16b77122cd4768c9341eb0d20d40411a8986c1661627596dbdfb191'"
+  },
+  {
+   "name": "input hash tactician-cutoff.json",
+   "ok": true,
+   "detail": "reported 'a4b4e2249df58bc4dc2d75f5923b29ed6fed508f686b485c54a22940839482cd', recomputed 'a4b4e2249df58bc4dc2d75f5923b29ed6fed508f686b485c54a22940839482cd'"
+  },
+  {
+   "name": "input hash proverbot-cutoff.json",
+   "ok": true,
+   "detail": "reported 'bb4542073a725107e9f85cd1b581a4246bd842d1efbd173663d29c1b107c975e', recomputed 'bb4542073a725107e9f85cd1b581a4246bd842d1efbd173663d29c1b107c975e'"
+  },
+  {
+   "name": "input hash rango-abl-no-lemmas.json",
+   "ok": true,
+   "detail": "reported '7c1ccce723a147623e1e026cb57eafd222532bd7578cb7cf7bc285e38dd31475', recomputed '7c1ccce723a147623e1e026cb57eafd222532bd7578cb7cf7bc285e38dd31475'"
+  },
+  {
+   "name": "input hash rango-abl-no-proofs.json",
+   "ok": true,
+   "detail": "reported '152928223c39b06d69b82bd0369c47da39f52dbec697b2acc5093d1284104b44', recomputed '152928223c39b06d69b82bd0369c47da39f52dbec697b2acc5093d1284104b44'"
+  },
+  {
+   "name": "input hash rango-abl-no-retrieval.json",
+   "ok": true,
+   "detail": "reported '1279363b997ef4d19289130418887e9f4c27d36085bf7d206c30a78b46f6999e', recomputed '1279363b997ef4d19289130418887e9f4c27d36085bf7d206c30a78b46f6999e'"
+  },
+  {
+   "name": "input hash rango-abl-first-step.json",
+   "ok": true,
+   "detail": "reported '4e1ed263127454d145ccfa9d497702a142d8cd15c01ae7b82f7328b454a05ea3', recomputed '4e1ed263127454d145ccfa9d497702a142d8cd15c01ae7b82f7328b454a05ea3'"
+  },
+  {
+   "name": "input hash rango-abl-intersect-final.json",
+   "ok": true,
+   "detail": "reported '57a139b93b4c2a79487b0256ecc9f0de22699c1beb7e7c44fd7a66aeab123d09', recomputed '57a139b93b4c2a79487b0256ecc9f0de22699c1beb7e7c44fd7a66aeab123d09'"
+  },
+  {
+   "name": "input hash rango-abl-intersect-no-lemma-final.json",
+   "ok": true,
+   "detail": "reported 'f310836cd39fc791824020711e2bb57ff79ea0adcf982204f5f43b56d1aa0b7c', recomputed 'f310836cd39fc791824020711e2bb57ff79ea0adcf982204f5f43b56d1aa0b7c'"
+  },
+  {
+   "name": "input hash rango-abl-tfidf.json",
+   "ok": true,
+   "detail": "reported '780c93522a080fd7409bdc14ff82df2871cc900aa2ab15aa845c6ab4fc1ba2ac', recomputed '780c93522a080fd7409bdc14ff82df2871cc900aa2ab15aa845c6ab4fc1ba2ac'"
+  },
+  {
+   "name": "input hash rango-abl-prefix.json",
+   "ok": true,
+   "detail": "reported '78152dfad77cd2356a5b9e3dae4dcf3b988d3a545cb421ca1b0faddf7659cba1', recomputed '78152dfad77cd2356a5b9e3dae4dcf3b988d3a545cb421ca1b0faddf7659cba1'"
+  },
+  {
+   "name": "seal results/freeze.json: every sealed file unchanged",
+   "ok": true,
+   "detail": "changed []"
+  },
+  {
+   "name": "seal results/freeze-amendment-1.json: every sealed file unchanged",
+   "ok": true,
+   "detail": "changed []"
+  },
+  {
+   "name": "input rango.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input tactician.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input proverbot.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input human.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-cutoff.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input tactician-cutoff.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input proverbot-cutoff.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-no-lemmas.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-no-proofs.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-no-retrieval.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-first-step.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-intersect-final.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-intersect-no-lemma-final.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-tfidf.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-prefix.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "top: run id and amendment",
+   "ok": true,
+   "detail": "reported ['a1', 'AMENDMENT-1.md'], recomputed ['a1', 'AMENDMENT-1.md']"
+  },
+  {
+   "name": "top: bootstrap streams and resamples",
+   "ok": true,
+   "detail": "reported [[11, 23, 37, 53, 71], 10000], recomputed [[11, 23, 37, 53, 71], 10000]"
+  },
+  {
+   "name": "top: sign-flip seed and draws",
+   "ok": true,
+   "detail": "reported {'seed': 20261210, 'n_flip': 200000}, recomputed {'seed': 20261210, 'n_flip': 200000}"
+  },
+  {
+   "name": "cohort: first-step key set equals the Table IV key set, 500 theorems",
+   "ok": true,
+   "detail": "500 and 500"
+  },
+  {
+   "name": "step count: no negative count on a found proof",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "part A: n",
+   "ok": true,
+   "detail": "reported 500, recomputed 500"
+  },
+  {
+   "name": "part A: primary difference",
+   "ok": true,
+   "detail": "reported 7.8, recomputed np.float64(7.8), tolerance 0.005"
+  },
+  {
+   "name": "part A: primary interval equals the v1 file",
+   "ok": true,
+   "detail": "reported [4.73, 11.0], recomputed [4.73, 11.0]"
+  },
+  {
+   "name": "part A: discordant wins equal the v1 paired table",
+   "ok": true,
+   "detail": "reported [50, 11], recomputed [50, 11]"
+  },
+  {
+   "name": "part A one_step_cell: wins a and b",
+   "ok": true,
+   "detail": "reported [11, 1], recomputed [11, 1]"
+  },
+  {
+   "name": "part A one_step_cell: difference",
+   "ok": true,
+   "detail": "reported 2.0, recomputed 2.0, tolerance 0.005"
+  },
+  {
+   "name": "part A one_step_cell: exact binomial p",
+   "ok": true,
+   "detail": "reported 0.00634765625, recomputed 0.00634765625, relative tolerance 1e-06"
+  },
+  {
+   "name": "part A one_step_cell: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 0.75, recomputed 0.7448, tolerance 0.25"
+  },
+  {
+   "name": "part A one_step_cell: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 3.46, recomputed 3.4707, tolerance 0.25"
+  },
+  {
+   "name": "part A one_step_cell: five stream intervals within 0.35 of pooled",
+   "ok": true,
+   "detail": "5 streams, max gap 0.06"
+  },
+  {
+   "name": "part A one_step_cell: decision from own interval",
+   "ok": true,
+   "detail": "reported 'one-step component present', recomputed 'one-step component present'"
+  },
+  {
+   "name": "part A one_step_cell: decision consistent with reported interval",
+   "ok": true,
+   "detail": "reported 'one-step component present', recomputed 'one-step component present'"
+  },
+  {
+   "name": "part A one_step_cell: estimate inside its interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "part A one_step_cell: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 0.75, recomputed 0.7463, tolerance 0.01"
+  },
+  {
+   "name": "part A one_step_cell: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 3.46, recomputed 3.4643, tolerance 0.01"
+  },
+  {
+   "name": "part A multi_step_cell: wins a and b",
+   "ok": true,
+   "detail": "reported [39, 10], recomputed [39, 10]"
+  },
+  {
+   "name": "part A multi_step_cell: difference",
+   "ok": true,
+   "detail": "reported 5.8, recomputed 5.8, tolerance 0.005"
+  },
+  {
+   "name": "part A multi_step_cell: exact binomial p",
+   "ok": true,
+   "detail": "reported 3.845911694355664e-05, recomputed 3.845911694355664e-05, relative tolerance 1e-06"
+  },
+  {
+   "name": "part A multi_step_cell: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 3.14, recomputed 3.1621, tolerance 0.25"
+  },
+  {
+   "name": "part A multi_step_cell: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 8.5, recomputed 8.4822, tolerance 0.25"
+  },
+  {
+   "name": "part A multi_step_cell: five stream intervals within 0.35 of pooled",
+   "ok": true,
+   "detail": "5 streams, max gap 0.11"
+  },
+  {
+   "name": "part A multi_step_cell: decision from own interval",
+   "ok": true,
+   "detail": "reported 'multi-step component present', recomputed 'multi-step component present'"
+  },
+  {
+   "name": "part A multi_step_cell: decision consistent with reported interval",
+   "ok": true,
+   "detail": "reported 'multi-step component present', recomputed 'multi-step component present'"
+  },
+  {
+   "name": "part A multi_step_cell: estimate inside its interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "part A multi_step_cell: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 3.14, recomputed 3.1447, tolerance 0.01"
+  },
+  {
+   "name": "part A multi_step_cell: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 8.5, recomputed 8.5028, tolerance 0.01"
+  },
+  {
+   "name": "part A identity: one-step plus multi-step equals the primary difference",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "part A identity: wins in the two cells add up to the discordant pairs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "part A share of the gap: value",
+   "ok": true,
+   "detail": "reported 0.2564, recomputed 0.2564, tolerance 5e-05"
+  },
+  {
+   "name": "part A share of the gap: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 0.1087, recomputed 0.1087, tolerance 0.03"
+  },
+  {
+   "name": "part A share of the gap: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 0.4286, recomputed 0.4286, tolerance 0.03"
+  },
+  {
+   "name": "part A share of the gap: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 0.1087, recomputed 0.1087, tolerance 0.01"
+  },
+  {
+   "name": "part A share of the gap: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 0.4286, recomputed 0.4286, tolerance 0.01"
+  },
+  {
+   "name": "part A both proved: counts and mean steps",
+   "ok": true,
+   "detail": "reported {'n': 100, 'every_step_one_step': 20, 'first_step_one_step': 22, 'both_one_step': 11, 'mean_steps_every_step': 3.22, 'mean_steps_first_step': 4.15}, recomputed {'n': 100, 'every_step_one_step': 20, 'first_step_one_step': 22, 'both_one_step': 11, 'mean_steps_every_step': 3.22, 'mean_steps_first_step': 4.15}"
+  },
+  {
+   "name": "part A cross recovery",
+   "ok": true,
+   "detail": "reported {'every_step_one_step_proved': 31, 'of_those_first_step_also_proved': 20, 'first_step_one_step_proved': 23, 'of_those_every_step_also_proved': 22}, recomputed {'every_step_one_step_proved': 31, 'of_those_first_step_also_proved': 20, 'first_step_one_step_proved': 23, 'of_those_every_step_also_proved': 22}"
+  },
+  {
+   "name": "part A length bins",
+   "ok": true,
+   "detail": "reported {'every_step': {'1 or less': 31, '2': 32, '3 to 4': 47, '5 or more': 40, 'unproved': 350}, 'first_step': {'1 or less': 23, '2': 12, '3 to 4': 39, '5 or more': 37, 'unproved': 389}}, recomputed {'every_step': {'1 or less': 31, '2': 32, '3 to 4': 47, '5 or more': 40, 'unproved': 350}, 'first_step': {'1 or less': 23, '2': 12, '3 to 4': 39, '5 or more': 37, 'unproved': 389}}"
+  },
+  {
+   "name": "part A identity: length bins sum to 500 per system",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "step-count diagnostic matches one reading of the line rule",
+   "ok": true,
+   "detail": "reported {'proofs': 261, 'sentence_equals_line_count': 105, 'cell_changes': 68}, recomputed {'lines as written': {'proofs': 261, 'sentence_equals_line_count': 106, 'cell_changes': 68}, 'lines after comment removal': {'proofs': 261, 'sentence_equals_line_count': 105, 'cell_changes': 68}}"
+  },
+  {
+   "name": "part B: comparison set",
+   "ok": true,
+   "detail": "reported ['cutoff_rango_vs_tactician', 'multi_step_cell', 'one_step_cell', 'primary', 'table2_rango_vs_tactician', 'table2_rango_vs_tactician_no_compcert'], recomputed ['cutoff_rango_vs_tactician', 'multi_step_cell', 'one_step_cell', 'primary', 'table2_rango_vs_tactician', 'table2_rango_vs_tactician_no_compcert']"
+  },
+  {
+   "name": "part B primary: sign-flip observed total",
+   "ok": true,
+   "detail": "reported 39, recomputed 39"
+  },
+  {
+   "name": "part B primary: sign-flip nonzero files",
+   "ok": true,
+   "detail": "reported 52, recomputed 52"
+  },
+  {
+   "name": "part B primary: sign-flip draws",
+   "ok": true,
+   "detail": "reported 200000, recomputed 200000"
+  },
+  {
+   "name": "part B primary: sign-flip p against the exact distribution",
+   "ok": true,
+   "detail": "reported 4.9999750001249995e-06, exact 4.323e-06, expected Monte Carlo value 9.323e-06, band 2.86e-05"
+  },
+  {
+   "name": "part B primary: files and theorems per project",
+   "ok": true,
+   "detail": "reported {'buchberger': {'files': 21, 'theorems': 46}, 'compcert': {'files': 98, 'theorems': 278}, 'dblib': {'files': 5, 'theorems': 11}, 'ext-lib': {'files': 8, 'theorems': 9}, 'fourcolor': {'files': 30, 'theorems': 66}, 'hoare-tut': {'files': 1, 'theorems': 1}, 'huffman': {'files': 9, 'theorems': 14}, 'math-classes': {'files': 18, 'theorems': 29}, 'poltac': {'files': 8, 'theorems': 11}, 'reglang': {'files': 8, 'theorems': 14}, 'zfc': {'files': 5, 'theorems': 14}, 'zorns-lemma': {'files': 5, 'theorems': 7}}, recomputed {'buchberger': {'files': 21, 'theorems': 46}, 'compcert': {'files': 98, 'theorems': 278}, 'dblib': {'files': 5, 'theorems': 11}, 'ext-lib': {'files': 8, 'theorems': 9}, 'fourcolor': {'files': 30, 'theorems': 66}, 'hoare-tut': {'files': 1, 'theorems': 1}, 'huffman': {'files': 9, 'theorems': 14}, 'math-classes': {'files': 18, 'theorems': 29}, 'poltac': {'files': 8, 'theorems': 11}, 'reglang': {'files': 8, 'theorems': 14}, 'zfc': {'files': 5, 'theorems': 14}, 'zorns-lemma': {'files': 5, 'theorems': 7}}"
+  },
+  {
+   "name": "part B primary: projects, files, single-file projects",
+   "ok": true,
+   "detail": "reported [12, 216, ['hoare-tut']], recomputed [12, 216, ['hoare-tut']]"
+  },
+  {
+   "name": "part B primary: identity per-project theorems sum to the set size",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "part B primary: unclustered 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 4.8, recomputed 4.8, tolerance 0.25"
+  },
+  {
+   "name": "part B primary: unclustered 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 10.8, recomputed 10.8, tolerance 0.25"
+  },
+  {
+   "name": "part B one_step_cell: sign-flip observed total",
+   "ok": true,
+   "detail": "reported 10, recomputed 10"
+  },
+  {
+   "name": "part B one_step_cell: sign-flip nonzero files",
+   "ok": true,
+   "detail": "reported 11, recomputed 11"
+  },
+  {
+   "name": "part B one_step_cell: sign-flip draws",
+   "ok": true,
+   "detail": "reported 200000, recomputed 200000"
+  },
+  {
+   "name": "part B one_step_cell: sign-flip p against the exact distribution",
+   "ok": true,
+   "detail": "reported 0.011054944725276374, exact 1.074e-02, expected Monte Carlo value 1.075e-02, band 9.32e-04"
+  },
+  {
+   "name": "part B one_step_cell: files and theorems per project",
+   "ok": true,
+   "detail": "reported {'buchberger': {'files': 21, 'theorems': 46}, 'compcert': {'files': 98, 'theorems': 278}, 'dblib': {'files': 5, 'theorems': 11}, 'ext-lib': {'files': 8, 'theorems': 9}, 'fourcolor': {'files': 30, 'theorems': 66}, 'hoare-tut': {'files': 1, 'theorems': 1}, 'huffman': {'files': 9, 'theorems': 14}, 'math-classes': {'files': 18, 'theorems': 29}, 'poltac': {'files': 8, 'theorems': 11}, 'reglang': {'files': 8, 'theorems': 14}, 'zfc': {'files': 5, 'theorems': 14}, 'zorns-lemma': {'files': 5, 'theorems': 7}}, recomputed {'buchberger': {'files': 21, 'theorems': 46}, 'compcert': {'files': 98, 'theorems': 278}, 'dblib': {'files': 5, 'theorems': 11}, 'ext-lib': {'files': 8, 'theorems': 9}, 'fourcolor': {'files': 30, 'theorems': 66}, 'hoare-tut': {'files': 1, 'theorems': 1}, 'huffman': {'files': 9, 'theorems': 14}, 'math-classes': {'files': 18, 'theorems': 29}, 'poltac': {'files': 8, 'theorems': 11}, 'reglang': {'files': 8, 'theorems': 14}, 'zfc': {'files': 5, 'theorems': 14}, 'zorns-lemma': {'files': 5, 'theorems': 7}}"
+  },
+  {
+   "name": "part B one_step_cell: projects, files, single-file projects",
+   "ok": true,
+   "detail": "reported [12, 216, ['hoare-tut']], recomputed [12, 216, ['hoare-tut']]"
+  },
+  {
+   "name": "part B one_step_cell: identity per-project theorems sum to the set size",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "part B one_step_cell: unclustered 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 0.8, recomputed 0.8, tolerance 0.25"
+  },
+  {
+   "name": "part B one_step_cell: unclustered 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 3.4, recomputed 3.4, tolerance 0.25"
+  },
+  {
+   "name": "part B multi_step_cell: sign-flip observed total",
+   "ok": true,
+   "detail": "reported 29, recomputed 29"
+  },
+  {
+   "name": "part B multi_step_cell: sign-flip nonzero files",
+   "ok": true,
+   "detail": "reported 42, recomputed 42"
+  },
+  {
+   "name": "part B multi_step_cell: sign-flip draws",
+   "ok": true,
+   "detail": "reported 200000, recomputed 200000"
+  },
+  {
+   "name": "part B multi_step_cell: sign-flip p against the exact distribution",
+   "ok": true,
+   "detail": "reported 0.00014999925000374999, exact 1.456e-04, expected Monte Carlo value 1.506e-04, band 1.18e-04"
+  },
+  {
+   "name": "part B multi_step_cell: files and theorems per project",
+   "ok": true,
+   "detail": "reported {'buchberger': {'files': 21, 'theorems': 46}, 'compcert': {'files': 98, 'theorems': 278}, 'dblib': {'files': 5, 'theorems': 11}, 'ext-lib': {'files': 8, 'theorems': 9}, 'fourcolor': {'files': 30, 'theorems': 66}, 'hoare-tut': {'files': 1, 'theorems': 1}, 'huffman': {'files': 9, 'theorems': 14}, 'math-classes': {'files': 18, 'theorems': 29}, 'poltac': {'files': 8, 'theorems': 11}, 'reglang': {'files': 8, 'theorems': 14}, 'zfc': {'files': 5, 'theorems': 14}, 'zorns-lemma': {'files': 5, 'theorems': 7}}, recomputed {'buchberger': {'files': 21, 'theorems': 46}, 'compcert': {'files': 98, 'theorems': 278}, 'dblib': {'files': 5, 'theorems': 11}, 'ext-lib': {'files': 8, 'theorems': 9}, 'fourcolor': {'files': 30, 'theorems': 66}, 'hoare-tut': {'files': 1, 'theorems': 1}, 'huffman': {'files': 9, 'theorems': 14}, 'math-classes': {'files': 18, 'theorems': 29}, 'poltac': {'files': 8, 'theorems': 11}, 'reglang': {'files': 8, 'theorems': 14}, 'zfc': {'files': 5, 'theorems': 14}, 'zorns-lemma': {'files': 5, 'theorems': 7}}"
+  },
+  {
+   "name": "part B multi_step_cell: projects, files, single-file projects",
+   "ok": true,
+   "detail": "reported [12, 216, ['hoare-tut']], recomputed [12, 216, ['hoare-tut']]"
+  },
+  {
+   "name": "part B multi_step_cell: identity per-project theorems sum to the set size",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "part B multi_step_cell: unclustered 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 3.2, recomputed 3.2, tolerance 0.25"
+  },
+  {
+   "name": "part B multi_step_cell: unclustered 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 8.4, recomputed 8.4, tolerance 0.25"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician: sign-flip observed total",
+   "ok": true,
+   "detail": "reported 750, recomputed 750"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician: sign-flip nonzero files",
+   "ok": true,
+   "detail": "reported 267, recomputed 267"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician: sign-flip draws",
+   "ok": true,
+   "detail": "reported 200000, recomputed 200000"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician: sign-flip p against the exact distribution",
+   "ok": true,
+   "detail": "reported 4.9999750001249995e-06, exact 6.139e-21, expected Monte Carlo value 5.000e-06, band 1.00e-05"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician: files and theorems per project",
+   "ok": true,
+   "detail": "reported {'buchberger': {'files': 27, 'theorems': 658}, 'compcert': {'files': 156, 'theorems': 6091}, 'dblib': {'files': 7, 'theorems': 138}, 'ext-lib': {'files': 28, 'theorems': 165}, 'fourcolor': {'files': 66, 'theorems': 1341}, 'hoare-tut': {'files': 4, 'theorems': 25}, 'huffman': {'files': 22, 'theorems': 256}, 'math-classes': {'files': 82, 'theorems': 763}, 'poltac': {'files': 11, 'theorems': 259}, 'reglang': {'files': 12, 'theorems': 318}, 'zfc': {'files': 11, 'theorems': 207}, 'zorns-lemma': {'files': 20, 'theorems': 175}}, recomputed {'buchberger': {'files': 27, 'theorems': 658}, 'compcert': {'files': 156, 'theorems': 6091}, 'dblib': {'files': 7, 'theorems': 138}, 'ext-lib': {'files': 28, 'theorems': 165}, 'fourcolor': {'files': 66, 'theorems': 1341}, 'hoare-tut': {'files': 4, 'theorems': 25}, 'huffman': {'files': 22, 'theorems': 256}, 'math-classes': {'files': 82, 'theorems': 763}, 'poltac': {'files': 11, 'theorems': 259}, 'reglang': {'files': 12, 'theorems': 318}, 'zfc': {'files': 11, 'theorems': 207}, 'zorns-lemma': {'files': 20, 'theorems': 175}}"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician: projects, files, single-file projects",
+   "ok": true,
+   "detail": "reported [12, 446, []], recomputed [12, 446, []]"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician: identity per-project theorems sum to the set size",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "part B table2_rango_vs_tactician: unclustered 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 6.43, recomputed 6.4255, tolerance 0.25"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician: unclustered 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 8.0, recomputed 8.0127, tolerance 0.25"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician_no_compcert: sign-flip observed total",
+   "ok": true,
+   "detail": "reported 200, recomputed 200"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician_no_compcert: sign-flip nonzero files",
+   "ok": true,
+   "detail": "reported 157, recomputed 157"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician_no_compcert: sign-flip draws",
+   "ok": true,
+   "detail": "reported 200000, recomputed 200000"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician_no_compcert: sign-flip p against the exact distribution",
+   "ok": true,
+   "detail": "reported 4.9999750001249995e-06, exact 3.743e-07, expected Monte Carlo value 5.374e-06, band 1.55e-05"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician_no_compcert: files and theorems per project",
+   "ok": true,
+   "detail": "reported {'buchberger': {'files': 27, 'theorems': 658}, 'dblib': {'files': 7, 'theorems': 138}, 'ext-lib': {'files': 28, 'theorems': 165}, 'fourcolor': {'files': 66, 'theorems': 1341}, 'hoare-tut': {'files': 4, 'theorems': 25}, 'huffman': {'files': 22, 'theorems': 256}, 'math-classes': {'files': 82, 'theorems': 763}, 'poltac': {'files': 11, 'theorems': 259}, 'reglang': {'files': 12, 'theorems': 318}, 'zfc': {'files': 11, 'theorems': 207}, 'zorns-lemma': {'files': 20, 'theorems': 175}}, recomputed {'buchberger': {'files': 27, 'theorems': 658}, 'dblib': {'files': 7, 'theorems': 138}, 'ext-lib': {'files': 28, 'theorems': 165}, 'fourcolor': {'files': 66, 'theorems': 1341}, 'hoare-tut': {'files': 4, 'theorems': 25}, 'huffman': {'files': 22, 'theorems': 256}, 'math-classes': {'files': 82, 'theorems': 763}, 'poltac': {'files': 11, 'theorems': 259}, 'reglang': {'files': 12, 'theorems': 318}, 'zfc': {'files': 11, 'theorems': 207}, 'zorns-lemma': {'files': 20, 'theorems': 175}}"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician_no_compcert: projects, files, single-file projects",
+   "ok": true,
+   "detail": "reported [11, 290, []], recomputed [11, 290, []]"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician_no_compcert: identity per-project theorems sum to the set size",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "part B table2_rango_vs_tactician_no_compcert: unclustered 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 3.46, recomputed 3.4611, tolerance 0.25"
+  },
+  {
+   "name": "part B table2_rango_vs_tactician_no_compcert: unclustered 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 5.83, recomputed 5.8304, tolerance 0.25"
+  },
+  {
+   "name": "part B cutoff_rango_vs_tactician: sign-flip observed total",
+   "ok": true,
+   "detail": "reported 21, recomputed 21"
+  },
+  {
+   "name": "part B cutoff_rango_vs_tactician: sign-flip nonzero files",
+   "ok": true,
+   "detail": "reported 32, recomputed 32"
+  },
+  {
+   "name": "part B cutoff_rango_vs_tactician: sign-flip draws",
+   "ok": true,
+   "detail": "reported 200000, recomputed 200000"
+  },
+  {
+   "name": "part B cutoff_rango_vs_tactician: sign-flip p against the exact distribution",
+   "ok": true,
+   "detail": "reported 0.5274773626131869, exact 5.265e-01, expected Monte Carlo value 5.265e-01, band 4.48e-03"
+  },
+  {
+   "name": "part B cutoff_rango_vs_tactician: files and theorems per project",
+   "ok": true,
+   "detail": "reported {'bb5': {'files': 24, 'theorems': 483}, 'pnvrocqlib': {'files': 21, 'theorems': 688}}, recomputed {'bb5': {'files': 24, 'theorems': 483}, 'pnvrocqlib': {'files': 21, 'theorems': 688}}"
+  },
+  {
+   "name": "part B cutoff_rango_vs_tactician: projects, files, single-file projects",
+   "ok": true,
+   "detail": "reported [2, 45, []], recomputed [2, 45, []]"
+  },
+  {
+   "name": "part B cutoff_rango_vs_tactician: identity per-project theorems sum to the set size",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "part B cutoff_rango_vs_tactician: unclustered 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported -0.6, recomputed -0.5978, tolerance 0.25"
+  },
+  {
+   "name": "part B cutoff_rango_vs_tactician: unclustered 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 4.18, recomputed 4.1845, tolerance 0.25"
+  },
+  {
+   "name": "part B three-way: n and totals",
+   "ok": true,
+   "detail": "reported [500, {'every_step': 150, 'first_step': 111, 'no_proofs': 102}], recomputed [500, {'every_step': 150, 'first_step': 111, 'no_proofs': 102}]"
+  },
+  {
+   "name": "part B three-way: eight cells",
+   "ok": true,
+   "detail": "reported {'es0_fs0_np0': 330, 'es0_fs0_np1': 9, 'es0_fs1_np0': 7, 'es0_fs1_np1': 4, 'es1_fs0_np0': 43, 'es1_fs0_np1': 7, 'es1_fs1_np0': 18, 'es1_fs1_np1': 82}, recomputed {'es0_fs0_np0': 330, 'es0_fs0_np1': 9, 'es0_fs1_np0': 7, 'es0_fs1_np1': 4, 'es1_fs0_np0': 43, 'es1_fs0_np1': 7, 'es1_fs1_np0': 18, 'es1_fs1_np1': 82}"
+  },
+  {
+   "name": "part B three-way identity: cells sum to n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "part B three-way: first-step against no proofs",
+   "ok": true,
+   "detail": "reported {'both': 86, 'a_only': 25, 'b_only': 16, 'neither': 373}, recomputed {'both': 86, 'a_only': 25, 'b_only': 16, 'neither': 373}"
+  },
+  {
+   "name": "part B three-way: every-step against no proofs",
+   "ok": true,
+   "detail": "reported {'both': 89, 'a_only': 61, 'b_only': 13, 'neither': 337}, recomputed {'both': 89, 'a_only': 61, 'b_only': 13, 'neither': 337}"
+  },
+  {
+   "name": "part B three-way: no-proofs total equals the paper's Table IV count",
+   "ok": true,
+   "detail": "reported 102, recomputed 102"
+  },
+  {
+   "name": "part B multiplicity: k",
+   "ok": true,
+   "detail": "reported [22, 22], recomputed [22, 22]"
+  },
+  {
+   "name": "part B multiplicity: Bonferroni level",
+   "ok": true,
+   "detail": "reported 0.997727, recomputed 0.997727, tolerance 5e-07"
+  },
+  {
+   "name": "part B multiplicity: interval set",
+   "ok": true,
+   "detail": "reported ['cutoff_rango_vs_tactician/diff', 'cutoff_rango_vs_tactician/ratio', 'noise_rango_vs_second_run_table5_set/diff', 'primary_every_step_vs_first_step/diff', 'primary_every_step_vs_first_step/interaction_long_minus_short_pp', 'primary_every_step_vs_first_step/stratum_long5plus', 'primary_every_step_vs_first_step/stratum_short1to4', 'table2_rango_vs_proverbot/diff', 'table2_rango_vs_proverbot/ratio', 'table2_rango_vs_proverbot/stratum_long10plus', 'table2_rango_vs_proverbot/stratum_long10plus/ratio', 'table2_rango_vs_proverbot/stratum_no_compcert', 'table2_rango_vs_proverbot/stratum_no_compcert/ratio', 'table2_rango_vs_tactician/diff', 'table2_rango_vs_tactician/ratio', 'table2_rango_vs_tactician/stratum_long10plus', 'table2_rango_vs_tactician/stratum_long10plus/ratio', 'table2_rango_vs_tactician/stratum_no_compcert', 'table2_rango_vs_tactician/stratum_no_compcert/ratio', 'table4_rango_vs_no_lemmas/diff', 'table6_bm25_vs_tfidf/diff', 'table7_rango_vs_pre/diff'], recomputed ['cutoff_rango_vs_tactician/diff', 'cutoff_rango_vs_tactician/ratio', 'noise_rango_vs_second_run_table5_set/diff', 'primary_every_step_vs_first_step/diff', 'primary_every_step_vs_first_step/interaction_long_minus_short_pp', 'primary_every_step_vs_first_step/stratum_long5plus', 'primary_every_step_vs_first_step/stratum_short1to4', 'table2_rango_vs_proverbot/diff', 'table2_rango_vs_proverbot/ratio', 'table2_rango_vs_proverbot/stratum_long10plus', 'table2_rango_vs_proverbot/stratum_long10plus/ratio', 'table2_rango_vs_proverbot/stratum_no_compcert', 'table2_rango_vs_proverbot/stratum_no_compcert/ratio', 'table2_rango_vs_tactician/diff', 'table2_rango_vs_tactician/ratio', 'table2_rango_vs_tactician/stratum_long10plus', 'table2_rango_vs_tactician/stratum_long10plus/ratio', 'table2_rango_vs_tactician/stratum_no_compcert', 'table2_rango_vs_tactician/stratum_no_compcert/ratio', 'table4_rango_vs_no_lemmas/diff', 'table6_bm25_vs_tfidf/diff', 'table7_rango_vs_pre/diff']"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/diff: kind",
+   "ok": true,
+   "detail": "reported 'diff', recomputed 'diff'"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/diff: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[4.73, 11.0] vs [4.73, 11.0]"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/diff: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 4.73, recomputed 4.7325, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/diff: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 11.0, recomputed 10.9589, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/diff: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 3.07, recomputed 3.1238, tolerance 0.7"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/diff: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 12.76, recomputed 12.8737, tolerance 0.7"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/diff: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 4.73, recomputed 4.7325, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/diff: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 11.0, recomputed 10.9959, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/diff: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 3.07, recomputed 3.0702, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/diff: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 12.76, recomputed 12.763, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/diff: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_long5plus: kind",
+   "ok": true,
+   "detail": "reported 'diff', recomputed 'diff'"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_long5plus: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[3.35, 9.75] vs [3.35, 9.75]"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_long5plus: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 3.35, recomputed 3.3591, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_long5plus: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 9.75, recomputed 9.7561, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_long5plus: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 1.71, recomputed 1.7891, tolerance 0.780112"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_long5plus: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 11.82, recomputed 11.8878, tolerance 0.780112"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_long5plus: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 3.35, recomputed 3.352, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_long5plus: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 9.75, recomputed 9.7484, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_long5plus: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.71, recomputed 1.7143, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_long5plus: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 11.82, recomputed 11.8242, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_long5plus: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_short1to4: kind",
+   "ok": true,
+   "detail": "reported 'diff', recomputed 'diff'"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_short1to4: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[4.0, 18.75] vs [4.0, 18.75]"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_short1to4: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 4.0, recomputed 4.0268, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_short1to4: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 18.75, recomputed 18.75, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_short1to4: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 0.0, recomputed 0.0, tolerance 1.1993"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_short1to4: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 23.67, recomputed 23.0874, tolerance 1.1993"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_short1to4: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 4.0, recomputed 4.0, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_short1to4: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 18.75, recomputed 18.75, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_short1to4: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 0.0, recomputed 0.0, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_short1to4: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 23.67, recomputed 23.6678, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/stratum_short1to4: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/interaction_long_minus_short_pp: kind",
+   "ok": true,
+   "detail": "reported 'interaction', recomputed 'interaction'"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/interaction_long_minus_short_pp: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[-12.87, 3.17] vs [-12.87, 3.17]"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/interaction_long_minus_short_pp: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported -12.87, recomputed -12.8694, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/interaction_long_minus_short_pp: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 3.17, recomputed 3.1943, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/interaction_long_minus_short_pp: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported -17.96, recomputed -17.3849, tolerance 1.1993"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/interaction_long_minus_short_pp: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 7.41, recomputed 7.3686, tolerance 1.1993"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/interaction_long_minus_short_pp: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported -12.87, recomputed -12.8666, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/interaction_long_minus_short_pp: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 3.17, recomputed 3.1651, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/interaction_long_minus_short_pp: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported -17.96, recomputed -17.9583, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/interaction_long_minus_short_pp: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 7.41, recomputed 7.4124, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity primary_every_step_vs_first_step/interaction_long_minus_short_pp: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/diff: kind",
+   "ok": true,
+   "detail": "reported 'diff', recomputed 'diff'"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/diff: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[5.8, 8.71] vs [5.8, 8.71]"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/diff: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 5.8, recomputed 5.8051, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/diff: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 8.71, recomputed 8.7026, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/diff: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 5.1, recomputed 5.0614, tolerance 0.509619"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/diff: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 9.59, recomputed 9.6103, tolerance 0.509619"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/diff: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 5.8, recomputed 5.8046, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/diff: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 8.71, recomputed 8.7083, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/diff: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 5.1, recomputed 5.1029, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/diff: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 9.59, recomputed 9.5878, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/diff: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/ratio: kind",
+   "ok": true,
+   "detail": "reported 'ratio', recomputed 'ratio'"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/ratio: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[1.2276, 1.3641] vs [1.2276, 1.3641]"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/ratio: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 1.2276, recomputed 1.2275, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/ratio: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 1.3641, recomputed 1.364, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/ratio: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 1.1964, recomputed 1.1963, tolerance 0.06"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/ratio: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 1.4086, recomputed 1.4106, tolerance 0.06"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/ratio: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.2276, recomputed 1.2276, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/ratio: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.3641, recomputed 1.3641, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/ratio: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.1964, recomputed 1.1964, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/ratio: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.4086, recomputed 1.4086, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/ratio: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus: kind",
+   "ok": true,
+   "detail": "reported 'diff', recomputed 'diff'"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[1.21, 3.5] vs [1.21, 3.5]"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 1.21, recomputed 1.2158, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 3.5, recomputed 3.4828, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 0.59, recomputed 0.598, tolerance 0.522784"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 4.13, recomputed 4.1284, tolerance 0.522784"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.21, recomputed 1.208, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 3.5, recomputed 3.495, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 0.59, recomputed 0.5876, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 4.13, recomputed 4.1257, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus/ratio: kind",
+   "ok": true,
+   "detail": "reported 'ratio', recomputed 'ratio'"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus/ratio: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[1.2066, 1.7202] vs [1.2066, 1.7202]"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus/ratio: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 1.2066, recomputed 1.2078, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus/ratio: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 1.7202, recomputed 1.7198, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus/ratio: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 1.0995, recomputed 1.0959, tolerance 0.06"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus/ratio: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 1.9177, recomputed 1.9226, tolerance 0.06"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus/ratio: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.2066, recomputed 1.2066, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus/ratio: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.7202, recomputed 1.7202, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus/ratio: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.0995, recomputed 1.0995, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus/ratio: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.9177, recomputed 1.9177, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_long10plus/ratio: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert: kind",
+   "ok": true,
+   "detail": "reported 'diff', recomputed 'diff'"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[2.9, 6.53] vs [2.9, 6.53]"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 2.9, recomputed 2.8887, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 6.53, recomputed 6.5101, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 2.02, recomputed 1.9978, tolerance 0.523229"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 7.65, recomputed 7.5746, tolerance 0.523229"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 2.9, recomputed 2.897, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 6.53, recomputed 6.5291, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 2.02, recomputed 2.0239, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 7.65, recomputed 7.6546, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert/ratio: kind",
+   "ok": true,
+   "detail": "reported 'ratio', recomputed 'ratio'"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert/ratio: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[1.1039, 1.2599] vs [1.1039, 1.2599]"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert/ratio: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 1.1039, recomputed 1.1028, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert/ratio: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 1.2599, recomputed 1.259, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert/ratio: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 1.0702, recomputed 1.0692, tolerance 0.06"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert/ratio: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 1.3149, recomputed 1.3144, tolerance 0.06"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert/ratio: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.1039, recomputed 1.1039, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert/ratio: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.2599, recomputed 1.2599, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert/ratio: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.0702, recomputed 1.0702, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert/ratio: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.3149, recomputed 1.3149, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_tactician/stratum_no_compcert/ratio: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/diff: kind",
+   "ok": true,
+   "detail": "reported 'diff', recomputed 'diff'"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/diff: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[11.0, 14.34] vs [11.0, 14.34]"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/diff: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 11.0, recomputed 10.999, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/diff: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 14.34, recomputed 14.3278, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/diff: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 10.09, recomputed 10.0714, tolerance 0.509619"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/diff: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 15.38, recomputed 15.347, tolerance 0.509619"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/diff: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 11.0, recomputed 10.9991, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/diff: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 14.34, recomputed 14.3412, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/diff: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 10.09, recomputed 10.0893, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/diff: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 15.38, recomputed 15.3793, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/diff: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/ratio: kind",
+   "ok": true,
+   "detail": "reported 'ratio', recomputed 'ratio'"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/ratio: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[1.552, 1.7769] vs [1.552, 1.7769]"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/ratio: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 1.552, recomputed 1.5514, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/ratio: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 1.7769, recomputed 1.7765, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/ratio: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 1.4986, recomputed 1.496, tolerance 0.06"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/ratio: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 1.8556, recomputed 1.8528, tolerance 0.06"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/ratio: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.552, recomputed 1.552, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/ratio: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.7769, recomputed 1.7769, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/ratio: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.4986, recomputed 1.4986, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/ratio: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.8556, recomputed 1.8556, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/ratio: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus: kind",
+   "ok": true,
+   "detail": "reported 'diff', recomputed 'diff'"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[3.16, 5.61] vs [3.16, 5.61]"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 3.16, recomputed 3.1491, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 5.61, recomputed 5.5845, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 2.47, recomputed 2.4638, tolerance 0.522784"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 6.35, recomputed 6.2911, tolerance 0.522784"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 3.16, recomputed 3.1596, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 5.61, recomputed 5.6067, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 2.47, recomputed 2.4712, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 6.35, recomputed 6.3544, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus/ratio: kind",
+   "ok": true,
+   "detail": "reported 'ratio', recomputed 'ratio'"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus/ratio: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[1.8497, 2.9008] vs [1.8497, 2.9008]"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus/ratio: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 1.8497, recomputed 1.8451, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus/ratio: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 2.9008, recomputed 2.8926, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus/ratio: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 1.6264, recomputed 1.6209, tolerance 0.06"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus/ratio: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 3.34, recomputed 3.3001, tolerance 0.06"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus/ratio: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.8497, recomputed 1.8497, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus/ratio: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 2.9008, recomputed 2.9008, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus/ratio: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.6264, recomputed 1.6264, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus/ratio: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 3.34, recomputed 3.34, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_long10plus/ratio: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert: kind",
+   "ok": true,
+   "detail": "reported 'diff', recomputed 'diff'"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[12.26, 18.06] vs [12.26, 18.06]"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 12.26, recomputed 12.2374, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 18.06, recomputed 18.0573, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 10.78, recomputed 10.7057, tolerance 0.523229"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 19.8, recomputed 19.8599, tolerance 0.523229"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 12.26, recomputed 12.2602, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 18.06, recomputed 18.0631, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 10.78, recomputed 10.7767, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 19.8, recomputed 19.7961, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert/ratio: kind",
+   "ok": true,
+   "detail": "reported 'ratio', recomputed 'ratio'"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert/ratio: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[1.705, 2.2153] vs [1.705, 2.2153]"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert/ratio: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 1.705, recomputed 1.7005, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert/ratio: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 2.2153, recomputed 2.2195, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert/ratio: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 1.6007, recomputed 1.601, tolerance 0.06"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert/ratio: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 2.4114, recomputed 2.4197, tolerance 0.06"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert/ratio: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.705, recomputed 1.705, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert/ratio: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 2.2153, recomputed 2.2153, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert/ratio: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.6007, recomputed 1.6007, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert/ratio: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 2.4114, recomputed 2.4114, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table2_rango_vs_proverbot/stratum_no_compcert/ratio: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/diff: kind",
+   "ok": true,
+   "detail": "reported 'diff', recomputed 'diff'"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/diff: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[-2.9, 7.99] vs [-2.9, 7.99]"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/diff: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported -2.9, recomputed -2.8708, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/diff: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 7.99, recomputed 7.9844, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/diff: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported -5.22, recomputed -5.2876, tolerance 0.585397"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/diff: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 11.03, recomputed 11.1362, tolerance 0.585397"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/diff: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported -2.9, recomputed -2.8973, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/diff: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 7.99, recomputed 7.9862, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/diff: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported -5.22, recomputed -5.2189, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/diff: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 11.03, recomputed 11.032, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/diff: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/ratio: kind",
+   "ok": true,
+   "detail": "reported 'ratio', recomputed 'ratio'"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/ratio: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[0.9015, 1.3046] vs [0.9015, 1.3046]"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/ratio: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 0.9015, recomputed 0.9027, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/ratio: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 1.3046, recomputed 1.3022, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/ratio: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported 0.8273, recomputed 0.8267, tolerance 0.06"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/ratio: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 1.458, recomputed 1.4518, tolerance 0.06"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/ratio: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 0.9015, recomputed 0.9015, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/ratio: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.3046, recomputed 1.3046, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/ratio: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 0.8273, recomputed 0.8273, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/ratio: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.458, recomputed 1.458, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity cutoff_rango_vs_tactician/ratio: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity noise_rango_vs_second_run_table5_set/diff: kind",
+   "ok": true,
+   "detail": "reported 'diff', recomputed 'diff'"
+  },
+  {
+   "name": "multiplicity noise_rango_vs_second_run_table5_set/diff: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[-3.99, 0.0] vs [-3.99, 0.0]"
+  },
+  {
+   "name": "multiplicity noise_rango_vs_second_run_table5_set/diff: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported -3.99, recomputed -3.9867, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity noise_rango_vs_second_run_table5_set/diff: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 0.0, recomputed 0.0, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity noise_rango_vs_second_run_table5_set/diff: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported -5.41, recomputed -5.3879, tolerance 0.7"
+  },
+  {
+   "name": "multiplicity noise_rango_vs_second_run_table5_set/diff: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 1.21, recomputed 1.1633, tolerance 0.7"
+  },
+  {
+   "name": "multiplicity noise_rango_vs_second_run_table5_set/diff: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported -3.99, recomputed -3.9894, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity noise_rango_vs_second_run_table5_set/diff: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 0.0, recomputed 0.0, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity noise_rango_vs_second_run_table5_set/diff: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported -5.41, recomputed -5.4075, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity noise_rango_vs_second_run_table5_set/diff: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.21, recomputed 1.2126, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity noise_rango_vs_second_run_table5_set/diff: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table4_rango_vs_no_lemmas/diff: kind",
+   "ok": true,
+   "detail": "reported 'diff', recomputed 'diff'"
+  },
+  {
+   "name": "multiplicity table4_rango_vs_no_lemmas/diff: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[-1.21, 3.19] vs [-1.21, 3.19]"
+  },
+  {
+   "name": "multiplicity table4_rango_vs_no_lemmas/diff: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported -1.21, recomputed -1.222, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table4_rango_vs_no_lemmas/diff: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 3.19, recomputed 3.2397, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table4_rango_vs_no_lemmas/diff: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported -2.42, recomputed -2.439, tolerance 0.7"
+  },
+  {
+   "name": "multiplicity table4_rango_vs_no_lemmas/diff: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 4.5, recomputed 4.5362, tolerance 0.7"
+  },
+  {
+   "name": "multiplicity table4_rango_vs_no_lemmas/diff: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported -1.21, recomputed -1.2072, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table4_rango_vs_no_lemmas/diff: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 3.19, recomputed 3.1873, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table4_rango_vs_no_lemmas/diff: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported -2.42, recomputed -2.423, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table4_rango_vs_no_lemmas/diff: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 4.5, recomputed 4.4965, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table4_rango_vs_no_lemmas/diff: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table6_bm25_vs_tfidf/diff: kind",
+   "ok": true,
+   "detail": "reported 'diff', recomputed 'diff'"
+  },
+  {
+   "name": "multiplicity table6_bm25_vs_tfidf/diff: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[-0.3, 0.96] vs [-0.3, 0.96]"
+  },
+  {
+   "name": "multiplicity table6_bm25_vs_tfidf/diff: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported -0.3, recomputed -0.2874, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table6_bm25_vs_tfidf/diff: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 0.96, recomputed 0.9519, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table6_bm25_vs_tfidf/diff: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported -0.65, recomputed -0.6456, tolerance 0.509619"
+  },
+  {
+   "name": "multiplicity table6_bm25_vs_tfidf/diff: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 1.31, recomputed 1.3212, tolerance 0.509619"
+  },
+  {
+   "name": "multiplicity table6_bm25_vs_tfidf/diff: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported -0.3, recomputed -0.3012, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table6_bm25_vs_tfidf/diff: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 0.96, recomputed 0.9587, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table6_bm25_vs_tfidf/diff: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported -0.65, recomputed -0.6478, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table6_bm25_vs_tfidf/diff: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.31, recomputed 1.3142, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table6_bm25_vs_tfidf/diff: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multiplicity table7_rango_vs_pre/diff: kind",
+   "ok": true,
+   "detail": "reported 'diff', recomputed 'diff'"
+  },
+  {
+   "name": "multiplicity table7_rango_vs_pre/diff: 95% interval equals the v1 file",
+   "ok": true,
+   "detail": "[-0.2, 1.43] vs [-0.2, 1.43]"
+  },
+  {
+   "name": "multiplicity table7_rango_vs_pre/diff: 95% bound lower (own draws)",
+   "ok": true,
+   "detail": "reported -0.2, recomputed -0.2056, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table7_rango_vs_pre/diff: 95% bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 1.43, recomputed 1.4321, tolerance 0.25"
+  },
+  {
+   "name": "multiplicity table7_rango_vs_pre/diff: Bonferroni bound lower (own draws)",
+   "ok": true,
+   "detail": "reported -0.68, recomputed -0.6865, tolerance 0.509619"
+  },
+  {
+   "name": "multiplicity table7_rango_vs_pre/diff: Bonferroni bound upper (own draws)",
+   "ok": true,
+   "detail": "reported 1.87, recomputed 1.8629, tolerance 0.509619"
+  },
+  {
+   "name": "multiplicity table7_rango_vs_pre/diff: 95% bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported -0.2, recomputed -0.195, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table7_rango_vs_pre/diff: 95% bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.43, recomputed 1.4341, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table7_rango_vs_pre/diff: Bonferroni bound lower (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported -0.68, recomputed -0.679, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table7_rango_vs_pre/diff: Bonferroni bound upper (amendment-stream replica)",
+   "ok": true,
+   "detail": "reported 1.87, recomputed 1.8685, tolerance 0.01"
+  },
+  {
+   "name": "multiplicity table7_rango_vs_pre/diff: Bonferroni interval contains the 95% interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "part B multiplicity: all 95% intervals equal the v1 file",
+   "ok": true,
+   "detail": "reported [True, 22], recomputed [True, 22]"
+  },
+  {
+   "name": "run directory holds a progress log",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run has its receipt",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: one-step and multi-step cells swapped",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "part A one_step_cell: wins a and b",
+    "part A one_step_cell: difference",
+    "part A one_step_cell: exact binomial p",
+    "part A one_step_cell: 95% bound lower (own draws)",
+    "part A one_step_cell: 95% bound upper (own draws)",
+    "part A one_step_cell: decision from own interval"
+   ],
+   "n_failed": 18
+  },
+  {
+   "name": "reorder: compcert and fourcolor strata rows swapped",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "part B primary: files and theorems per project"
+   ],
+   "n_failed": 1
+  },
+  {
+   "name": "reorder: two multiplicity intervals' values swapped",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "multiplicity primary_every_step_vs_first_step/diff: 95% interval equals the v1 file",
+    "multiplicity primary_every_step_vs_first_step/diff: 95% bound lower (own draws)",
+    "multiplicity primary_every_step_vs_first_step/diff: 95% bound upper (own draws)",
+    "multiplicity primary_every_step_vs_first_step/diff: 95% bound lower (amendment-stream replica)",
+    "multiplicity primary_every_step_vs_first_step/diff: 95% bound upper (amendment-stream replica)",
+    "multiplicity primary_every_step_vs_first_step/stratum_long5plus: 95% interval equals the v1 file"
+   ],
+   "n_failed": 11
+  },
+  {
+   "name": "score change: one-step difference +0.2 points",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "part A one_step_cell: difference",
+    "part A identity: one-step plus multi-step equals the primary difference"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "score change: one-step lower bound 0.75 to 0.2",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "part A one_step_cell: 95% bound lower (own draws)",
+    "part A one_step_cell: five stream intervals within 0.35 of pooled",
+    "part A one_step_cell: 95% bound lower (amendment-stream replica)"
+   ],
+   "n_failed": 3
+  },
+  {
+   "name": "score change: cutoff sign-flip p 0.527 to 0.04",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "part B cutoff_rango_vs_tactician: sign-flip p against the exact distribution"
+   ],
+   "n_failed": 1
+  },
+  {
+   "name": "score change: primary Bonferroni lower bound to 4.0",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "multiplicity primary_every_step_vs_first_step/diff: Bonferroni bound lower (own draws)",
+    "multiplicity primary_every_step_vs_first_step/diff: Bonferroni bound lower (amendment-stream replica)"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "score change: one-step share 0.2564 to 0.30",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "part A share of the gap: value"
+   ],
+   "n_failed": 1
+  },
+  {
+   "name": "membership change: one every-step win moved from the multi-step to the one-step cell",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "part A one_step_cell: wins a and b",
+    "part A multi_step_cell: wins a and b"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "membership change: project zfc dropped from the primary strata",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "part B primary: files and theorems per project",
+    "part B primary: identity per-project theorems sum to the set size"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "membership change: one theorem moved between three-way cells",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "part B three-way: eight cells"
+   ],
+   "n_failed": 1
+  },
+  {
+   "name": "membership change: one multiplicity interval dropped",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "part B multiplicity: k",
+    "part B multiplicity: interval set",
+    "part B multiplicity: all 95% intervals equal the v1 file"
+   ],
+   "n_failed": 3
+  },
+  {
+   "name": "label flip: one-step decision to 'no one-step component resolved'",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "part A one_step_cell: decision from own interval",
+    "part A one_step_cell: decision consistent with reported interval"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "label flip: multi-step decision to 'reverse multi-step component'",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "part A multi_step_cell: decision from own interval",
+    "part A multi_step_cell: decision consistent with reported interval"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "label flip: one-step wins attributed to the other system",
+   "target": "results file",
+   "rejected": true,
+   "failed_checks": [
+    "part A one_step_cell: wins a and b",
+    "part A identity: wins in the two cells add up to the discordant pairs"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "label flip: one every-step one-step win set to no proof",
+   "target": "rango.json",
+   "rejected": true,
+   "rejected_without_hash_check": true,
+   "failed_checks": [
+    "input hash rango.json",
+    "part A: primary difference",
+    "part A: discordant wins equal the v1 paired table",
+    "part A one_step_cell: wins a and b",
+    "part A one_step_cell: difference",
+    "part A one_step_cell: exact binomial p"
+   ],
+   "n_failed": 21
+  },
+  {
+   "name": "score change: that win's time set to 600.5 s",
+   "target": "rango.json",
+   "rejected": true,
+   "rejected_without_hash_check": true,
+   "failed_checks": [
+    "input hash rango.json",
+    "part A: primary difference",
+    "part A: discordant wins equal the v1 paired table",
+    "part A one_step_cell: wins a and b",
+    "part A one_step_cell: difference",
+    "part A one_step_cell: exact binomial p"
+   ],
+   "n_failed": 21
+  },
+  {
+   "name": "step change: one extra sentence in that win's proof",
+   "target": "rango.json",
+   "rejected": true,
+   "rejected_without_hash_check": true,
+   "failed_checks": [
+    "input hash rango.json",
+    "part A one_step_cell: wins a and b",
+    "part A one_step_cell: difference",
+    "part A one_step_cell: exact binomial p",
+    "part A multi_step_cell: wins a and b",
+    "part A multi_step_cell: difference"
+   ],
+   "n_failed": 16
+  },
+  {
+   "name": "membership change: one first-step theorem dropped",
+   "target": "rango-abl-first-step.json",
+   "rejected": true,
+   "rejected_without_hash_check": true,
+   "failed_checks": [
+    "input hash rango-abl-first-step.json",
+    "cohort: first-step key set equals the Table IV key set, 500 theorems",
+    "part A: n",
+    "part A: primary difference",
+    "part A multi_step_cell: difference",
+    "part A both proved: counts and mean steps"
+   ],
+   "n_failed": 24
+  },
+  {
+   "name": "reorder: every-step proof texts permuted across cohort theorems",
+   "target": "rango.json",
+   "rejected": true,
+   "rejected_without_hash_check": true,
+   "failed_checks": [
+    "input hash rango.json",
+    "part A one_step_cell: wins a and b",
+    "part A one_step_cell: difference",
+    "part A one_step_cell: exact binomial p",
+    "part A multi_step_cell: wins a and b",
+    "part A multi_step_cell: difference"
+   ],
+   "n_failed": 15
+  },
+  {
+   "name": "split: one first-step theorem relabelled to another project",
+   "target": "rango-abl-first-step.json",
+   "rejected": true,
+   "rejected_without_hash_check": true,
+   "failed_checks": [
+    "input hash rango-abl-first-step.json",
+    "cohort: first-step key set equals the Table IV key set, 500 theorems",
+    "part A: n",
+    "part A: primary difference",
+    "part A multi_step_cell: difference",
+    "part A both proved: counts and mean steps"
+   ],
+   "n_failed": 19
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "primary_diff_pp": 7.8,
+   "one_step_D1": {
+    "a": 11,
+    "b": 1,
+    "diff_pp": 2.0,
+    "ci95_pp": [
+     0.74,
+     3.47
+    ],
+    "decision": "one-step component present"
+   },
+   "multi_step_D2": {
+    "a": 39,
+    "b": 10,
+    "diff_pp": 5.8,
+    "ci95_pp": [
+     3.16,
+     8.48
+    ],
+    "decision": "multi-step component present"
+   },
+   "one_step_share_of_gap": {
+    "value": 0.2564,
+    "ci95": [
+     0.1087,
+     0.4286
+    ]
+   }
+  },
+  "part_a_counts": {
+   "both_proved": {
+    "n": 100,
+    "every_step_one_step": 20,
+    "first_step_one_step": 22,
+    "both_one_step": 11,
+    "mean_steps_every_step": 3.22,
+    "mean_steps_first_step": 4.15
+   },
+   "cross_recovery": {
+    "every_step_one_step_proved": 31,
+    "of_those_first_step_also_proved": 20,
+    "first_step_one_step_proved": 23,
+    "of_those_every_step_also_proved": 22
+   },
+   "length_bins": {
+    "every_step": {
+     "1 or less": 31,
+     "2": 32,
+     "3 to 4": 47,
+     "5 or more": 40,
+     "unproved": 350
+    },
+    "first_step": {
+     "1 or less": 23,
+     "2": 12,
+     "3 to 4": 39,
+     "5 or more": 37,
+     "unproved": 389
+    }
+   },
+   "step_count_diagnostic": {
+    "lines as written": {
+     "proofs": 261,
+     "sentence_equals_line_count": 106,
+     "cell_changes": 68
+    },
+    "lines after comment removal": {
+     "proofs": 261,
+     "sentence_equals_line_count": 105,
+     "cell_changes": 68
+    }
+   }
+  },
+  "part_b": {
+   "primary": {
+    "observed_total": 39,
+    "nonzero_files": 52,
+    "p_exact": 4.322711993243189e-06,
+    "unclustered_ci95_pp": [
+     4.8,
+     10.8
+    ],
+    "files": 216,
+    "single_file_projects": [
+     "hoare-tut"
+    ]
+   },
+   "one_step_cell": {
+    "observed_total": 10,
+    "nonzero_files": 11,
+    "p_exact": 0.0107421875,
+    "unclustered_ci95_pp": [
+     0.8,
+     3.4
+    ],
+    "files": 216,
+    "single_file_projects": [
+     "hoare-tut"
+    ]
+   },
+   "multi_step_cell": {
+    "observed_total": 29,
+    "nonzero_files": 42,
+    "p_exact": 0.00014557247595803346,
+    "unclustered_ci95_pp": [
+     3.2,
+     8.4
+    ],
+    "files": 216,
+    "single_file_projects": [
+     "hoare-tut"
+    ]
+   },
+   "table2_rango_vs_tactician": {
+    "observed_total": 750,
+    "nonzero_files": 267,
+    "p_exact": 6.1389838394316606e-21,
+    "unclustered_ci95_pp": [
+     6.43,
+     8.01
+    ],
+    "files": 446,
+    "single_file_projects": []
+   },
+   "table2_rango_vs_tactician_no_compcert": {
+    "observed_total": 200,
+    "nonzero_files": 157,
+    "p_exact": 3.743025871654441e-07,
+    "unclustered_ci95_pp": [
+     3.46,
+     5.83
+    ],
+    "files": 290,
+    "single_file_projects": []
+   },
+   "cutoff_rango_vs_tactician": {
+    "observed_total": 21,
+    "nonzero_files": 32,
+    "p_exact": 0.5265281377360225,
+    "unclustered_ci95_pp": [
+     -0.6,
+     4.18
+    ],
+    "files": 45,
+    "single_file_projects": []
+   }
+  },
+  "part_b_three_way_cells": {
+   "es0_fs0_np0": 330,
+   "es0_fs0_np1": 9,
+   "es0_fs1_np0": 7,
+   "es0_fs1_np1": 4,
+   "es1_fs0_np0": 43,
+   "es1_fs0_np1": 7,
+   "es1_fs1_np0": 18,
+   "es1_fs1_np1": 82
+  },
+  "part_b_multiplicity": {
+   "k": 22,
+   "bonferroni_level": 0.997727,
+   "intervals": [
+    {
+     "interval": "primary_every_step_vs_first_step/diff",
+     "ci95_own_draws": [
+      4.7325,
+      10.9589
+     ],
+     "bonferroni_own_draws": [
+      3.1238,
+      12.8737
+     ],
+     "bonferroni_tolerance_own_draws": 0.7,
+     "bonferroni_amendment_stream_replica": [
+      3.0702,
+      12.763
+     ]
+    },
+    {
+     "interval": "primary_every_step_vs_first_step/stratum_long5plus",
+     "ci95_own_draws": [
+      3.3591,
+      9.7561
+     ],
+     "bonferroni_own_draws": [
+      1.7891,
+      11.8878
+     ],
+     "bonferroni_tolerance_own_draws": 0.7801,
+     "bonferroni_amendment_stream_replica": [
+      1.7143,
+      11.8242
+     ]
+    },
+    {
+     "interval": "primary_every_step_vs_first_step/stratum_short1to4",
+     "ci95_own_draws": [
+      4.0268,
+      18.75
+     ],
+     "bonferroni_own_draws": [
+      0.0,
+      23.0874
+     ],
+     "bonferroni_tolerance_own_draws": 1.1993,
+     "bonferroni_amendment_stream_replica": [
+      0.0,
+      23.6678
+     ]
+    },
+    {
+     "interval": "primary_every_step_vs_first_step/interaction_long_minus_short_pp",
+     "ci95_own_draws": [
+      -12.8694,
+      3.1943
+     ],
+     "bonferroni_own_draws": [
+      -17.3849,
+      7.3686
+     ],
+     "bonferroni_tolerance_own_draws": 1.1993,
+     "bonferroni_amendment_stream_replica": [
+      -17.9583,
+      7.4124
+     ]
+    },
+    {
+     "interval": "table2_rango_vs_tactician/diff",
+     "ci95_own_draws": [
+      5.8051,
+      8.7026
+     ],
+     "bonferroni_own_draws": [
+      5.0614,
+      9.6103
+     ],
+     "bonferroni_tolerance_own_draws": 0.5096,
+     "bonferroni_amendment_stream_replica": [
+      5.1029,
+      9.5878
+     ]
+    },
+    {
+     "interval": "table2_rango_vs_tactician/ratio",
+     "ci95_own_draws": [
+      1.2275,
+      1.364
+     ],
+     "bonferroni_own_draws": [
+      1.1963,
+      1.4106
+     ],
+     "bonferroni_tolerance_own_draws": 0.06,
+     "bonferroni_amendment_stream_replica": [
+      1.1964,
+      1.4086
+     ]
+    },
+    {
+     "interval": "table2_rango_vs_tactician/stratum_long10plus",
+     "ci95_own_draws": [
+      1.2158,
+      3.4828
+     ],
+     "bonferroni_own_draws": [
+      0.598,
+      4.1284
+     ],
+     "bonferroni_tolerance_own_draws": 0.5228,
+     "bonferroni_amendment_stream_replica": [
+      0.5876,
+      4.1257
+     ]
+    },
+    {
+     "interval": "table2_rango_vs_tactician/stratum_long10plus/ratio",
+     "ci95_own_draws": [
+      1.2078,
+      1.7198
+     ],
+     "bonferroni_own_draws": [
+      1.0959,
+      1.9226
+     ],
+     "bonferroni_tolerance_own_draws": 0.06,
+     "bonferroni_amendment_stream_replica": [
+      1.0995,
+      1.9177
+     ]
+    },
+    {
+     "interval": "table2_rango_vs_tactician/stratum_no_compcert",
+     "ci95_own_draws": [
+      2.8887,
+      6.5101
+     ],
+     "bonferroni_own_draws": [
+      1.9978,
+      7.5746
+     ],
+     "bonferroni_tolerance_own_draws": 0.5232,
+     "bonferroni_amendment_stream_replica": [
+      2.0239,
+      7.6546
+     ]
+    },
+    {
+     "interval": "table2_rango_vs_tactician/stratum_no_compcert/ratio",
+     "ci95_own_draws": [
+      1.1028,
+      1.259
+     ],
+     "bonferroni_own_draws": [
+      1.0692,
+      1.3144
+     ],
+     "bonferroni_tolerance_own_draws": 0.06,
+     "bonferroni_amendment_stream_replica": [
+      1.0702,
+      1.3149
+     ]
+    },
+    {
+     "interval": "table2_rango_vs_proverbot/diff",
+     "ci95_own_draws": [
+      10.999,
+      14.3278
+     ],
+     "bonferroni_own_draws": [
+      10.0714,
+      15.347
+     ],
+     "bonferroni_tolerance_own_draws": 0.5096,
+     "bonferroni_amendment_stream_replica": [
+      10.0893,
+      15.3793
+     ]
+    },
+    {
+     "interval": "table2_rango_vs_proverbot/ratio",
+     "ci95_own_draws": [
+      1.5514,
+      1.7765
+     ],
+     "bonferroni_own_draws": [
+      1.496,
+      1.8528
+     ],
+     "bonferroni_tolerance_own_draws": 0.06,
+     "bonferroni_amendment_stream_replica": [
+      1.4986,
+      1.8556
+     ]
+    },
+    {
+     "interval": "table2_rango_vs_proverbot/stratum_long10plus",
+     "ci95_own_draws": [
+      3.1491,
+      5.5845
+     ],
+     "bonferroni_own_draws": [
+      2.4638,
+      6.2911
+     ],
+     "bonferroni_tolerance_own_draws": 0.5228,
+     "bonferroni_amendment_stream_replica": [
+      2.4712,
+      6.3544
+     ]
+    },
+    {
+     "interval": "table2_rango_vs_proverbot/stratum_long10plus/ratio",
+     "ci95_own_draws": [
+      1.8451,
+      2.8926
+     ],
+     "bonferroni_own_draws": [
+      1.6209,
+      3.3001
+     ],
+     "bonferroni_tolerance_own_draws": 0.06,
+     "bonferroni_amendment_stream_replica": [
+      1.6264,
+      3.34
+     ]
+    },
+    {
+     "interval": "table2_rango_vs_proverbot/stratum_no_compcert",
+     "ci95_own_draws": [
+      12.2374,
+      18.0573
+     ],
+     "bonferroni_own_draws": [
+      10.7057,
+      19.8599
+     ],
+     "bonferroni_tolerance_own_draws": 0.5232,
+     "bonferroni_amendment_stream_replica": [
+      10.7767,
+      19.7961
+     ]
+    },
+    {
+     "interval": "table2_rango_vs_proverbot/stratum_no_compcert/ratio",
+     "ci95_own_draws": [
+      1.7005,
+      2.2195
+     ],
+     "bonferroni_own_draws": [
+      1.601,
+      2.4197
+     ],
+     "bonferroni_tolerance_own_draws": 0.06,
+     "bonferroni_amendment_stream_replica": [
+      1.6007,
+      2.4114
+     ]
+    },
+    {
+     "interval": "cutoff_rango_vs_tactician/diff",
+     "ci95_own_draws": [
+      -2.8708,
+      7.9844
+     ],
+     "bonferroni_own_draws": [
+      -5.2876,
+      11.1362
+     ],
+     "bonferroni_tolerance_own_draws": 0.5854,
+     "bonferroni_amendment_stream_replica": [
+      -5.2189,
+      11.032
+     ]
+    },
+    {
+     "interval": "cutoff_rango_vs_tactician/ratio",
+     "ci95_own_draws": [
+      0.9027,
+      1.3022
+     ],
+     "bonferroni_own_draws": [
+      0.8267,
+      1.4518
+     ],
+     "bonferroni_tolerance_own_draws": 0.06,
+     "bonferroni_amendment_stream_replica": [
+      0.8273,
+      1.458
+     ]
+    },
+    {
+     "interval": "noise_rango_vs_second_run_table5_set/diff",
+     "ci95_own_draws": [
+      -3.9867,
+      0.0
+     ],
+     "bonferroni_own_draws": [
+      -5.3879,
+      1.1633
+     ],
+     "bonferroni_tolerance_own_draws": 0.7,
+     "bonferroni_amendment_stream_replica": [
+      -5.4075,
+      1.2126
+     ]
+    },
+    {
+     "interval": "table4_rango_vs_no_lemmas/diff",
+     "ci95_own_draws": [
+      -1.222,
+      3.2397
+     ],
+     "bonferroni_own_draws": [
+      -2.439,
+      4.5362
+     ],
+     "bonferroni_tolerance_own_draws": 0.7,
+     "bonferroni_amendment_stream_replica": [
+      -2.423,
+      4.4965
+     ]
+    },
+    {
+     "interval": "table6_bm25_vs_tfidf/diff",
+     "ci95_own_draws": [
+      -0.2874,
+      0.9519
+     ],
+     "bonferroni_own_draws": [
+      -0.6456,
+      1.3212
+     ],
+     "bonferroni_tolerance_own_draws": 0.5096,
+     "bonferroni_amendment_stream_replica": [
+      -0.6478,
+      1.3142
+     ]
+    },
+    {
+     "interval": "table7_rango_vs_pre/diff",
+     "ci95_own_draws": [
+      -0.2056,
+      1.4321
+     ],
+     "bonferroni_own_draws": [
+      -0.6865,
+      1.8629
+     ],
+     "bonferroni_tolerance_own_draws": 0.5096,
+     "bonferroni_amendment_stream_replica": [
+      -0.679,
+      1.8685
+     ]
+    }
+   ]
+  },
+  "same_stream_replica_informational": {
+   "one_step_cell": {
+    "ci95_pp": [
+     0.75,
+     3.46
+    ],
+    "max_gap_to_reported": 0.0043
+   },
+   "multi_step_cell": {
+    "ci95_pp": [
+     3.14,
+     8.5
+    ],
+    "max_gap_to_reported": 0.0047
+   },
+   "one_step_share_of_gap": {
+    "ci95": [
+     0.1087,
+     0.4286
+    ],
+    "resamples_with_zero_gap": 0
+   }
+  }
+ },
+ "seconds": 85.2
+}

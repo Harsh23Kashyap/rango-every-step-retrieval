@@ -1,0 +1,66 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh venv environment/.venv-clean-rerun built by `uv sync --frozen` from environment/uv.lock with UV_NO_CACHE=1 (every wheel downloaded again; iniconfig==2.3.1, numpy==2.2.6, packaging==26.4, pandas==2.2.3, pluggy==1.7.0, pytest==8.3.5, python-dateutil==4.0.0, pytz==2026.6, scipy==1.15.3, tzdata==2026.6); runs under `env -i` with only HOME and PATH=/usr/bin:/bin, PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1, python -B, pytest -p no:cacheprovider; new run directories",
+ "commands": [
+  "cd environment && env -i HOME=$HOME PATH=/opt/homebrew/bin:/usr/bin:/bin UV_NO_CACHE=1 UV_PROJECT_ENVIRONMENT=$PWD/.venv-clean-rerun uv sync --frozen",
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env -i HOME=$HOME PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 <pkg>/environment/.venv-clean-rerun/bin/python -B -m pytest -q -p no:cacheprovider <pkg>/tests",
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env -i (same) <pkg>/environment/.venv-clean-rerun/bin/python -B <pkg>/scripts/run_with_receipt.py --label clean-rerun",
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env -i (same) <pkg>/environment/.venv-clean-rerun/bin/python -B <pkg>/scripts/baseline.py",
+  "environment/.venv-clean-rerun/bin/python -B validate/compare_rerun.py --baseline-ref results/baseline/run-20261209T012532/baseline.json --baseline-new results/baseline/run-20261209T023302/baseline.json"
+ ],
+ "methods_rerun": [
+  "primary: every-step vs first-step-only Rango, strata, interaction, length bins, per-project, sign test, LOPO",
+  "control: released first-step-only Rango (rango-abl-first-step.json)",
+  "secondary 1: Table II Rango vs Tactician and vs Proverbot",
+  "secondary 2: cutoff set",
+  "secondary 3: noise floor (two released Rango runs)",
+  "secondary 4: Tables IV, VI, VII paired gaps",
+  "baseline replay of Tables II to VIII and Fig. 5 plus the development slice",
+  "14 sealed tests"
+ ],
+ "compared": {
+  "extension": {
+   "file": "results/extension/clean-rerun/extension-results.json",
+   "against": "results/extension/primary/extension-results.json",
+   "leaf_paths": 592
+  },
+  "baseline": {
+   "file": "results/baseline/run-20261209T023302/baseline.json",
+   "against": "results/baseline/run-20261209T012532/baseline.json",
+   "leaf_paths": 301
+  },
+  "tests": {
+   "log": "private/rerun/pytest-clean.log",
+   "passed": 14,
+   "expected": 14
+  }
+ },
+ "compared_paths_sample": [
+  "cutoff_rango_vs_tactician.by_project.bb5.a",
+  "cutoff_rango_vs_tactician.by_project.bb5.a_only",
+  "cutoff_rango_vs_tactician.by_project.bb5.b",
+  "cutoff_rango_vs_tactician.by_project.bb5.b_only",
+  "cutoff_rango_vs_tactician.by_project.bb5.both",
+  "...",
+  "dev_slice.files",
+  "dev_slice.interval_width.no_lemmas.ci_pp[0]",
+  "dev_slice.interval_width.no_lemmas.ci_pp[1]"
+ ],
+ "excluded_fields": [
+  "label",
+  "seconds"
+ ],
+ "tolerances": {
+  "counts, rounded estimates, ratios, p values, decision": "exact",
+  "interval bounds (fields named ci95*)": "absolute 0.01 points"
+ },
+ "hashes": {
+  "results/extension/primary/extension-results.json": "f34b20638d8b15e0d2050cf20795efdad70e5f550471a0e4b2e749db80b60056",
+  "results/extension/clean-rerun/extension-results.json": "d8ed4e624c12685c397ee34f445aa9ae9fa13180e29e548065fa31f1e11a2669",
+  "results/baseline/run-20261209T012532/baseline.json": "089bef1858f2f44c482d52eeb4e602220ad110059047ea2a409b838f6a85f87e",
+  "results/baseline/run-20261209T023302/baseline.json": "089bef1858f2f44c482d52eeb4e602220ad110059047ea2a409b838f6a85f87e",
+  "environment/uv.lock": "210dac3d3538734bd666bf7dd15275a780dbf2b19c53dc0097df97e1f4388cb5"
+ },
+ "matched": true,
+ "differences": []
+}

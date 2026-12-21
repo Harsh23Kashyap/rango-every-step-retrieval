@@ -1,0 +1,9 @@
+{
+ "slug": "rango-every-step-retrieval",
+ "institution": "University of Massachusetts Amherst",
+ "area": "software engineering: retrieval-augmented proof synthesis for Coq",
+ "accent": "#47945e",
+ "type_pairing": "Martian Mono headings and identifiers / Literata text",
+ "archetype": "proof-sheet split: question, finding, control and one saved theorem left, the 500-cell theorem sheet right; paper half and study half below; case inspector with project comparison and export further down",
+ "signature": "theorem sheet: each of the 500 Table IV theorems is one cell, grouped by project, filled by its paired outcome (proved by both runs, every-step only, first-step-only only, neither), with a finite project-by-project tally replay; every cell opens its case"
+}

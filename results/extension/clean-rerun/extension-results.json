@@ -1,0 +1,1006 @@
+{
+ "label": "clean-rerun",
+ "seeds": [
+  11,
+  23,
+  37,
+  53,
+  71
+ ],
+ "n_boot_per_seed": 10000,
+ "margin_pp": 4.0,
+ "primary_every_step_vs_first_step": {
+  "diff": {
+   "n": 500,
+   "a_proved": 150,
+   "b_proved": 111,
+   "paired": {
+    "both": 100,
+    "a_only": 50,
+    "b_only": 11,
+    "neither": 339
+   },
+   "mcnemar_p": 4.588831219506234e-07,
+   "diff_pp": 7.8,
+   "ci95_pp": [
+    4.73,
+    11.0
+   ],
+   "ci95_pp_per_seed": [
+    [
+     4.69,
+     11.01
+    ],
+    [
+     4.69,
+     11.02
+    ],
+    [
+     4.69,
+     11.01
+    ],
+    [
+     4.79,
+     11.0
+    ],
+    [
+     4.77,
+     10.91
+    ]
+   ]
+  },
+  "stratum_long5plus": {
+   "n": 357,
+   "a_proved": 65,
+   "b_proved": 42,
+   "paired": {
+    "both": 37,
+    "a_only": 28,
+    "b_only": 5,
+    "neither": 287
+   },
+   "mcnemar_p": 6.618769839406013e-05,
+   "diff_pp": 6.44,
+   "ci95_pp": [
+    3.35,
+    9.75
+   ]
+  },
+  "stratum_short1to4": {
+   "n": 143,
+   "a_proved": 85,
+   "b_proved": 69,
+   "paired": {
+    "both": 63,
+    "a_only": 22,
+    "b_only": 6,
+    "neither": 52
+   },
+   "mcnemar_p": 0.0037191659212112427,
+   "diff_pp": 11.19,
+   "ci95_pp": [
+    4.0,
+    18.75
+   ]
+  },
+  "interaction_long_minus_short_pp": {
+   "value": -4.75,
+   "ci95_pp": [
+    -12.87,
+    3.17
+   ]
+  },
+  "decision": "every-step better",
+  "by_length_bin": {
+   "1-4": {
+    "n": 143,
+    "every_step": 85,
+    "first_step": 69
+   },
+   "13-16": {
+    "n": 41,
+    "every_step": 6,
+    "first_step": 1
+   },
+   "17-20": {
+    "n": 36,
+    "every_step": 1,
+    "first_step": 2
+   },
+   "21+": {
+    "n": 101,
+    "every_step": 2,
+    "first_step": 1
+   },
+   "5-8": {
+    "n": 116,
+    "every_step": 41,
+    "first_step": 28
+   },
+   "9-12": {
+    "n": 63,
+    "every_step": 15,
+    "first_step": 10
+   }
+  },
+  "by_project": {
+   "buchberger": {
+    "n": 46,
+    "a": 7,
+    "b": 8,
+    "both": 5,
+    "a_only": 2,
+    "b_only": 3,
+    "neither": 36,
+    "mcnemar_p": 1.0
+   },
+   "compcert": {
+    "n": 278,
+    "a": 86,
+    "b": 62,
+    "both": 58,
+    "a_only": 28,
+    "b_only": 4,
+    "neither": 188,
+    "mcnemar_p": 1.9301194697618484e-05
+   },
+   "dblib": {
+    "n": 11,
+    "a": 6,
+    "b": 4,
+    "both": 4,
+    "a_only": 2,
+    "b_only": 0,
+    "neither": 5,
+    "mcnemar_p": 0.5
+   },
+   "ext-lib": {
+    "n": 9,
+    "a": 5,
+    "b": 5,
+    "both": 5,
+    "a_only": 0,
+    "b_only": 0,
+    "neither": 4,
+    "mcnemar_p": 1.0
+   },
+   "fourcolor": {
+    "n": 66,
+    "a": 15,
+    "b": 9,
+    "both": 6,
+    "a_only": 9,
+    "b_only": 3,
+    "neither": 48,
+    "mcnemar_p": 0.14599609375
+   },
+   "hoare-tut": {
+    "n": 1,
+    "a": 0,
+    "b": 0,
+    "both": 0,
+    "a_only": 0,
+    "b_only": 0,
+    "neither": 1,
+    "mcnemar_p": 1.0
+   },
+   "huffman": {
+    "n": 14,
+    "a": 7,
+    "b": 7,
+    "both": 7,
+    "a_only": 0,
+    "b_only": 0,
+    "neither": 7,
+    "mcnemar_p": 1.0
+   },
+   "math-classes": {
+    "n": 29,
+    "a": 8,
+    "b": 4,
+    "both": 4,
+    "a_only": 4,
+    "b_only": 0,
+    "neither": 21,
+    "mcnemar_p": 0.125
+   },
+   "poltac": {
+    "n": 11,
+    "a": 8,
+    "b": 6,
+    "both": 6,
+    "a_only": 2,
+    "b_only": 0,
+    "neither": 3,
+    "mcnemar_p": 0.5
+   },
+   "reglang": {
+    "n": 14,
+    "a": 0,
+    "b": 1,
+    "both": 0,
+    "a_only": 0,
+    "b_only": 1,
+    "neither": 13,
+    "mcnemar_p": 1.0
+   },
+   "zfc": {
+    "n": 14,
+    "a": 4,
+    "b": 2,
+    "both": 2,
+    "a_only": 2,
+    "b_only": 0,
+    "neither": 10,
+    "mcnemar_p": 0.5
+   },
+   "zorns-lemma": {
+    "n": 7,
+    "a": 4,
+    "b": 3,
+    "both": 3,
+    "a_only": 1,
+    "b_only": 0,
+    "neither": 3,
+    "mcnemar_p": 1.0
+   }
+  },
+  "sign_test": {
+   "projects_a_more": 7,
+   "projects_b_more": 2,
+   "ties": 3,
+   "p": 0.1796875
+  },
+  "leave_one_project_out_ratio": {
+   "buchberger": 1.3883,
+   "compcert": 1.3061,
+   "dblib": 1.3458,
+   "ext-lib": 1.3679,
+   "fourcolor": 1.3235,
+   "hoare-tut": 1.3514,
+   "huffman": 1.375,
+   "math-classes": 1.3271,
+   "poltac": 1.3524,
+   "reglang": 1.3636,
+   "zfc": 1.3394,
+   "zorns-lemma": 1.3519
+  }
+ },
+ "table2_rango_vs_tactician": {
+  "diff": {
+   "n": 10396,
+   "a_proved": 3325,
+   "b_proved": 2575,
+   "paired": {
+    "both": 2034,
+    "a_only": 1291,
+    "b_only": 541,
+    "neither": 6530
+   },
+   "mcnemar_p": 1.4904289355229877e-70,
+   "diff_pp": 7.21,
+   "ci95_pp": [
+    5.8,
+    8.71
+   ],
+   "ci95_pp_per_seed": [
+    [
+     5.81,
+     8.69
+    ],
+    [
+     5.8,
+     8.73
+    ],
+    [
+     5.85,
+     8.68
+    ],
+    [
+     5.78,
+     8.72
+    ],
+    [
+     5.79,
+     8.71
+    ]
+   ]
+  },
+  "ratio": {
+   "ratio": 1.2913,
+   "ci95": [
+    1.2276,
+    1.3641
+   ]
+  },
+  "stratum_long10plus": {
+   "n": 4389,
+   "a_proved": 339,
+   "b_proved": 236,
+   "paired": {
+    "both": 120,
+    "a_only": 219,
+    "b_only": 116,
+    "neither": 3934
+   },
+   "mcnemar_p": 1.9544325136504045e-08,
+   "diff_pp": 2.35,
+   "ci95_pp": [
+    1.21,
+    3.5
+   ],
+   "ratio": 1.4364,
+   "ratio_ci95": [
+    1.2066,
+    1.7202
+   ]
+  },
+  "stratum_no_compcert": {
+   "n": 4305,
+   "a_proved": 1348,
+   "b_proved": 1148,
+   "paired": {
+    "both": 907,
+    "a_only": 441,
+    "b_only": 241,
+    "neither": 2716
+   },
+   "mcnemar_p": 1.6549331774710312e-14,
+   "diff_pp": 4.65,
+   "ci95_pp": [
+    2.9,
+    6.53
+   ],
+   "ratio": 1.1742,
+   "ratio_ci95": [
+    1.1039,
+    1.2599
+   ]
+  },
+  "by_project": {
+   "buchberger": {
+    "n": 658,
+    "a": 180,
+    "b": 150,
+    "both": 113,
+    "a_only": 67,
+    "b_only": 37,
+    "neither": 441,
+    "mcnemar_p": 0.004232546845609295
+   },
+   "compcert": {
+    "n": 6091,
+    "a": 1977,
+    "b": 1427,
+    "both": 1127,
+    "a_only": 850,
+    "b_only": 300,
+    "neither": 3814,
+    "mcnemar_p": 2.46972674051652e-61
+   },
+   "dblib": {
+    "n": 138,
+    "a": 74,
+    "b": 67,
+    "both": 58,
+    "a_only": 16,
+    "b_only": 9,
+    "neither": 55,
+    "mcnemar_p": 0.2295229434967041
+   },
+   "ext-lib": {
+    "n": 165,
+    "a": 105,
+    "b": 102,
+    "both": 89,
+    "a_only": 16,
+    "b_only": 13,
+    "neither": 47,
+    "mcnemar_p": 0.711071103811264
+   },
+   "fourcolor": {
+    "n": 1341,
+    "a": 212,
+    "b": 155,
+    "both": 103,
+    "a_only": 109,
+    "b_only": 52,
+    "neither": 1077,
+    "mcnemar_p": 8.2883652550846e-06
+   },
+   "hoare-tut": {
+    "n": 25,
+    "a": 8,
+    "b": 7,
+    "both": 7,
+    "a_only": 1,
+    "b_only": 0,
+    "neither": 17,
+    "mcnemar_p": 1.0
+   },
+   "huffman": {
+    "n": 256,
+    "a": 82,
+    "b": 57,
+    "both": 48,
+    "a_only": 34,
+    "b_only": 9,
+    "neither": 165,
+    "mcnemar_p": 0.00017015517460094998
+   },
+   "math-classes": {
+    "n": 763,
+    "a": 303,
+    "b": 242,
+    "both": 190,
+    "a_only": 113,
+    "b_only": 52,
+    "neither": 408,
+    "mcnemar_p": 2.3282140481738736e-06
+   },
+   "poltac": {
+    "n": 259,
+    "a": 216,
+    "b": 216,
+    "both": 188,
+    "a_only": 28,
+    "b_only": 28,
+    "neither": 15,
+    "mcnemar_p": 1.0
+   },
+   "reglang": {
+    "n": 318,
+    "a": 42,
+    "b": 38,
+    "both": 23,
+    "a_only": 19,
+    "b_only": 15,
+    "neither": 261,
+    "mcnemar_p": 0.6075913612730801
+   },
+   "zfc": {
+    "n": 207,
+    "a": 75,
+    "b": 78,
+    "both": 61,
+    "a_only": 14,
+    "b_only": 17,
+    "neither": 115,
+    "mcnemar_p": 0.720100131817162
+   },
+   "zorns-lemma": {
+    "n": 175,
+    "a": 51,
+    "b": 36,
+    "both": 27,
+    "a_only": 24,
+    "b_only": 9,
+    "neither": 115,
+    "mcnemar_p": 0.013530986849218607
+   }
+  },
+  "sign_test": {
+   "projects_a_more": 10,
+   "projects_b_more": 1,
+   "ties": 1,
+   "p": 0.01171875
+  },
+  "leave_one_project_out_ratio": {
+   "buchberger": 1.2969,
+   "compcert": 1.1742,
+   "dblib": 1.2963,
+   "ext-lib": 1.3021,
+   "fourcolor": 1.2864,
+   "hoare-tut": 1.2917,
+   "huffman": 1.2879,
+   "math-classes": 1.2953,
+   "poltac": 1.3179,
+   "reglang": 1.294,
+   "zfc": 1.3016,
+   "zorns-lemma": 1.2895
+  },
+  "exclusive_win_short_share": {
+   "a": {
+    "exclusive_wins": 1291,
+    "with_1_to_2_human_tactics": 225,
+    "share": 0.1743
+   },
+   "b": {
+    "exclusive_wins": 541,
+    "with_1_to_2_human_tactics": 87,
+    "share": 0.1608
+   }
+  }
+ },
+ "table2_rango_vs_proverbot": {
+  "diff": {
+   "n": 10396,
+   "a_proved": 3325,
+   "b_proved": 2007,
+   "paired": {
+    "both": 1608,
+    "a_only": 1717,
+    "b_only": 399,
+    "neither": 6672
+   },
+   "mcnemar_p": 4.8336851402007597e-194,
+   "diff_pp": 12.68,
+   "ci95_pp": [
+    11.0,
+    14.34
+   ],
+   "ci95_pp_per_seed": [
+    [
+     11.0,
+     14.33
+    ],
+    [
+     10.97,
+     14.37
+    ],
+    [
+     11.0,
+     14.29
+    ],
+    [
+     11.02,
+     14.35
+    ],
+    [
+     11.02,
+     14.35
+    ]
+   ]
+  },
+  "ratio": {
+   "ratio": 1.6567,
+   "ci95": [
+    1.552,
+    1.7769
+   ]
+  },
+  "stratum_long10plus": {
+   "n": 4389,
+   "a_proved": 339,
+   "b_proved": 147,
+   "paired": {
+    "both": 66,
+    "a_only": 273,
+    "b_only": 81,
+    "neither": 3969
+   },
+   "mcnemar_p": 1.8944771030457677e-25,
+   "diff_pp": 4.37,
+   "ci95_pp": [
+    3.16,
+    5.61
+   ],
+   "ratio": 2.3061,
+   "ratio_ci95": [
+    1.8497,
+    2.9008
+   ]
+  },
+  "stratum_no_compcert": {
+   "n": 4305,
+   "a_proved": 1348,
+   "b_proved": 699,
+   "paired": {
+    "both": 582,
+    "a_only": 766,
+    "b_only": 117,
+    "neither": 2840
+   },
+   "mcnemar_p": 1.4027280177541478e-117,
+   "diff_pp": 15.08,
+   "ci95_pp": [
+    12.26,
+    18.06
+   ],
+   "ratio": 1.9285,
+   "ratio_ci95": [
+    1.705,
+    2.2153
+   ]
+  },
+  "by_project": {
+   "buchberger": {
+    "n": 658,
+    "a": 180,
+    "b": 103,
+    "both": 89,
+    "a_only": 91,
+    "b_only": 14,
+    "neither": 464,
+    "mcnemar_p": 5.322015987015649e-15
+   },
+   "compcert": {
+    "n": 6091,
+    "a": 1977,
+    "b": 1308,
+    "both": 1026,
+    "a_only": 951,
+    "b_only": 282,
+    "neither": 3832,
+    "mcnemar_p": 4.496241430948857e-85
+   },
+   "dblib": {
+    "n": 138,
+    "a": 74,
+    "b": 51,
+    "both": 45,
+    "a_only": 29,
+    "b_only": 6,
+    "neither": 58,
+    "mcnemar_p": 0.0001168418675661087
+   },
+   "ext-lib": {
+    "n": 165,
+    "a": 105,
+    "b": 32,
+    "both": 29,
+    "a_only": 76,
+    "b_only": 3,
+    "neither": 57,
+    "mcnemar_p": 2.72109334305444e-19
+   },
+   "fourcolor": {
+    "n": 1341,
+    "a": 212,
+    "b": 133,
+    "both": 83,
+    "a_only": 129,
+    "b_only": 50,
+    "neither": 1079,
+    "mcnemar_p": 3.0975553418291926e-09
+   },
+   "hoare-tut": {
+    "n": 25,
+    "a": 8,
+    "b": 7,
+    "both": 7,
+    "a_only": 1,
+    "b_only": 0,
+    "neither": 17,
+    "mcnemar_p": 1.0
+   },
+   "huffman": {
+    "n": 256,
+    "a": 82,
+    "b": 47,
+    "both": 37,
+    "a_only": 45,
+    "b_only": 10,
+    "neither": 164,
+    "mcnemar_p": 2.0572645155203517e-06
+   },
+   "math-classes": {
+    "n": 763,
+    "a": 303,
+    "b": 98,
+    "both": 84,
+    "a_only": 219,
+    "b_only": 14,
+    "neither": 446,
+    "mcnemar_p": 1.655883695668878e-48
+   },
+   "poltac": {
+    "n": 259,
+    "a": 216,
+    "b": 140,
+    "both": 133,
+    "a_only": 83,
+    "b_only": 7,
+    "neither": 36,
+    "mcnemar_p": 1.3151874833452022e-17
+   },
+   "reglang": {
+    "n": 318,
+    "a": 42,
+    "b": 29,
+    "both": 24,
+    "a_only": 18,
+    "b_only": 5,
+    "neither": 271,
+    "mcnemar_p": 0.010622024536132812
+   },
+   "zfc": {
+    "n": 207,
+    "a": 75,
+    "b": 37,
+    "both": 31,
+    "a_only": 44,
+    "b_only": 6,
+    "neither": 126,
+    "mcnemar_p": 3.243740565039843e-08
+   },
+   "zorns-lemma": {
+    "n": 175,
+    "a": 51,
+    "b": 22,
+    "both": 20,
+    "a_only": 31,
+    "b_only": 2,
+    "neither": 122,
+    "mcnemar_p": 1.3085082173347473e-07
+   }
+  },
+  "sign_test": {
+   "projects_a_more": 12,
+   "projects_b_more": 0,
+   "ties": 0,
+   "p": 0.00048828125
+  },
+  "leave_one_project_out_ratio": {
+   "buchberger": 1.6518,
+   "compcert": 1.9285,
+   "dblib": 1.6621,
+   "ext-lib": 1.6304,
+   "fourcolor": 1.6612,
+   "hoare-tut": 1.6585,
+   "huffman": 1.6546,
+   "math-classes": 1.583,
+   "poltac": 1.6652,
+   "reglang": 1.6598,
+   "zfc": 1.6497,
+   "zorns-lemma": 1.6494
+  },
+  "exclusive_win_short_share": {
+   "a": {
+    "exclusive_wins": 1717,
+    "with_1_to_2_human_tactics": 348,
+    "share": 0.2027
+   },
+   "b": {
+    "exclusive_wins": 399,
+    "with_1_to_2_human_tactics": 63,
+    "share": 0.1579
+   }
+  }
+ },
+ "cutoff_rango_vs_tactician": {
+  "diff": {
+   "n": 1171,
+   "a_proved": 352,
+   "b_proved": 331,
+   "paired": {
+    "both": 240,
+    "a_only": 112,
+    "b_only": 91,
+    "neither": 728
+   },
+   "mcnemar_p": 0.16023471336290193,
+   "diff_pp": 1.79,
+   "ci95_pp": [
+    -2.9,
+    7.99
+   ],
+   "ci95_pp_per_seed": [
+    [
+     -2.87,
+     8.06
+    ],
+    [
+     -2.89,
+     7.98
+    ],
+    [
+     -2.85,
+     7.86
+    ],
+    [
+     -2.88,
+     8.15
+    ],
+    [
+     -2.99,
+     7.87
+    ]
+   ]
+  },
+  "ratio": {
+   "ratio": 1.0634,
+   "ci95": [
+    0.9015,
+    1.3046
+   ]
+  },
+  "by_project": {
+   "bb5": {
+    "n": 483,
+    "a": 186,
+    "b": 163,
+    "both": 138,
+    "a_only": 48,
+    "b_only": 25,
+    "neither": 272,
+    "mcnemar_p": 0.009542211425865477
+   },
+   "pnvrocqlib": {
+    "n": 688,
+    "a": 166,
+    "b": 168,
+    "both": 102,
+    "a_only": 64,
+    "b_only": 66,
+    "neither": 456,
+    "mcnemar_p": 0.9301553393082165
+   }
+  },
+  "sign_test": {
+   "projects_a_more": 1,
+   "projects_b_more": 1,
+   "ties": 0,
+   "p": 1.0
+  },
+  "leave_one_project_out_ratio": {
+   "bb5": 0.9881,
+   "pnvrocqlib": 1.1411
+  }
+ },
+ "noise_rango_vs_second_run_table5_set": {
+  "diff": {
+   "n": 500,
+   "a_proved": 160,
+   "b_proved": 170,
+   "paired": {
+    "both": 147,
+    "a_only": 13,
+    "b_only": 23,
+    "neither": 317
+   },
+   "mcnemar_p": 0.13249816396273675,
+   "diff_pp": -2.0,
+   "ci95_pp": [
+    -3.99,
+    0.0
+   ],
+   "ci95_pp_per_seed": [
+    [
+     -4.01,
+     0.0
+    ],
+    [
+     -3.97,
+     -0.21
+    ],
+    [
+     -4.0,
+     0.0
+    ],
+    [
+     -3.99,
+     0.0
+    ],
+    [
+     -3.95,
+     0.0
+    ]
+   ]
+  }
+ },
+ "table4_rango_vs_no_lemmas": {
+  "diff": {
+   "n": 500,
+   "a_proved": 150,
+   "b_proved": 145,
+   "paired": {
+    "both": 131,
+    "a_only": 19,
+    "b_only": 14,
+    "neither": 336
+   },
+   "mcnemar_p": 0.48685024166479707,
+   "diff_pp": 1.0,
+   "ci95_pp": [
+    -1.21,
+    3.19
+   ],
+   "ci95_pp_per_seed": [
+    [
+     -1.21,
+     3.23
+    ],
+    [
+     -1.23,
+     3.19
+    ],
+    [
+     -1.19,
+     3.22
+    ],
+    [
+     -1.19,
+     3.14
+    ],
+    [
+     -1.24,
+     3.16
+    ]
+   ]
+  }
+ },
+ "table6_bm25_vs_tfidf": {
+  "diff": {
+   "n": 10396,
+   "a_proved": 3325,
+   "b_proved": 3291,
+   "paired": {
+    "both": 2823,
+    "a_only": 502,
+    "b_only": 468,
+    "neither": 6603
+   },
+   "mcnemar_p": 0.28933699312108,
+   "diff_pp": 0.33,
+   "ci95_pp": [
+    -0.3,
+    0.96
+   ],
+   "ci95_pp_per_seed": [
+    [
+     -0.29,
+     0.97
+    ],
+    [
+     -0.3,
+     0.95
+    ],
+    [
+     -0.3,
+     0.96
+    ],
+    [
+     -0.31,
+     0.96
+    ],
+    [
+     -0.3,
+     0.95
+    ]
+   ]
+  }
+ },
+ "table7_rango_vs_pre": {
+  "diff": {
+   "n": 10396,
+   "a_proved": 3325,
+   "b_proved": 3259,
+   "paired": {
+    "both": 2726,
+    "a_only": 599,
+    "b_only": 533,
+    "neither": 6538
+   },
+   "mcnemar_p": 0.053320835204668425,
+   "diff_pp": 0.63,
+   "ci95_pp": [
+    -0.2,
+    1.43
+   ],
+   "ci95_pp_per_seed": [
+    [
+     -0.2,
+     1.43
+    ],
+    [
+     -0.18,
+     1.44
+    ],
+    [
+     -0.2,
+     1.44
+    ],
+    [
+     -0.21,
+     1.44
+    ],
+    [
+     -0.18,
+     1.42
+    ]
+   ]
+  }
+ },
+ "seconds": 17.9
+}

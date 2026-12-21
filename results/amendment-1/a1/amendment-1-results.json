@@ -1,0 +1,801 @@
+{
+ "run_id": "a1",
+ "amendment": "AMENDMENT-1.md",
+ "bootstrap_streams": [
+  11,
+  23,
+  37,
+  53,
+  71
+ ],
+ "n_boot_per_stream": 10000,
+ "sign_flip": {
+  "seed": 20261210,
+  "n_flip": 200000
+ },
+ "step_count_diagnostic": {
+  "proofs": 261,
+  "sentence_equals_line_count": 105,
+  "cell_changes": 68
+ },
+ "part_a_generated_length": {
+  "n": 500,
+  "primary_diff_pp": 7.8,
+  "primary_ci95_pp": [
+   4.73,
+   11.0
+  ],
+  "one_step_cell": {
+   "a": 11,
+   "b": 1,
+   "diff_pp": 2.0,
+   "ci95_pp": [
+    0.75,
+    3.46
+   ],
+   "ci95_pp_per_stream": [
+    [
+     0.69,
+     3.45
+    ],
+    [
+     0.76,
+     3.47
+    ],
+    [
+     0.76,
+     3.47
+    ],
+    [
+     0.75,
+     3.48
+    ],
+    [
+     0.73,
+     3.46
+    ]
+   ],
+   "exact_binomial_p_descriptive": 0.00634765625,
+   "decision": "one-step component present"
+  },
+  "multi_step_cell": {
+   "a": 39,
+   "b": 10,
+   "diff_pp": 5.8,
+   "ci95_pp": [
+    3.14,
+    8.5
+   ],
+   "ci95_pp_per_stream": [
+    [
+     3.15,
+     8.47
+    ],
+    [
+     3.11,
+     8.49
+    ],
+    [
+     3.09,
+     8.57
+    ],
+    [
+     3.25,
+     8.53
+    ],
+    [
+     3.17,
+     8.45
+    ]
+   ],
+   "exact_binomial_p_descriptive": 3.845911694355664e-05,
+   "decision": "multi-step component present"
+  },
+  "one_step_share_of_gap": {
+   "value": 0.2564,
+   "ci95": [
+    0.1087,
+    0.4286
+   ]
+  },
+  "both_proved": {
+   "n": 100,
+   "every_step_one_step": 20,
+   "first_step_one_step": 22,
+   "both_one_step": 11,
+   "mean_steps_every_step": 3.22,
+   "mean_steps_first_step": 4.15
+  },
+  "cross_recovery": {
+   "every_step_one_step_proved": 31,
+   "of_those_first_step_also_proved": 20,
+   "first_step_one_step_proved": 23,
+   "of_those_every_step_also_proved": 22
+  },
+  "length_bins": {
+   "every_step": {
+    "1 or less": 31,
+    "2": 32,
+    "3 to 4": 47,
+    "5 or more": 40,
+    "unproved": 350
+   },
+   "first_step": {
+    "1 or less": 23,
+    "2": 12,
+    "3 to 4": 39,
+    "5 or more": 37,
+    "unproved": 389
+   }
+  }
+ },
+ "part_b_inference": {
+  "primary": {
+   "file_sign_flip": {
+    "observed_total": 39,
+    "nonzero_files": 52,
+    "n_flip": 200000,
+    "p": 4.9999750001249995e-06
+   },
+   "unclustered_ci95_pp": [
+    4.8,
+    10.8
+   ],
+   "strata": {
+    "by_project": {
+     "buchberger": {
+      "files": 21,
+      "theorems": 46
+     },
+     "compcert": {
+      "files": 98,
+      "theorems": 278
+     },
+     "dblib": {
+      "files": 5,
+      "theorems": 11
+     },
+     "ext-lib": {
+      "files": 8,
+      "theorems": 9
+     },
+     "fourcolor": {
+      "files": 30,
+      "theorems": 66
+     },
+     "hoare-tut": {
+      "files": 1,
+      "theorems": 1
+     },
+     "huffman": {
+      "files": 9,
+      "theorems": 14
+     },
+     "math-classes": {
+      "files": 18,
+      "theorems": 29
+     },
+     "poltac": {
+      "files": 8,
+      "theorems": 11
+     },
+     "reglang": {
+      "files": 8,
+      "theorems": 14
+     },
+     "zfc": {
+      "files": 5,
+      "theorems": 14
+     },
+     "zorns-lemma": {
+      "files": 5,
+      "theorems": 7
+     }
+    },
+    "projects": 12,
+    "files": 216,
+    "single_file_projects": [
+     "hoare-tut"
+    ]
+   }
+  },
+  "one_step_cell": {
+   "file_sign_flip": {
+    "observed_total": 10,
+    "nonzero_files": 11,
+    "n_flip": 200000,
+    "p": 0.011054944725276374
+   },
+   "unclustered_ci95_pp": [
+    0.8,
+    3.4
+   ],
+   "strata": {
+    "by_project": {
+     "buchberger": {
+      "files": 21,
+      "theorems": 46
+     },
+     "compcert": {
+      "files": 98,
+      "theorems": 278
+     },
+     "dblib": {
+      "files": 5,
+      "theorems": 11
+     },
+     "ext-lib": {
+      "files": 8,
+      "theorems": 9
+     },
+     "fourcolor": {
+      "files": 30,
+      "theorems": 66
+     },
+     "hoare-tut": {
+      "files": 1,
+      "theorems": 1
+     },
+     "huffman": {
+      "files": 9,
+      "theorems": 14
+     },
+     "math-classes": {
+      "files": 18,
+      "theorems": 29
+     },
+     "poltac": {
+      "files": 8,
+      "theorems": 11
+     },
+     "reglang": {
+      "files": 8,
+      "theorems": 14
+     },
+     "zfc": {
+      "files": 5,
+      "theorems": 14
+     },
+     "zorns-lemma": {
+      "files": 5,
+      "theorems": 7
+     }
+    },
+    "projects": 12,
+    "files": 216,
+    "single_file_projects": [
+     "hoare-tut"
+    ]
+   }
+  },
+  "multi_step_cell": {
+   "file_sign_flip": {
+    "observed_total": 29,
+    "nonzero_files": 42,
+    "n_flip": 200000,
+    "p": 0.00014999925000374999
+   },
+   "unclustered_ci95_pp": [
+    3.2,
+    8.4
+   ],
+   "strata": {
+    "by_project": {
+     "buchberger": {
+      "files": 21,
+      "theorems": 46
+     },
+     "compcert": {
+      "files": 98,
+      "theorems": 278
+     },
+     "dblib": {
+      "files": 5,
+      "theorems": 11
+     },
+     "ext-lib": {
+      "files": 8,
+      "theorems": 9
+     },
+     "fourcolor": {
+      "files": 30,
+      "theorems": 66
+     },
+     "hoare-tut": {
+      "files": 1,
+      "theorems": 1
+     },
+     "huffman": {
+      "files": 9,
+      "theorems": 14
+     },
+     "math-classes": {
+      "files": 18,
+      "theorems": 29
+     },
+     "poltac": {
+      "files": 8,
+      "theorems": 11
+     },
+     "reglang": {
+      "files": 8,
+      "theorems": 14
+     },
+     "zfc": {
+      "files": 5,
+      "theorems": 14
+     },
+     "zorns-lemma": {
+      "files": 5,
+      "theorems": 7
+     }
+    },
+    "projects": 12,
+    "files": 216,
+    "single_file_projects": [
+     "hoare-tut"
+    ]
+   }
+  },
+  "table2_rango_vs_tactician": {
+   "file_sign_flip": {
+    "observed_total": 750,
+    "nonzero_files": 267,
+    "n_flip": 200000,
+    "p": 4.9999750001249995e-06
+   },
+   "unclustered_ci95_pp": [
+    6.43,
+    8.0
+   ],
+   "strata": {
+    "by_project": {
+     "buchberger": {
+      "files": 27,
+      "theorems": 658
+     },
+     "compcert": {
+      "files": 156,
+      "theorems": 6091
+     },
+     "dblib": {
+      "files": 7,
+      "theorems": 138
+     },
+     "ext-lib": {
+      "files": 28,
+      "theorems": 165
+     },
+     "fourcolor": {
+      "files": 66,
+      "theorems": 1341
+     },
+     "hoare-tut": {
+      "files": 4,
+      "theorems": 25
+     },
+     "huffman": {
+      "files": 22,
+      "theorems": 256
+     },
+     "math-classes": {
+      "files": 82,
+      "theorems": 763
+     },
+     "poltac": {
+      "files": 11,
+      "theorems": 259
+     },
+     "reglang": {
+      "files": 12,
+      "theorems": 318
+     },
+     "zfc": {
+      "files": 11,
+      "theorems": 207
+     },
+     "zorns-lemma": {
+      "files": 20,
+      "theorems": 175
+     }
+    },
+    "projects": 12,
+    "files": 446,
+    "single_file_projects": []
+   }
+  },
+  "table2_rango_vs_tactician_no_compcert": {
+   "file_sign_flip": {
+    "observed_total": 200,
+    "nonzero_files": 157,
+    "n_flip": 200000,
+    "p": 4.9999750001249995e-06
+   },
+   "unclustered_ci95_pp": [
+    3.46,
+    5.83
+   ],
+   "strata": {
+    "by_project": {
+     "buchberger": {
+      "files": 27,
+      "theorems": 658
+     },
+     "dblib": {
+      "files": 7,
+      "theorems": 138
+     },
+     "ext-lib": {
+      "files": 28,
+      "theorems": 165
+     },
+     "fourcolor": {
+      "files": 66,
+      "theorems": 1341
+     },
+     "hoare-tut": {
+      "files": 4,
+      "theorems": 25
+     },
+     "huffman": {
+      "files": 22,
+      "theorems": 256
+     },
+     "math-classes": {
+      "files": 82,
+      "theorems": 763
+     },
+     "poltac": {
+      "files": 11,
+      "theorems": 259
+     },
+     "reglang": {
+      "files": 12,
+      "theorems": 318
+     },
+     "zfc": {
+      "files": 11,
+      "theorems": 207
+     },
+     "zorns-lemma": {
+      "files": 20,
+      "theorems": 175
+     }
+    },
+    "projects": 11,
+    "files": 290,
+    "single_file_projects": []
+   }
+  },
+  "cutoff_rango_vs_tactician": {
+   "file_sign_flip": {
+    "observed_total": 21,
+    "nonzero_files": 32,
+    "n_flip": 200000,
+    "p": 0.5274773626131869
+   },
+   "unclustered_ci95_pp": [
+    -0.6,
+    4.18
+   ],
+   "strata": {
+    "by_project": {
+     "bb5": {
+      "files": 24,
+      "theorems": 483
+     },
+     "pnvrocqlib": {
+      "files": 21,
+      "theorems": 688
+     }
+    },
+    "projects": 2,
+    "files": 45,
+    "single_file_projects": []
+   }
+  }
+ },
+ "part_b_three_way": {
+  "n": 500,
+  "totals": {
+   "every_step": 150,
+   "first_step": 111,
+   "no_proofs": 102
+  },
+  "cells": {
+   "es0_fs0_np0": 330,
+   "es0_fs0_np1": 9,
+   "es0_fs1_np0": 7,
+   "es0_fs1_np1": 4,
+   "es1_fs0_np0": 43,
+   "es1_fs0_np1": 7,
+   "es1_fs1_np0": 18,
+   "es1_fs1_np1": 82
+  },
+  "first_step_vs_no_proofs": {
+   "both": 86,
+   "a_only": 25,
+   "b_only": 16,
+   "neither": 373
+  },
+  "every_step_vs_no_proofs": {
+   "both": 89,
+   "a_only": 61,
+   "b_only": 13,
+   "neither": 337
+  }
+ },
+ "part_b_multiplicity": {
+  "k": 22,
+  "bonferroni_level": 0.997727,
+  "intervals": [
+   {
+    "interval": "primary_every_step_vs_first_step/diff",
+    "kind": "diff",
+    "ci95": [
+     4.73,
+     11.0
+    ],
+    "bonferroni": [
+     3.07,
+     12.76
+    ]
+   },
+   {
+    "interval": "primary_every_step_vs_first_step/stratum_long5plus",
+    "kind": "diff",
+    "ci95": [
+     3.35,
+     9.75
+    ],
+    "bonferroni": [
+     1.71,
+     11.82
+    ]
+   },
+   {
+    "interval": "primary_every_step_vs_first_step/stratum_short1to4",
+    "kind": "diff",
+    "ci95": [
+     4.0,
+     18.75
+    ],
+    "bonferroni": [
+     0.0,
+     23.67
+    ]
+   },
+   {
+    "interval": "primary_every_step_vs_first_step/interaction_long_minus_short_pp",
+    "kind": "interaction",
+    "ci95": [
+     -12.87,
+     3.17
+    ],
+    "bonferroni": [
+     -17.96,
+     7.41
+    ]
+   },
+   {
+    "interval": "table2_rango_vs_tactician/diff",
+    "kind": "diff",
+    "ci95": [
+     5.8,
+     8.71
+    ],
+    "bonferroni": [
+     5.1,
+     9.59
+    ]
+   },
+   {
+    "interval": "table2_rango_vs_tactician/ratio",
+    "kind": "ratio",
+    "ci95": [
+     1.2276,
+     1.3641
+    ],
+    "bonferroni": [
+     1.1964,
+     1.4086
+    ]
+   },
+   {
+    "interval": "table2_rango_vs_tactician/stratum_long10plus",
+    "kind": "diff",
+    "ci95": [
+     1.21,
+     3.5
+    ],
+    "bonferroni": [
+     0.59,
+     4.13
+    ]
+   },
+   {
+    "interval": "table2_rango_vs_tactician/stratum_long10plus/ratio",
+    "kind": "ratio",
+    "ci95": [
+     1.2066,
+     1.7202
+    ],
+    "bonferroni": [
+     1.0995,
+     1.9177
+    ]
+   },
+   {
+    "interval": "table2_rango_vs_tactician/stratum_no_compcert",
+    "kind": "diff",
+    "ci95": [
+     2.9,
+     6.53
+    ],
+    "bonferroni": [
+     2.02,
+     7.65
+    ]
+   },
+   {
+    "interval": "table2_rango_vs_tactician/stratum_no_compcert/ratio",
+    "kind": "ratio",
+    "ci95": [
+     1.1039,
+     1.2599
+    ],
+    "bonferroni": [
+     1.0702,
+     1.3149
+    ]
+   },
+   {
+    "interval": "table2_rango_vs_proverbot/diff",
+    "kind": "diff",
+    "ci95": [
+     11.0,
+     14.34
+    ],
+    "bonferroni": [
+     10.09,
+     15.38
+    ]
+   },
+   {
+    "interval": "table2_rango_vs_proverbot/ratio",
+    "kind": "ratio",
+    "ci95": [
+     1.552,
+     1.7769
+    ],
+    "bonferroni": [
+     1.4986,
+     1.8556
+    ]
+   },
+   {
+    "interval": "table2_rango_vs_proverbot/stratum_long10plus",
+    "kind": "diff",
+    "ci95": [
+     3.16,
+     5.61
+    ],
+    "bonferroni": [
+     2.47,
+     6.35
+    ]
+   },
+   {
+    "interval": "table2_rango_vs_proverbot/stratum_long10plus/ratio",
+    "kind": "ratio",
+    "ci95": [
+     1.8497,
+     2.9008
+    ],
+    "bonferroni": [
+     1.6264,
+     3.34
+    ]
+   },
+   {
+    "interval": "table2_rango_vs_proverbot/stratum_no_compcert",
+    "kind": "diff",
+    "ci95": [
+     12.26,
+     18.06
+    ],
+    "bonferroni": [
+     10.78,
+     19.8
+    ]
+   },
+   {
+    "interval": "table2_rango_vs_proverbot/stratum_no_compcert/ratio",
+    "kind": "ratio",
+    "ci95": [
+     1.705,
+     2.2153
+    ],
+    "bonferroni": [
+     1.6007,
+     2.4114
+    ]
+   },
+   {
+    "interval": "cutoff_rango_vs_tactician/diff",
+    "kind": "diff",
+    "ci95": [
+     -2.9,
+     7.99
+    ],
+    "bonferroni": [
+     -5.22,
+     11.03
+    ]
+   },
+   {
+    "interval": "cutoff_rango_vs_tactician/ratio",
+    "kind": "ratio",
+    "ci95": [
+     0.9015,
+     1.3046
+    ],
+    "bonferroni": [
+     0.8273,
+     1.458
+    ]
+   },
+   {
+    "interval": "noise_rango_vs_second_run_table5_set/diff",
+    "kind": "diff",
+    "ci95": [
+     -3.99,
+     0.0
+    ],
+    "bonferroni": [
+     -5.41,
+     1.21
+    ]
+   },
+   {
+    "interval": "table4_rango_vs_no_lemmas/diff",
+    "kind": "diff",
+    "ci95": [
+     -1.21,
+     3.19
+    ],
+    "bonferroni": [
+     -2.42,
+     4.5
+    ]
+   },
+   {
+    "interval": "table6_bm25_vs_tfidf/diff",
+    "kind": "diff",
+    "ci95": [
+     -0.3,
+     0.96
+    ],
+    "bonferroni": [
+     -0.65,
+     1.31
+    ]
+   },
+   {
+    "interval": "table7_rango_vs_pre/diff",
+    "kind": "diff",
+    "ci95": [
+     -0.2,
+     1.43
+    ],
+    "bonferroni": [
+     -0.68,
+     1.87
+    ]
+   }
+  ],
+  "all_95_match_v1_file": true,
+  "n_match_v1_file": 22
+ },
+ "seconds": 20.3
+}

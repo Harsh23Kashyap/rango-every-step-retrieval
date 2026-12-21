@@ -1,0 +1,166 @@
+{
+ "pairs": [
+  {
+   "name": "light: body text on page",
+   "fg": "#17130f",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light: body text on frame",
+   "fg": "#17130f",
+   "bg": "#fffefd",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on page",
+   "fg": "#605a53",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on frame",
+   "fg": "#605a53",
+   "bg": "#fffefd",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on figure ground",
+   "fg": "#605a53",
+   "bg": "#f6f3f0",
+   "kind": "text"
+  },
+  {
+   "name": "light: link text on page",
+   "fg": "#327948",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light: primary button label",
+   "fg": "#17130f",
+   "bg": "#47945e",
+   "kind": "text"
+  },
+  {
+   "name": "light: focus ring and selected cell on page",
+   "fg": "#47945e",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light: every-step mark on frame",
+   "fg": "#327948",
+   "bg": "#fffefd",
+   "kind": "ui"
+  },
+  {
+   "name": "light: first-step-only mark on frame",
+   "fg": "#b78436",
+   "bg": "#fffefd",
+   "kind": "ui"
+  },
+  {
+   "name": "light: error border on page",
+   "fg": "#af5a51",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: body text on page",
+   "fg": "#fcfaf8",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark: body text on frame",
+   "fg": "#fcfaf8",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on page",
+   "fg": "#aaa39d",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on frame",
+   "fg": "#aaa39d",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on figure ground",
+   "fg": "#aaa39d",
+   "bg": "#332e29",
+   "kind": "text"
+  },
+  {
+   "name": "dark: link text on page",
+   "fg": "#86c295",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark: primary button label",
+   "fg": "#17130f",
+   "bg": "#86c295",
+   "kind": "text"
+  },
+  {
+   "name": "dark: focus ring and selected cell on page",
+   "fg": "#86c295",
+   "bg": "#17130f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: every-step mark on frame",
+   "fg": "#327948",
+   "bg": "#24201b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: first-step-only mark on frame",
+   "fg": "#b78436",
+   "bg": "#24201b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: error border on page",
+   "fg": "#cb7369",
+   "bg": "#17130f",
+   "kind": "ui"
+  },
+  {
+   "name": "label on the tactic box in the method figure",
+   "fg": "#fcfaf8",
+   "bg": "#327948",
+   "kind": "text"
+  },
+  {
+   "name": "light: empty cell outline on frame",
+   "fg": "#8b8886",
+   "bg": "#fffefd",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: empty cell outline on frame",
+   "fg": "#8c8985",
+   "bg": "#24201b",
+   "kind": "ui"
+  },
+  {
+   "name": "light: forest interval ink on page",
+   "fg": "#17130f",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: forest interval ink on page",
+   "fg": "#fcfaf8",
+   "bg": "#17130f",
+   "kind": "ui"
+  }
+ ]
+}

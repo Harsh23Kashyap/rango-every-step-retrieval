@@ -1,0 +1,213 @@
+{
+  "base": "/",
+  "readySelector": "main[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "loadingSelector": "[aria-busy='true']",
+  "storageKeys": [
+    "rango-every-step-prefs"
+  ],
+  "steps": [
+    {
+      "name": "saved case is selected on load",
+      "actions": [],
+      "expect": [
+        {
+          "text": [
+            "#case-body",
+            "Allocproof\\.v.*line 1184"
+          ]
+        },
+        {
+          "text": [
+            "#saved-case",
+            "108\\.4 s"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "filter every-step only",
+      "actions": [
+        {
+          "click": "#outcome-chips [data-value=every]"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#shown-count",
+            "^50 of 500"
+          ]
+        },
+        {
+          "count": [
+            "#app-sheet .cell:not([hidden])",
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "name": "filter first-step-only only",
+      "actions": [
+        {
+          "click": "#outcome-chips [data-value=first]"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#shown-count",
+            "^11 of 500"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "empty project block explains itself",
+      "actions": [
+        {
+          "select": [
+            "#project-select",
+            "hoare-tut"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#app-sheet .block[data-project=hoare-tut] .block__empty"
+        },
+        {
+          "text": [
+            "#shown-count",
+            "^0 of 500"
+          ]
+        },
+        {
+          "text": [
+            "#case-body",
+            "No theorem matches these filters"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "back to all outcomes and projects",
+      "actions": [
+        {
+          "select": [
+            "#project-select",
+            "all"
+          ]
+        },
+        {
+          "click": "#outcome-chips [data-value=all]"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#shown-count",
+            "^500 of 500"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "click a cell opens its case",
+      "actions": [
+        {
+          "click": "#app-sheet .cell[data-id=t001]"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#case-body",
+            "Record t001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "arrow key moves the selection",
+      "actions": [
+        {
+          "focus": "#app-sheet .cell[data-id=t001]"
+        },
+        {
+          "press": "ArrowRight"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#case-body",
+            "Record t002"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open a disclosure",
+      "actions": [
+        {
+          "click": "#methods details:nth-of-type(4) summary"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#claim-C3"
+        }
+      ]
+    },
+    {
+      "name": "theme toggle switches to the other theme",
+      "actions": [
+        {
+          "click": "#theme"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "html[data-theme=dark] body"
+        }
+      ]
+    }
+  ],
+  "motion": {
+    "reducedExpect": [
+      {
+        "text": [
+          "#playstate",
+          "full tally"
+        ]
+      },
+      {
+        "visible": "#tally-table tfoot"
+      }
+    ],
+    "play": "#play",
+    "pausedExpect": [
+      {
+        "text": [
+          "#playstate",
+          "Paused"
+        ]
+      }
+    ]
+  },
+  "colorSchemes": [
+    "dark"
+  ],
+  "export": {
+    "trigger": "#export",
+    "checker": "python3 website/tools/check_export.py {file}"
+  },
+  "expand": [
+    "details"
+  ],
+  "tabStops": 30,
+  "minTabStops": 5
+}

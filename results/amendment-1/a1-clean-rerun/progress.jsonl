@@ -1,0 +1,18 @@
+{"t": "03:22:02", "step": "start", "run_id": "a1-clean-rerun"}
+{"t": "03:22:08", "step": "step_counts", "proofs": 261, "sentence_equals_line_count": 105, "cell_changes": 68}
+{"t": "03:22:08", "step": "part_a", "one_step": 2.0, "one_ci": [0.75, 3.46], "multi_step": 5.8, "multi_ci": [3.14, 8.5]}
+{"t": "03:22:09", "step": "inference_primary", "p": 4.9999750001249995e-06, "unclustered": [4.8, 10.8]}
+{"t": "03:22:09", "step": "inference_one_step_cell", "p": 0.011054944725276374, "unclustered": [0.8, 3.4]}
+{"t": "03:22:10", "step": "inference_multi_step_cell", "p": 0.00014999925000374999, "unclustered": [3.2, 8.4]}
+{"t": "03:22:22", "step": "inference_table2_tactician", "p": 4.9999750001249995e-06, "unclustered": [6.43, 8.0]}
+{"t": "03:22:29", "step": "inference_table2_no_compcert", "p": 4.9999750001249995e-06, "unclustered": [3.46, 5.83]}
+{"t": "03:22:33", "step": "inference_cutoff", "p": 0.5274773626131869, "unclustered": [-0.6, 4.18]}
+{"t": "03:22:34", "step": "v1_primary", "diff": 7.8, "ci": [4.73, 11.0]}
+{"t": "03:22:37", "step": "v1_table2_tactician.json", "diff": 7.21, "ci": [5.8, 8.71]}
+{"t": "03:22:38", "step": "v1_table2_proverbot.json", "diff": 12.68, "ci": [11.0, 14.34]}
+{"t": "03:22:39", "step": "v1_cutoff", "diff": 1.79, "ci": [-2.9, 7.99]}
+{"t": "03:22:39", "step": "v1_noise", "diff": -2.0, "ci": [-3.99, 0.0]}
+{"t": "03:22:40", "step": "v1_table4", "diff": 1.0, "ci": [-1.21, 3.19]}
+{"t": "03:22:41", "step": "v1_table6", "diff": 0.33, "ci": [-0.3, 0.96]}
+{"t": "03:22:42", "step": "v1_table7", "diff": 0.63, "ci": [-0.2, 1.43]}
+{"t": "03:22:42", "step": "done", "seconds": 39.6}

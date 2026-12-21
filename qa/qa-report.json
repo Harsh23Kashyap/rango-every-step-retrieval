@@ -1,0 +1,228 @@
+{
+ "generated_at": "2026-12-21T01:05:37.575Z",
+ "runner": "prt qa 1.0.0",
+ "base": "/",
+ "checks": [
+  {
+   "name": "desktop: no horizontal page overflow",
+   "ok": true,
+   "detail": "{\"pageWidth\":1440,\"viewport\":1440,\"offenders\":[]}"
+  },
+  {
+   "name": "axe desktop-default: violations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe desktop-expanded: violations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet: no horizontal page overflow",
+   "ok": true,
+   "detail": "{\"pageWidth\":768,\"viewport\":768,\"offenders\":[]}"
+  },
+  {
+   "name": "axe tablet-default: violations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe tablet-expanded: violations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: no horizontal page overflow",
+   "ok": true,
+   "detail": "{\"pageWidth\":390,\"viewport\":390,\"offenders\":[]}"
+  },
+  {
+   "name": "axe phone-default: violations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe phone-expanded: violations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet 200% text: no horizontal page overflow",
+   "ok": true,
+   "detail": "{\"pageWidth\":768,\"viewport\":768,\"offenders\":[]}"
+  },
+  {
+   "name": "tablet 200% text: no text squeezed into a narrow column",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone 250% text: no horizontal page overflow",
+   "ok": true,
+   "detail": "{\"pageWidth\":390,\"viewport\":390,\"offenders\":[]}"
+  },
+  {
+   "name": "phone 250% text: no text squeezed into a narrow column",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "keyboard: focusable controls reached",
+   "ok": true,
+   "detail": "30 stops"
+  },
+  {
+   "name": "keyboard: every focus is visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "keyboard: first stop is the skip link",
+   "ok": true,
+   "detail": "Skip to content"
+  },
+  {
+   "name": "step: saved case is selected on load",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "step: filter every-step only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "step: filter first-step-only only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "step: empty project block explains itself",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "step: back to all outcomes and projects",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "step: click a cell opens its case",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "step: arrow key moves the selection",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "step: open a disclosure",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "step: theme toggle switches to the other theme",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "steps: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "loading state shown while data loads",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "one-shot 503 shows Retry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Retry recovers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "missing data shows an explained error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "corrupt data shows an explained error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "storage denied: page still works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "corrupt preferences: page still works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reduced motion: static path shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hidden tab pauses playback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axe desktop-dark: violations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "export downloads and its checker accepts it",
+   "ok": true,
+   "detail": "PASS case file rango-every-step-case-t057.json: theorem t057 (compcert backend/Allocproof.v line 1184), 500 theorems under the recorded filter, data 896383911974"
+  },
+  {
+   "name": "custom 404 under the base path",
+   "ok": true,
+   "detail": "status 404 "
+  },
+  {
+   "name": "axe phone-404: violations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "declared palette contrast",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "passed": 43,
+ "failed": 0,
+ "unverified": [
+  "VoiceOver or NVDA spoken screen-reader session",
+  "task usability study with people"
+ ]
+}

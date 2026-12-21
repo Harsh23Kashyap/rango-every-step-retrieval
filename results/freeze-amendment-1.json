@@ -1,0 +1,15 @@
+{
+ "label": "amendment-1",
+ "sealed_at": "2026-12-10T01:40:38+0530",
+ "files": {
+  "AMENDMENT-1.md": "c5a1b2f553bc07224da2bd157f4316f1aba8540b6137e1c4a4de9e439e54976b",
+  "environment/inputs.sha256": "78563c0549426c2e20a391ef40a953f7f5b0dcd5d6677c6b067bd65a78786ed4",
+  "environment/pyproject.toml": "22af53023d72d4b5eae250a1f71abec19fb49291cb79586253e435d4298c100c",
+  "environment/uv.lock": "210dac3d3538734bd666bf7dd15275a780dbf2b19c53dc0097df97e1f4388cb5",
+  "results/amendment-1/exposure-ledger.md": "523183a9c48417a674541659199f9166a1615a6a3d6e1f88d83603dd483d2c23",
+  "scripts/receipt_call.py": "13941c944f0ff80e128ddccd387448933281ebbe0f6c06f96017d886ed16b192",
+  "scripts/run_amendment_1.py": "35180fb2145a467b0196a365c69bbb3fd61f00c1792cb95d17c947d25bd05740",
+  "src/amendment1.py": "2a67ba658c1966691cbb2bbc93c5c2e66d7f6dac9b754b9270834290089ba0f1",
+  "tests/test_amendment1.py": "18ee82fcab0b2c8a6cbf067dfd1a3bf582df457ee14fb560c2c22f079853f9c3"
+ }
+}

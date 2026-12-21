@@ -1,0 +1,19 @@
+{
+  "files": {
+    "results/extension-run.json": {
+      "original_sha256": "79122d8434310d024e2fb6c22c1db16fccc7b8239bc09c4e1ec671cfed15aa4e",
+      "release_sha256": "f8c3f826096e23afebf733bf60af333c67f089241cf406d31dbcd28be05faee1"
+    },
+    "results/extension-run.v1.json": {
+      "original_sha256": "e31ec607c75b76b17ba4f9bc6fbe3bc553d773b1e7359ca5cfb1d3c2113ff93e",
+      "release_sha256": "68afa51c6df49e07e6f4ecef5866e793c3595d712c3328d643464f0a56703c13"
+    }
+  },
+  "notice": "Original validation hashes and scientific files are preserved. These pairs verify only path-redacted publication copies, not original execution seals. Private workstation receipts are not included.",
+  "numeric_boolean_structure_equal": [
+    "results/extension-run.json",
+    "results/extension-run.v1.json"
+  ],
+  "schema": 1,
+  "scope": "publication-path-redaction"
+}

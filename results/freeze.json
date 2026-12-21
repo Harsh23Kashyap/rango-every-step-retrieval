@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-09T01:29:08+0530",
+ "files": {
+  "PROTOCOL.md": "025977cabffa068643f3249f0bf3986e0162143b2db827d278cf5bcc73c2e171",
+  "environment/inputs.sha256": "78563c0549426c2e20a391ef40a953f7f5b0dcd5d6677c6b067bd65a78786ed4",
+  "environment/pyproject.toml": "22af53023d72d4b5eae250a1f71abec19fb49291cb79586253e435d4298c100c",
+  "environment/uv.lock": "210dac3d3538734bd666bf7dd15275a780dbf2b19c53dc0097df97e1f4388cb5",
+  "scripts/baseline.py": "7a9f502f728b0f6982f821a34a85f85ad3de230d7f4094e7c1cce10e12f728a2",
+  "scripts/run_extension.py": "5e95b9dd6a6adbdb571c0a80bc9a179f637e32e70e19ff28ceb86805d4caa52c",
+  "src/rango_reanalysis.py": "0bb0c9ec69fadd27ce9a73b25a82da6b10829f445bf54737769ebeb1cd8d0571",
+  "tests/test_rango_reanalysis.py": "40abfb3113a8ccdd5e4a7c57938b4a7c140a5486656bc84a63d22d9404cb907c",
+  "tests/test_runner_smoke.py": "028c4649387d7490a611e5dfb920581eb455af949bd2f19cff3ed23380b81a64"
+ }
+}

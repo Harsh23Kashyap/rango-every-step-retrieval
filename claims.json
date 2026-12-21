@@ -1,0 +1,664 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "The released every-step configuration proves 150 of 500 theorems (30.0%); the released first-step-only configuration, whose proof retriever always queries with the initial proof state, proves 111 of 500 (22.2%).",
+   "label": "released-output replay",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/diff/a_proved",
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/diff/b_proved",
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/diff/n",
+    "results/rerun.v1.json#/matched"
+   ],
+   "display_values": [
+    "150",
+    "500",
+    "30.0%",
+    "111",
+    "22.2%"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Paired by theorem, 100 are proved by both, 50 only by every-step, 11 only by first-step-only and 339 by neither; the exact McNemar p of 4.6e-7 on the 61 discordant theorems treats theorems as independent and is a description only.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/diff/paired",
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/diff/mcnemar_p",
+    "results/rerun.v1.json#/matched"
+   ],
+   "display_values": [
+    "100",
+    "50",
+    "11",
+    "339",
+    "4.6e-7",
+    "61"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The released every-step configuration proves 7.8 percentage points more of the 500 theorems than the released first-step-only configuration (95% interval 4.73 to 11.0, file-cluster bootstrap inside each of 12 projects, 5 resampling streams of 10,000 resamples). The interval is conditional on these two released runs, which differ in their fine-tuning runs as well as in the query state, so the gap is not credited to updating the query.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/diff/diff_pp",
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/diff/ci95_pp",
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/diff/ci95_pp_per_seed",
+    "results/extension-validation.json#/passed",
+    "results/rerun.v1.json#/matched"
+   ],
+   "display_values": [
+    "7.8",
+    "500",
+    "95%",
+    "4.73",
+    "11.0",
+    "12",
+    "5",
+    "10,000"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Under the decision rule in the locally hash-sealed protocol (margin 4.0 points), the label is every-step better, because the interval's lower bound is above 0; the margin was set from the design's projected precision, not from an argument about what size of gap matters.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/decision",
+    "results/extension/primary/extension-results.json#/margin_pp",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "4.0",
+    "0"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The paper's no-proof-retrieval ablation proves 102 of the same 500 theorems, 9.6 points below Rango. The first-step-only configuration proves a net 9 more: 25 that the ablation misses, against 16 the ablation proves and it misses. Of the 61 theorems every-step proves and the ablation misses, first-step-only proves 18. These are three separately trained models, so the counts do not split the gain into causes.",
+   "label": "released-output replay",
+   "evidence": [
+    "results/baseline/run-20261209T023302/baseline.json#/tables/IV",
+    "results/amendment-1/a1/amendment-1-results.json#/part_b_three_way/first_step_vs_no_proofs",
+    "results/amendment-1/a1/amendment-1-results.json#/part_b_three_way/every_step_vs_no_proofs",
+    "results/amendment-1/a1/amendment-1-results.json#/part_b_three_way/cells/es1_fs1_np0"
+   ],
+   "display_values": [
+    "102",
+    "500",
+    "9.6",
+    "9",
+    "25",
+    "16",
+    "61",
+    "18"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Two released Rango files on the paper's Table V set (160 and 170 of 500) disagree on 36 theorems (13 and 23), a difference of -2.0 points (95% interval -3.99 to 0.0). The second file's configuration is known only from its name and 170 matches no Table V cell, so this pair is not used as a measure of run-to-run noise.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/noise_rango_vs_second_run_table5_set/diff",
+    "results/rerun.v1.json#/matched"
+   ],
+   "display_values": [
+    "160",
+    "170",
+    "500",
+    "36",
+    "13",
+    "23",
+    "-2.0",
+    "2.0",
+    "95%",
+    "-3.99",
+    "3.99",
+    "0.0"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The mechanism check failed: the gap was 6.44 points for theorems with 5 or more human tactics (3.35 to 9.75, n = 357) and 11.19 points for 1 to 4 tactics (4.0 to 18.75, n = 143); long minus short is -4.75 points (-12.87 to 3.17), so the data do not show which group gains more.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/stratum_long5plus",
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/stratum_short1to4",
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/interaction_long_minus_short_pp"
+   ],
+   "display_values": [
+    "6.44",
+    "5",
+    "3.35",
+    "9.75",
+    "357",
+    "11.19",
+    "1",
+    "4",
+    "4.0",
+    "18.75",
+    "143",
+    "-4.75",
+    "4.75",
+    "-12.87",
+    "12.87",
+    "3.17"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Across projects, 7 favour every-step, 2 favour first-step-only and 3 tie (sign test p = 0.18, descriptive); CompCert holds 278 of the 500 theorems and 28 of the 50 every-step-only wins; the success ratio is 1.35 (150 over 111) and stays between 1.31 and 1.39 when any one project is left out.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/sign_test",
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/by_project/compcert",
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/leave_one_project_out_ratio"
+   ],
+   "display_values": [
+    "7",
+    "2",
+    "3",
+    "0.18",
+    "278",
+    "500",
+    "28",
+    "50",
+    "1.35",
+    "150",
+    "111",
+    "1.31",
+    "1.39"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On the full benchmark, Rango proves 3,325 and Tactician 2,575 of 10,396 theorems, a ratio of 1.2913 (95% interval 1.2276 to 1.3641) and a difference of +7.21 points (5.8 to 8.71; unclustered 6.43 to 8.0; exact file sign-flip p = 6.1e-21); Rango proves more in 10 of 12 projects, Tactician in 1, with 1 tie (sign test p = 0.012, descriptive).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/table2_rango_vs_tactician/diff",
+    "results/extension/primary/extension-results.json#/table2_rango_vs_tactician/ratio",
+    "results/extension/primary/extension-results.json#/table2_rango_vs_tactician/sign_test",
+    "results/amendment-1/a1/amendment-1-results.json#/part_b_inference/table2_rango_vs_tactician/unclustered_ci95_pp",
+    "results/amendment-1-validation.json#/recomputed/part_b/table2_rango_vs_tactician/p_exact",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "3,325",
+    "2,575",
+    "10,396",
+    "1.2913",
+    "95%",
+    "1.2276",
+    "1.3641",
+    "+7.21",
+    "7.21",
+    "5.8",
+    "8.71",
+    "6.43",
+    "8.0",
+    "6.1e-21",
+    "10",
+    "12",
+    "1",
+    "0.012"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "CompCert holds 6,091 of the 10,396 theorems (58.6%); without it the Rango to Tactician ratio is 1.1742 (1.1039 to 1.2599) and the difference +4.65 points (2.9 to 6.53; unclustered 3.46 to 5.83; exact file sign-flip p = 3.7e-7 over 290 files), and leaving out any other single project keeps the ratio between 1.2864 and 1.3179.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/table2_rango_vs_tactician/stratum_no_compcert",
+    "results/extension/primary/extension-results.json#/table2_rango_vs_tactician/leave_one_project_out_ratio",
+    "results/extension/primary/extension-results.json#/table2_rango_vs_tactician/by_project/compcert/n",
+    "results/amendment-1/a1/amendment-1-results.json#/part_b_inference/table2_rango_vs_tactician_no_compcert",
+    "results/amendment-1-validation.json#/recomputed/part_b/table2_rango_vs_tactician_no_compcert/p_exact",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "6,091",
+    "10,396",
+    "58.6%",
+    "1.1742",
+    "1.1039",
+    "1.2599",
+    "+4.65",
+    "4.65",
+    "2.9",
+    "6.53",
+    "3.46",
+    "5.83",
+    "3.7e-7",
+    "290",
+    "1.2864",
+    "1.3179"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "For the 4,389 theorems whose human proof has 10 or more tactics, the ratio is 1.4364 (1.2066 to 1.7202), with 339 and 236 proved.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/table2_rango_vs_tactician/stratum_long10plus"
+   ],
+   "display_values": [
+    "4,389",
+    "10",
+    "1.4364",
+    "1.2066",
+    "1.7202",
+    "339",
+    "236"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "225 of Rango's 1,291 exclusive wins (17.4%) have human proofs of 1 or 2 tactics, against 87 of Tactician's 541 (16.1%); this comparison is descriptive.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/table2_rango_vs_tactician/exclusive_win_short_share"
+   ],
+   "display_values": [
+    "225",
+    "1,291",
+    "17.4%",
+    "1",
+    "2",
+    "87",
+    "541",
+    "16.1%"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "Against Proverbot (2,007 of 10,396), the ratio is 1.6567 (1.552 to 1.7769), and Rango proves more in all 12 projects.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/table2_rango_vs_proverbot/ratio",
+    "results/extension/primary/extension-results.json#/table2_rango_vs_proverbot/sign_test"
+   ],
+   "display_values": [
+    "2,007",
+    "10,396",
+    "1.6567",
+    "1.552",
+    "1.7769",
+    "12"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "On the two projects created after the model's training cutoff, Rango proves 352 and Tactician 331 of 1,171, a ratio of 1.0634 (0.9015 to 1.3046) and a difference of +1.79 points (-2.9 to 7.99; unclustered -0.6 to 4.18; exact file sign-flip p = 0.53). The set has 2 projects (bb5 with 24 files, pnvrocqlib with 21), so the lead over Tactician there is not resolved.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/cutoff_rango_vs_tactician",
+    "results/amendment-1/a1/amendment-1-results.json#/part_b_inference/cutoff_rango_vs_tactician",
+    "results/amendment-1-validation.json#/recomputed/part_b/cutoff_rango_vs_tactician/p_exact",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "352",
+    "331",
+    "1,171",
+    "1.0634",
+    "0.9015",
+    "1.3046",
+    "+1.79",
+    "1.79",
+    "-2.9",
+    "2.9",
+    "7.99",
+    "-0.6",
+    "0.6",
+    "4.18",
+    "0.53",
+    "2",
+    "24",
+    "21"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Three smaller gaps the paper reports have paired intervals that contain 0: no lemma retrieval 150 against 145 of 500, +1.0 point (-1.21 to 3.19); BM-25 against TF-IDF 3,325 against 3,291, +0.33 (-0.3 to 0.96); Rango against Rango-PRE 3,325 against 3,259, +0.63 (-0.2 to 1.43).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/table4_rango_vs_no_lemmas/diff",
+    "results/extension/primary/extension-results.json#/table6_bm25_vs_tfidf/diff",
+    "results/extension/primary/extension-results.json#/table7_rango_vs_pre/diff"
+   ],
+   "display_values": [
+    "0",
+    "150",
+    "145",
+    "500",
+    "+1.0",
+    "1.0",
+    "-1.21",
+    "1.21",
+    "3.19",
+    "25",
+    "3,325",
+    "3,291",
+    "+0.33",
+    "0.33",
+    "-0.3",
+    "0.3",
+    "0.96",
+    "3,259",
+    "+0.63",
+    "0.63",
+    "-0.2",
+    "0.2",
+    "1.43"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "Re-scoring the released outputs matches every count in the paper's Tables II to VIII exactly, including Rango 3,325 (32.0%), Tactician 2,575 (24.8%) and Proverbot 2,007 (19.3%) of 10,396 and the combined rows 3,866 and 3,724; the Fig. 5 bins match the bars within 1 point.",
+   "label": "released-output replay",
+   "evidence": [
+    "results/baseline/run-20261209T023302/baseline.json#/tables",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "3,325",
+    "32.0%",
+    "2,575",
+    "24.8%",
+    "2,007",
+    "19.3%",
+    "10,396",
+    "3,866",
+    "3,724",
+    "5",
+    "1"
+   ]
+  },
+  {
+   "id": "C17",
+   "text": "A second implementation of the first version, written by the same author from the protocol and the raw released files and importing none of the analysis code, passed 341 of 341 checks and rejected 15 of 15 planted corruptions; it used the same numpy generator and resampling streams, so matching bounds confirm the method, not independent draws.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/n_checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "341",
+    "15"
+   ]
+  },
+  {
+   "id": "C18",
+   "text": "A clean rerun of the first version in a fresh environment reproduced all 592 extension values and 301 baseline values, counts exactly and interval bounds within 0.01.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.v1.json#/compared",
+    "results/rerun.v1.json#/tolerances"
+   ],
+   "display_values": [
+    "592",
+    "301",
+    "0.01"
+   ]
+  },
+  {
+   "id": "C19",
+   "text": "A same-checkpoint rerun (Rango's checkpoint-54500 with only the query state toggled, 20 of the 61 discordant theorems, seeds 1 to 5 in both arms, 200 searches) is designed but has not run; no proof search ran on this machine.",
+   "label": "unrun",
+   "evidence": [
+    "AMENDMENT-1.md",
+    "FEASIBILITY.md"
+   ],
+   "display_values": [
+    "54500",
+    "20",
+    "61",
+    "1",
+    "5",
+    "200"
+   ]
+  },
+  {
+   "id": "C20",
+   "text": "By project on the 500-theorem set, every-step and first-step-only prove: CompCert 86 and 62 of 278; FourColor 15 and 9 of 66; BuchBerger 7 and 8 of 46; MathClasses 8 and 4 of 29; Huffman 7 and 7 of 14; RegLang 0 and 1 of 14; Zfc 4 and 2 of 14; DBLib 6 and 4 of 11; PolTac 8 and 6 of 11; ExtLib 5 and 5 of 9; ZornsLemma 4 and 3 of 7; HoareTut 0 and 0 of 1.",
+   "label": "released-output replay",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/primary_every_step_vs_first_step/by_project"
+   ],
+   "display_values": [
+    "500",
+    "86",
+    "62",
+    "278",
+    "15",
+    "9",
+    "66",
+    "7",
+    "8",
+    "46",
+    "4",
+    "29",
+    "14",
+    "0",
+    "1",
+    "2",
+    "6",
+    "11",
+    "5",
+    "3"
+   ]
+  },
+  {
+   "id": "C21",
+   "text": "By project on the full benchmark, Rango and Tactician prove: CompCert 1,977 and 1,427 of 6,091; FourColor 212 and 155 of 1,341; MathClasses 303 and 242 of 763; BuchBerger 180 and 150 of 658; RegLang 42 and 38 of 318; PolTac 216 and 216 of 259; Huffman 82 and 57 of 256; Zfc 75 and 78 of 207; ZornsLemma 51 and 36 of 175; ExtLib 105 and 102 of 165; DBLib 74 and 67 of 138; HoareTut 8 and 7 of 25.",
+   "label": "released-output replay",
+   "evidence": [
+    "results/extension/primary/extension-results.json#/table2_rango_vs_tactician/by_project"
+   ],
+   "display_values": [
+    "1,977",
+    "1,427",
+    "6,091",
+    "212",
+    "155",
+    "1,341",
+    "303",
+    "242",
+    "763",
+    "180",
+    "150",
+    "658",
+    "42",
+    "38",
+    "318",
+    "216",
+    "259",
+    "82",
+    "57",
+    "256",
+    "75",
+    "78",
+    "207",
+    "51",
+    "36",
+    "175",
+    "105",
+    "102",
+    "165",
+    "74",
+    "67",
+    "138",
+    "8",
+    "7",
+    "25"
+   ]
+  },
+  {
+   "id": "C22",
+   "text": "Of the 50 every-step-only wins, 11 are one-sentence proofs, against 1 of the 11 first-step-only wins: a one-step component of +2.0 points (95% interval 0.75 to 3.46; exact file sign-flip p = 0.0107), in proofs where the two configurations query with the same proof state. Part of the gap therefore sits where updating the query cannot act.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment-1/a1/amendment-1-results.json#/part_a_generated_length/one_step_cell",
+    "results/amendment-1-validation.json#/recomputed/part_b/one_step_cell/p_exact",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "50",
+    "11",
+    "1",
+    "+2.0",
+    "2.0",
+    "95%",
+    "0.75",
+    "3.46",
+    "0.0107"
+   ]
+  },
+  {
+   "id": "C23",
+   "text": "The multi-step component is +5.8 points (39 against 10 wins; 95% interval 3.14 to 8.5; exact file sign-flip p = 1.5e-4); it still mixes updating with any checkpoint difference that shows only on longer proofs.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment-1/a1/amendment-1-results.json#/part_a_generated_length/multi_step_cell",
+    "results/amendment-1-validation.json#/recomputed/part_b/multi_step_cell/p_exact",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "+5.8",
+    "5.8",
+    "39",
+    "10",
+    "95%",
+    "3.14",
+    "8.5",
+    "1.5e-4"
+   ]
+  },
+  {
+   "id": "C24",
+   "text": "The one-step share of the 7.8-point gap is 0.2564 (95% interval 0.1087 to 0.4286).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment-1/a1/amendment-1-results.json#/part_a_generated_length/one_step_share_of_gap",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "7.8",
+    "0.2564",
+    "95%",
+    "0.1087",
+    "0.4286"
+   ]
+  },
+  {
+   "id": "C25",
+   "text": "Of the 31 theorems every-step proves in one sentence, first-step-only also proves 20; of the 23 first-step-only proves in one sentence, every-step also proves 22; on the 100 theorems both prove, the mean proof length is 3.22 sentences for every-step and 4.15 for first-step-only.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment-1/a1/amendment-1-results.json#/part_a_generated_length/cross_recovery",
+    "results/amendment-1/a1/amendment-1-results.json#/part_a_generated_length/both_proved",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "31",
+    "20",
+    "23",
+    "22",
+    "100",
+    "3.22",
+    "4.15"
+   ]
+  },
+  {
+   "id": "C26",
+   "text": "A file-level sign-flip test, which keeps theorems from one file together, gives an exact two-sided p of 4.3e-6 for the primary, with 52 of the 216 files showing a nonzero net difference; treating each theorem as its own unit gives an interval of 4.8 to 10.8.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/amendment-1-validation.json#/recomputed/part_b/primary/p_exact",
+    "results/amendment-1/a1/amendment-1-results.json#/part_b_inference/primary/file_sign_flip/nonzero_files",
+    "results/amendment-1/a1/amendment-1-results.json#/part_b_inference/primary/unclustered_ci95_pp",
+    "results/amendment-1/a1/amendment-1-results.json#/part_b_inference/primary/strata/files"
+   ],
+   "display_values": [
+    "4.3e-6",
+    "52",
+    "216",
+    "4.8",
+    "10.8"
+   ]
+  },
+  {
+   "id": "C27",
+   "text": "At the Bonferroni level for the first version's 22 intervals (99.77%), the primary is 3.07 to 12.76, the Table II ratio 1.1964 to 1.4086, the ratio without CompCert 1.0702 to 1.3149 and the post-cutoff difference -5.22 to 11.03; the only interval that excluded 0 at 95% and reaches 0 at this level is the 1-to-4-tactic stratum of the mechanism check.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment-1/a1/amendment-1-results.json#/part_b_multiplicity/intervals",
+    "results/amendment-1/a1/amendment-1-results.json#/part_b_multiplicity/bonferroni_level",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "22",
+    "99.77%",
+    "3.07",
+    "12.76",
+    "1.1964",
+    "1.4086",
+    "1.0702",
+    "1.3149",
+    "-5.22",
+    "5.22",
+    "11.03",
+    "0",
+    "95%",
+    "1",
+    "4"
+   ]
+  },
+  {
+   "id": "C28",
+   "text": "A second implementation of the amendment, with its own random draws and exact sign-flip p values, passed 384 of 384 checks and rejected 21 of 21 planted corruptions; its own draws give 0.74 to 3.47 for the one-step component and 3.16 to 8.48 for the multi-step component.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/amendment-1-validation.json#/n_checks",
+    "results/amendment-1-validation.json#/corruption_tests",
+    "results/amendment-1-validation.json#/recomputed/primary_endpoint"
+   ],
+   "display_values": [
+    "384",
+    "21",
+    "0.74",
+    "3.47",
+    "3.16",
+    "8.48"
+   ]
+  },
+  {
+   "id": "C29",
+   "text": "A clean rerun of the amendment in a fresh environment reproduced 402 values with 0 differences, and 29 of 29 tests passed.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/compared",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "402",
+    "0",
+    "29"
+   ]
+  },
+  {
+   "id": "C30",
+   "text": "Counting proof steps by lines instead of sentences agrees on 105 of 261 found proofs and moves 68 of them between cells, because found proofs often put several sentences on one line; the sentence rule, fixed before the run, stays primary.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment-1/a1/amendment-1-results.json#/step_count_diagnostic",
+    "results/amendment-1-validation.json#/recomputed/part_a_counts/step_count_diagnostic",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "105",
+    "261",
+    "68"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2377 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "cache/src/coq-modeling/results/rango.json": "db219e7272bf0fafa7cd2f4be707535688e54cb129557d830f095c33591ff67f",
+  "cache/src/coq-modeling/results/tactician.json": "617e563aac21d4f446473e92ea32c6610e664fd0dd1cdc114f89c1a1610cc2e6",
+  "cache/src/coq-modeling/results/proverbot.json": "af432cd2d1235e8963b1ccfd457f23dfa2d1baa67134b4b7e7c2a2cdf993da8b",
+  "cache/src/coq-modeling/results/human.json": "37e16420d3919d94974b6b1139d0211735d291254137fa2de4c8c4d276414c50",
+  "cache/src/coq-modeling/results/rango-cutoff.json": "8b1ead15c16b77122cd4768c9341eb0d20d40411a8986c1661627596dbdfb191",
+  "cache/src/coq-modeling/results/tactician-cutoff.json": "a4b4e2249df58bc4dc2d75f5923b29ed6fed508f686b485c54a22940839482cd",
+  "cache/src/coq-modeling/results/proverbot-cutoff.json": "bb4542073a725107e9f85cd1b581a4246bd842d1efbd173663d29c1b107c975e",
+  "cache/src/coq-modeling/results/rango-abl-no-lemmas.json": "7c1ccce723a147623e1e026cb57eafd222532bd7578cb7cf7bc285e38dd31475",
+  "cache/src/coq-modeling/results/rango-abl-no-proofs.json": "152928223c39b06d69b82bd0369c47da39f52dbec697b2acc5093d1284104b44",
+  "cache/src/coq-modeling/results/rango-abl-no-retrieval.json": "1279363b997ef4d19289130418887e9f4c27d36085bf7d206c30a78b46f6999e",
+  "cache/src/coq-modeling/results/rango-abl-first-step.json": "4e1ed263127454d145ccfa9d497702a142d8cd15c01ae7b82f7328b454a05ea3",
+  "cache/src/coq-modeling/results/rango-abl-intersect-final.json": "57a139b93b4c2a79487b0256ecc9f0de22699c1beb7e7c44fd7a66aeab123d09",
+  "cache/src/coq-modeling/results/rango-abl-intersect-no-lemma-final.json": "f310836cd39fc791824020711e2bb57ff79ea0adcf982204f5f43b56d1aa0b7c",
+  "cache/src/coq-modeling/results/rango-abl-tfidf.json": "780c93522a080fd7409bdc14ff82df2871cc900aa2ab15aa845c6ab4fc1ba2ac",
+  "cache/src/coq-modeling/results/rango-abl-prefix.json": "78152dfad77cd2356a5b9e3dae4dcf3b988d3a545cb421ca1b0faddf7659cba1",
+  "results/extension/primary/extension-results.json": "f34b20638d8b15e0d2050cf20795efdad70e5f550471a0e4b2e749db80b60056",
+  "results/extension/rerun/extension-results.json": "1a10596ff88c9ef9a3e5aee081ec51c1a7467a0a93c10a585fa2d7806c9ed286",
+  "PROTOCOL.md": "025977cabffa068643f3249f0bf3986e0162143b2db827d278cf5bcc73c2e171"
+ },
+ "passed": true,
+ "n_checks": 341,
+ "n_checks_failed": 0,
+ "tolerances": {
+  "counts_and_decision": "exact",
+  "diff_pp": 0.0050000010000000004,
+  "ratio": 5.0000001000000005e-05,
+  "p_value_relative": 1e-06,
+  "ci_bound_pp_independent_resampler": 0.25,
+  "ratio_ci_bound": 0.01,
+  "per_seed_vs_pooled_pp": 0.35
+ },
+ "resampler": "numpy default_rng per seed, files drawn with replacement inside each project, percentile 2.5/97.5 over the 50,000 pooled resamples; independent random streams from the producer's",
+ "checks": [
+  {
+   "name": "input hash rango.json",
+   "ok": true,
+   "detail": "reported 'db219e7272bf0fafa7cd2f4be707535688e54cb129557d830f095c33591ff67f', recomputed 'db219e7272bf0fafa7cd2f4be707535688e54cb129557d830f095c33591ff67f'"
+  },
+  {
+   "name": "input hash tactician.json",
+   "ok": true,
+   "detail": "reported '617e563aac21d4f446473e92ea32c6610e664fd0dd1cdc114f89c1a1610cc2e6', recomputed '617e563aac21d4f446473e92ea32c6610e664fd0dd1cdc114f89c1a1610cc2e6'"
+  },
+  {
+   "name": "input hash proverbot.json",
+   "ok": true,
+   "detail": "reported 'af432cd2d1235e8963b1ccfd457f23dfa2d1baa67134b4b7e7c2a2cdf993da8b', recomputed 'af432cd2d1235e8963b1ccfd457f23dfa2d1baa67134b4b7e7c2a2cdf993da8b'"
+  },
+  {
+   "name": "input hash human.json",
+   "ok": true,
+   "detail": "reported '37e16420d3919d94974b6b1139d0211735d291254137fa2de4c8c4d276414c50', recomputed '37e16420d3919d94974b6b1139d0211735d291254137fa2de4c8c4d276414c50'"
+  },
+  {
+   "name": "input hash rango-cutoff.json",
+   "ok": true,
+   "detail": "reported '8b1ead15c16b77122cd4768c9341eb0d20d40411a8986c1661627596dbdfb191', recomputed '8b1ead15c16b77122cd4768c9341eb0d20d40411a8986c1661627596dbdfb191'"
+  },
+  {
+   "name": "input hash tactician-cutoff.json",
+   "ok": true,
+   "detail": "reported 'a4b4e2249df58bc4dc2d75f5923b29ed6fed508f686b485c54a22940839482cd', recomputed 'a4b4e2249df58bc4dc2d75f5923b29ed6fed508f686b485c54a22940839482cd'"
+  },
+  {
+   "name": "input hash proverbot-cutoff.json",
+   "ok": true,
+   "detail": "reported 'bb4542073a725107e9f85cd1b581a4246bd842d1efbd173663d29c1b107c975e', recomputed 'bb4542073a725107e9f85cd1b581a4246bd842d1efbd173663d29c1b107c975e'"
+  },
+  {
+   "name": "input hash rango-abl-no-lemmas.json",
+   "ok": true,
+   "detail": "reported '7c1ccce723a147623e1e026cb57eafd222532bd7578cb7cf7bc285e38dd31475', recomputed '7c1ccce723a147623e1e026cb57eafd222532bd7578cb7cf7bc285e38dd31475'"
+  },
+  {
+   "name": "input hash rango-abl-no-proofs.json",
+   "ok": true,
+   "detail": "reported '152928223c39b06d69b82bd0369c47da39f52dbec697b2acc5093d1284104b44', recomputed '152928223c39b06d69b82bd0369c47da39f52dbec697b2acc5093d1284104b44'"
+  },
+  {
+   "name": "input hash rango-abl-no-retrieval.json",
+   "ok": true,
+   "detail": "reported '1279363b997ef4d19289130418887e9f4c27d36085bf7d206c30a78b46f6999e', recomputed '1279363b997ef4d19289130418887e9f4c27d36085bf7d206c30a78b46f6999e'"
+  },
+  {
+   "name": "input hash rango-abl-first-step.json",
+   "ok": true,
+   "detail": "reported '4e1ed263127454d145ccfa9d497702a142d8cd15c01ae7b82f7328b454a05ea3', recomputed '4e1ed263127454d145ccfa9d497702a142d8cd15c01ae7b82f7328b454a05ea3'"
+  },
+  {
+   "name": "input hash rango-abl-intersect-final.json",
+   "ok": true,
+   "detail": "reported '57a139b93b4c2a79487b0256ecc9f0de22699c1beb7e7c44fd7a66aeab123d09', recomputed '57a139b93b4c2a79487b0256ecc9f0de22699c1beb7e7c44fd7a66aeab123d09'"
+  },
+  {
+   "name": "input hash rango-abl-intersect-no-lemma-final.json",
+   "ok": true,
+   "detail": "reported 'f310836cd39fc791824020711e2bb57ff79ea0adcf982204f5f43b56d1aa0b7c', recomputed 'f310836cd39fc791824020711e2bb57ff79ea0adcf982204f5f43b56d1aa0b7c'"
+  },
+  {
+   "name": "input hash rango-abl-tfidf.json",
+   "ok": true,
+   "detail": "reported '780c93522a080fd7409bdc14ff82df2871cc900aa2ab15aa845c6ab4fc1ba2ac', recomputed '780c93522a080fd7409bdc14ff82df2871cc900aa2ab15aa845c6ab4fc1ba2ac'"
+  },
+  {
+   "name": "input hash rango-abl-prefix.json",
+   "ok": true,
+   "detail": "reported '78152dfad77cd2356a5b9e3dae4dcf3b988d3a545cb421ca1b0faddf7659cba1', recomputed '78152dfad77cd2356a5b9e3dae4dcf3b988d3a545cb421ca1b0faddf7659cba1'"
+  },
+  {
+   "name": "input rango.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input tactician.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input proverbot.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input human.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-cutoff.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input tactician-cutoff.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input proverbot-cutoff.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-no-lemmas.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-no-proofs.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-no-retrieval.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-first-step.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-intersect-final.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-intersect-no-lemma-final.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-tfidf.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "input rango-abl-prefix.json: no duplicate theorem keys",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "paper count II Rango",
+   "ok": true,
+   "detail": "3325 of 10396, paper 3325 of 10396"
+  },
+  {
+   "name": "paper count II Tactician",
+   "ok": true,
+   "detail": "2575 of 10396, paper 2575 of 10396"
+  },
+  {
+   "name": "paper count II Proverbot",
+   "ok": true,
+   "detail": "2007 of 10396, paper 2007 of 10396"
+  },
+  {
+   "name": "paper count III Rango",
+   "ok": true,
+   "detail": "352 of 1171, paper 352 of 1171"
+  },
+  {
+   "name": "paper count III Tactician",
+   "ok": true,
+   "detail": "331 of 1171, paper 331 of 1171"
+  },
+  {
+   "name": "paper count III Proverbot",
+   "ok": true,
+   "detail": "217 of 1171, paper 217 of 1171"
+  },
+  {
+   "name": "paper count IV Rango",
+   "ok": true,
+   "detail": "150 of 500, paper 150 of 500"
+  },
+  {
+   "name": "paper count IV no lemmas",
+   "ok": true,
+   "detail": "145 of 500, paper 145 of 500"
+  },
+  {
+   "name": "paper count IV no proofs",
+   "ok": true,
+   "detail": "102 of 500, paper 102 of 500"
+  },
+  {
+   "name": "paper count IV no retrieval",
+   "ok": true,
+   "detail": "93 of 500, paper 93 of 500"
+  },
+  {
+   "name": "paper count VI TF-IDF",
+   "ok": true,
+   "detail": "3291 of 10396, paper 3291 of 10396"
+  },
+  {
+   "name": "paper count VII PRE",
+   "ok": true,
+   "detail": "3259 of 10396, paper 3259 of 10396"
+  },
+  {
+   "name": "paper combined row Rango + Tactician (normalize=False: min time)",
+   "ok": true,
+   "detail": "3866, paper 3866"
+  },
+  {
+   "name": "paper combined row Rango + Proverbot (normalize=False: min time)",
+   "ok": true,
+   "detail": "3724, paper 3724"
+  },
+  {
+   "name": "cohort: first-step key set equals Table IV key set",
+   "ok": true,
+   "detail": "500 vs 500"
+  },
+  {
+   "name": "cohort: 500 theorems",
+   "ok": true,
+   "detail": "500, 500"
+  },
+  {
+   "name": "cohort: inside the benchmark",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort: 12 projects, 216 files",
+   "ok": true,
+   "detail": "12 projects, 216 files"
+  },
+  {
+   "name": "cohort: every theorem has a human proof length",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort: 143 with 1 to 4 human tactics, 357 with 5 or more",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "noise set: second-run key set equals Table V key set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split: development slice is Table V minus Table IV, 438 theorems in 46 files",
+   "ok": true,
+   "detail": "438 theorems, 46 files"
+  },
+  {
+   "name": "split: development slice disjoint from cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "benchmark key set equal: rango.json vs tactician.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "benchmark key set equal: rango.json vs proverbot.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "benchmark key set equal: rango.json vs rango-abl-tfidf.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "benchmark key set equal: rango.json vs rango-abl-prefix.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cutoff key sets equal, 1,171 theorems",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "results: comparison sections",
+   "ok": true,
+   "detail": "reported ['cutoff_rango_vs_tactician', 'noise_rango_vs_second_run_table5_set', 'primary_every_step_vs_first_step', 'table2_rango_vs_proverbot', 'table2_rango_vs_tactician', 'table4_rango_vs_no_lemmas', 'table6_bm25_vs_tfidf', 'table7_rango_vs_pre'], recomputed ['cutoff_rango_vs_tactician', 'noise_rango_vs_second_run_table5_set', 'primary_every_step_vs_first_step', 'table2_rango_vs_proverbot', 'table2_rango_vs_tactician', 'table4_rango_vs_no_lemmas', 'table6_bm25_vs_tfidf', 'table7_rango_vs_pre']"
+  },
+  {
+   "name": "results: seeds and resamples",
+   "ok": true,
+   "detail": "reported [[11, 23, 37, 53, 71], 10000, 4.0], recomputed [[11, 23, 37, 53, 71], 10000, 4.0]"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: n",
+   "ok": true,
+   "detail": "reported 500, recomputed 500"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: a proved",
+   "ok": true,
+   "detail": "reported 150, recomputed 150"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: b proved",
+   "ok": true,
+   "detail": "reported 111, recomputed 111"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: paired table",
+   "ok": true,
+   "detail": "reported {'both': 100, 'a_only': 50, 'b_only': 11, 'neither': 339}, recomputed {'both': 100, 'a_only': 50, 'b_only': 11, 'neither': 339}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: identity paired cells sum to n",
+   "ok": true,
+   "detail": "{'both': 100, 'a_only': 50, 'b_only': 11, 'neither': 339} vs n 500"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: identity both + a_only = a proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary_every_step_vs_first_step: identity both + b_only = b proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary_every_step_vs_first_step: diff pp",
+   "ok": true,
+   "detail": "reported 7.8, recomputed np.float64(7.8), tolerance 0.005"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: exact McNemar p",
+   "ok": true,
+   "detail": "reported 4.588831219506234e-07, recomputed 4.588831219506234e-07, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: CI lower (independent resampler)",
+   "ok": true,
+   "detail": "reported 4.73, recomputed 4.73, tolerance 0.25"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: CI upper (independent resampler)",
+   "ok": true,
+   "detail": "reported 11.0, recomputed 11.0, tolerance 0.25"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: one interval per seed",
+   "ok": true,
+   "detail": "5 of 5"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: per-seed bounds within 0.35 pp of pooled",
+   "ok": true,
+   "detail": "max gap 0.09"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: point estimate inside its interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary_every_step_vs_first_step long5plus: n",
+   "ok": true,
+   "detail": "reported 357, recomputed 357"
+  },
+  {
+   "name": "primary_every_step_vs_first_step long5plus: paired table",
+   "ok": true,
+   "detail": "reported {'both': 37, 'a_only': 28, 'b_only': 5, 'neither': 287}, recomputed {'both': 37, 'a_only': 28, 'b_only': 5, 'neither': 287}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step long5plus: diff pp",
+   "ok": true,
+   "detail": "reported 6.44, recomputed 6.44, tolerance 0.005"
+  },
+  {
+   "name": "primary_every_step_vs_first_step long5plus: McNemar p",
+   "ok": true,
+   "detail": "reported 6.618769839406013e-05, recomputed 6.618769839406013e-05, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step long5plus: CI lower",
+   "ok": true,
+   "detail": "reported 3.35, recomputed 3.35, tolerance 0.25"
+  },
+  {
+   "name": "primary_every_step_vs_first_step long5plus: CI upper",
+   "ok": true,
+   "detail": "reported 9.75, recomputed 9.75, tolerance 0.25"
+  },
+  {
+   "name": "primary_every_step_vs_first_step short1to4: n",
+   "ok": true,
+   "detail": "reported 143, recomputed 143"
+  },
+  {
+   "name": "primary_every_step_vs_first_step short1to4: paired table",
+   "ok": true,
+   "detail": "reported {'both': 63, 'a_only': 22, 'b_only': 6, 'neither': 52}, recomputed {'both': 63, 'a_only': 22, 'b_only': 6, 'neither': 52}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step short1to4: diff pp",
+   "ok": true,
+   "detail": "reported 11.19, recomputed 11.19, tolerance 0.005"
+  },
+  {
+   "name": "primary_every_step_vs_first_step short1to4: McNemar p",
+   "ok": true,
+   "detail": "reported 0.0037191659212112427, recomputed 0.0037191659212112427, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step short1to4: CI lower",
+   "ok": true,
+   "detail": "reported 4.0, recomputed 4.0, tolerance 0.25"
+  },
+  {
+   "name": "primary_every_step_vs_first_step short1to4: CI upper",
+   "ok": true,
+   "detail": "reported 18.75, recomputed 18.75, tolerance 0.25"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project set",
+   "ok": true,
+   "detail": "reported ['buchberger', 'compcert', 'dblib', 'ext-lib', 'fourcolor', 'hoare-tut', 'huffman', 'math-classes', 'poltac', 'reglang', 'zfc', 'zorns-lemma'], recomputed [np.str_('buchberger'), np.str_('compcert'), np.str_('dblib'), np.str_('ext-lib'), np.str_('fourcolor'), np.str_('hoare-tut'), np.str_('huffman'), np.str_('math-classes'), np.str_('poltac'), np.str_('reglang'), np.str_('zfc'), np.str_('zorns-lemma')]"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project buchberger counts",
+   "ok": true,
+   "detail": "reported {'n': 46, 'a': 7, 'b': 8, 'both': 5, 'a_only': 2, 'b_only': 3, 'neither': 36}, recomputed {'n': 46, 'a': 7, 'b': 8, 'both': 5, 'a_only': 2, 'b_only': 3, 'neither': 36}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project buchberger McNemar p",
+   "ok": true,
+   "detail": "reported 1.0, recomputed 1.0, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project compcert counts",
+   "ok": true,
+   "detail": "reported {'n': 278, 'a': 86, 'b': 62, 'both': 58, 'a_only': 28, 'b_only': 4, 'neither': 188}, recomputed {'n': 278, 'a': 86, 'b': 62, 'both': 58, 'a_only': 28, 'b_only': 4, 'neither': 188}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project compcert McNemar p",
+   "ok": true,
+   "detail": "reported 1.9301194697618484e-05, recomputed 1.9301194697618484e-05, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project dblib counts",
+   "ok": true,
+   "detail": "reported {'n': 11, 'a': 6, 'b': 4, 'both': 4, 'a_only': 2, 'b_only': 0, 'neither': 5}, recomputed {'n': 11, 'a': 6, 'b': 4, 'both': 4, 'a_only': 2, 'b_only': 0, 'neither': 5}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project dblib McNemar p",
+   "ok": true,
+   "detail": "reported 0.5, recomputed 0.5, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project ext-lib counts",
+   "ok": true,
+   "detail": "reported {'n': 9, 'a': 5, 'b': 5, 'both': 5, 'a_only': 0, 'b_only': 0, 'neither': 4}, recomputed {'n': 9, 'a': 5, 'b': 5, 'both': 5, 'a_only': 0, 'b_only': 0, 'neither': 4}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project ext-lib McNemar p",
+   "ok": true,
+   "detail": "reported 1.0, recomputed 1.0, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project fourcolor counts",
+   "ok": true,
+   "detail": "reported {'n': 66, 'a': 15, 'b': 9, 'both': 6, 'a_only': 9, 'b_only': 3, 'neither': 48}, recomputed {'n': 66, 'a': 15, 'b': 9, 'both': 6, 'a_only': 9, 'b_only': 3, 'neither': 48}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project fourcolor McNemar p",
+   "ok": true,
+   "detail": "reported 0.14599609375, recomputed 0.14599609375, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project hoare-tut counts",
+   "ok": true,
+   "detail": "reported {'n': 1, 'a': 0, 'b': 0, 'both': 0, 'a_only': 0, 'b_only': 0, 'neither': 1}, recomputed {'n': 1, 'a': 0, 'b': 0, 'both': 0, 'a_only': 0, 'b_only': 0, 'neither': 1}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project hoare-tut McNemar p",
+   "ok": true,
+   "detail": "reported 1.0, recomputed 1.0, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project huffman counts",
+   "ok": true,
+   "detail": "reported {'n': 14, 'a': 7, 'b': 7, 'both': 7, 'a_only': 0, 'b_only': 0, 'neither': 7}, recomputed {'n': 14, 'a': 7, 'b': 7, 'both': 7, 'a_only': 0, 'b_only': 0, 'neither': 7}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project huffman McNemar p",
+   "ok": true,
+   "detail": "reported 1.0, recomputed 1.0, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project math-classes counts",
+   "ok": true,
+   "detail": "reported {'n': 29, 'a': 8, 'b': 4, 'both': 4, 'a_only': 4, 'b_only': 0, 'neither': 21}, recomputed {'n': 29, 'a': 8, 'b': 4, 'both': 4, 'a_only': 4, 'b_only': 0, 'neither': 21}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project math-classes McNemar p",
+   "ok": true,
+   "detail": "reported 0.125, recomputed 0.125, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project poltac counts",
+   "ok": true,
+   "detail": "reported {'n': 11, 'a': 8, 'b': 6, 'both': 6, 'a_only': 2, 'b_only': 0, 'neither': 3}, recomputed {'n': 11, 'a': 8, 'b': 6, 'both': 6, 'a_only': 2, 'b_only': 0, 'neither': 3}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project poltac McNemar p",
+   "ok": true,
+   "detail": "reported 0.5, recomputed 0.5, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project reglang counts",
+   "ok": true,
+   "detail": "reported {'n': 14, 'a': 0, 'b': 1, 'both': 0, 'a_only': 0, 'b_only': 1, 'neither': 13}, recomputed {'n': 14, 'a': 0, 'b': 1, 'both': 0, 'a_only': 0, 'b_only': 1, 'neither': 13}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project reglang McNemar p",
+   "ok": true,
+   "detail": "reported 1.0, recomputed 1.0, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project zfc counts",
+   "ok": true,
+   "detail": "reported {'n': 14, 'a': 4, 'b': 2, 'both': 2, 'a_only': 2, 'b_only': 0, 'neither': 10}, recomputed {'n': 14, 'a': 4, 'b': 2, 'both': 2, 'a_only': 2, 'b_only': 0, 'neither': 10}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project zfc McNemar p",
+   "ok": true,
+   "detail": "reported 0.5, recomputed 0.5, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project zorns-lemma counts",
+   "ok": true,
+   "detail": "reported {'n': 7, 'a': 4, 'b': 3, 'both': 3, 'a_only': 1, 'b_only': 0, 'neither': 3}, recomputed {'n': 7, 'a': 4, 'b': 3, 'both': 3, 'a_only': 1, 'b_only': 0, 'neither': 3}"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: project zorns-lemma McNemar p",
+   "ok": true,
+   "detail": "reported 1.0, recomputed 1.0, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: identity per-project n sums to total",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary_every_step_vs_first_step: sign test counts",
+   "ok": true,
+   "detail": "reported [7, 2, 3], recomputed [7, 2, 3]"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: sign test p",
+   "ok": true,
+   "detail": "reported 0.1796875, recomputed 0.1796875, relative tolerance 1e-06"
+  },
+  {
+   "name": "primary_every_step_vs_first_step: leave-one-project-out ratios",
+   "ok": true,
+   "detail": "mismatched []"
+  },
+  {
+   "name": "primary: interaction value",
+   "ok": true,
+   "detail": "reported -4.75, recomputed -4.75, tolerance 0.005"
+  },
+  {
+   "name": "primary: interaction CI lower",
+   "ok": true,
+   "detail": "reported -12.87, recomputed -12.87, tolerance 0.25"
+  },
+  {
+   "name": "primary: interaction CI upper",
+   "ok": true,
+   "detail": "reported 3.17, recomputed 3.17, tolerance 0.25"
+  },
+  {
+   "name": "primary: Fig. 5 length bins",
+   "ok": true,
+   "detail": "reported {'1-4': {'n': 143, 'every_step': 85, 'first_step': 69}, '13-16': {'n': 41, 'every_step': 6, 'first_step': 1}, '17-20': {'n': 36, 'every_step': 1, 'first_step': 2}, '21+': {'n': 101, 'every_step': 2, 'first_step': 1}, '5-8': {'n': 116, 'every_step': 41, 'first_step': 28}, '9-12': {'n': 63, 'every_step': 15, 'first_step': 10}}, recomputed {'1-4': {'n': 143, 'every_step': 85, 'first_step': 69}, '17-20': {'n': 36, 'every_step': 1, 'first_step': 2}, '21+': {'n': 101, 'every_step': 2, 'first_step': 1}, '5-8': {'n': 116, 'every_step': 41, 'first_step': 28}, '13-16': {'n': 41, 'every_step': 6, 'first_step': 1}, '9-12': {'n': 63, 'every_step': 15, 'first_step': 10}}"
+  },
+  {
+   "name": "primary: decision from recomputed interval",
+   "ok": true,
+   "detail": "reported 'every-step better', recomputed 'every-step better'"
+  },
+  {
+   "name": "primary: decision label consistent with reported interval",
+   "ok": true,
+   "detail": "reported 'every-step better', recomputed 'every-step better'"
+  },
+  {
+   "name": "primary: discordant pairs at or above the floor of 20",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table2_rango_vs_tactician: n",
+   "ok": true,
+   "detail": "reported 10396, recomputed 10396"
+  },
+  {
+   "name": "table2_rango_vs_tactician: a proved",
+   "ok": true,
+   "detail": "reported 3325, recomputed 3325"
+  },
+  {
+   "name": "table2_rango_vs_tactician: b proved",
+   "ok": true,
+   "detail": "reported 2575, recomputed 2575"
+  },
+  {
+   "name": "table2_rango_vs_tactician: paired table",
+   "ok": true,
+   "detail": "reported {'both': 2034, 'a_only': 1291, 'b_only': 541, 'neither': 6530}, recomputed {'both': 2034, 'a_only': 1291, 'b_only': 541, 'neither': 6530}"
+  },
+  {
+   "name": "table2_rango_vs_tactician: identity paired cells sum to n",
+   "ok": true,
+   "detail": "{'both': 2034, 'a_only': 1291, 'b_only': 541, 'neither': 6530} vs n 10396"
+  },
+  {
+   "name": "table2_rango_vs_tactician: identity both + a_only = a proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table2_rango_vs_tactician: identity both + b_only = b proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table2_rango_vs_tactician: diff pp",
+   "ok": true,
+   "detail": "reported 7.21, recomputed np.float64(7.21), tolerance 0.005"
+  },
+  {
+   "name": "table2_rango_vs_tactician: exact McNemar p",
+   "ok": true,
+   "detail": "reported 1.4904289355229877e-70, recomputed 1.4904289355231273e-70, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician: CI lower (independent resampler)",
+   "ok": true,
+   "detail": "reported 5.8, recomputed 5.8, tolerance 0.25"
+  },
+  {
+   "name": "table2_rango_vs_tactician: CI upper (independent resampler)",
+   "ok": true,
+   "detail": "reported 8.71, recomputed 8.71, tolerance 0.25"
+  },
+  {
+   "name": "table2_rango_vs_tactician: one interval per seed",
+   "ok": true,
+   "detail": "5 of 5"
+  },
+  {
+   "name": "table2_rango_vs_tactician: per-seed bounds within 0.35 pp of pooled",
+   "ok": true,
+   "detail": "max gap 0.05"
+  },
+  {
+   "name": "table2_rango_vs_tactician: point estimate inside its interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table2_rango_vs_tactician: ratio",
+   "ok": true,
+   "detail": "reported 1.2913, recomputed np.float64(1.2913), tolerance 5e-05"
+  },
+  {
+   "name": "table2_rango_vs_tactician: ratio CI lower",
+   "ok": true,
+   "detail": "reported 1.2276, recomputed 1.2276, tolerance 0.01"
+  },
+  {
+   "name": "table2_rango_vs_tactician: ratio CI upper",
+   "ok": true,
+   "detail": "reported 1.3641, recomputed 1.3641, tolerance 0.01"
+  },
+  {
+   "name": "table2_rango_vs_tactician long10plus: n",
+   "ok": true,
+   "detail": "reported 4389, recomputed 4389"
+  },
+  {
+   "name": "table2_rango_vs_tactician long10plus: paired table",
+   "ok": true,
+   "detail": "reported {'both': 120, 'a_only': 219, 'b_only': 116, 'neither': 3934}, recomputed {'both': 120, 'a_only': 219, 'b_only': 116, 'neither': 3934}"
+  },
+  {
+   "name": "table2_rango_vs_tactician long10plus: diff pp",
+   "ok": true,
+   "detail": "reported 2.35, recomputed 2.35, tolerance 0.005"
+  },
+  {
+   "name": "table2_rango_vs_tactician long10plus: McNemar p",
+   "ok": true,
+   "detail": "reported 1.9544325136504045e-08, recomputed 1.954432513650416e-08, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician long10plus: CI lower",
+   "ok": true,
+   "detail": "reported 1.21, recomputed 1.21, tolerance 0.25"
+  },
+  {
+   "name": "table2_rango_vs_tactician long10plus: CI upper",
+   "ok": true,
+   "detail": "reported 3.5, recomputed 3.5, tolerance 0.25"
+  },
+  {
+   "name": "table2_rango_vs_tactician long10plus: ratio",
+   "ok": true,
+   "detail": "reported 1.4364, recomputed 1.4364, tolerance 5e-05"
+  },
+  {
+   "name": "table2_rango_vs_tactician long10plus: ratio CI lower",
+   "ok": true,
+   "detail": "reported 1.2066, recomputed 1.2066, tolerance 0.01"
+  },
+  {
+   "name": "table2_rango_vs_tactician long10plus: ratio CI upper",
+   "ok": true,
+   "detail": "reported 1.7202, recomputed 1.7202, tolerance 0.01"
+  },
+  {
+   "name": "table2_rango_vs_tactician no_compcert: n",
+   "ok": true,
+   "detail": "reported 4305, recomputed 4305"
+  },
+  {
+   "name": "table2_rango_vs_tactician no_compcert: paired table",
+   "ok": true,
+   "detail": "reported {'both': 907, 'a_only': 441, 'b_only': 241, 'neither': 2716}, recomputed {'both': 907, 'a_only': 441, 'b_only': 241, 'neither': 2716}"
+  },
+  {
+   "name": "table2_rango_vs_tactician no_compcert: diff pp",
+   "ok": true,
+   "detail": "reported 4.65, recomputed 4.65, tolerance 0.005"
+  },
+  {
+   "name": "table2_rango_vs_tactician no_compcert: McNemar p",
+   "ok": true,
+   "detail": "reported 1.6549331774710312e-14, recomputed 1.654933177471036e-14, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician no_compcert: CI lower",
+   "ok": true,
+   "detail": "reported 2.9, recomputed 2.9, tolerance 0.25"
+  },
+  {
+   "name": "table2_rango_vs_tactician no_compcert: CI upper",
+   "ok": true,
+   "detail": "reported 6.53, recomputed 6.53, tolerance 0.25"
+  },
+  {
+   "name": "table2_rango_vs_tactician no_compcert: ratio",
+   "ok": true,
+   "detail": "reported 1.1742, recomputed 1.1742, tolerance 5e-05"
+  },
+  {
+   "name": "table2_rango_vs_tactician no_compcert: ratio CI lower",
+   "ok": true,
+   "detail": "reported 1.1039, recomputed 1.1039, tolerance 0.01"
+  },
+  {
+   "name": "table2_rango_vs_tactician no_compcert: ratio CI upper",
+   "ok": true,
+   "detail": "reported 1.2599, recomputed 1.2599, tolerance 0.01"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project set",
+   "ok": true,
+   "detail": "reported ['buchberger', 'compcert', 'dblib', 'ext-lib', 'fourcolor', 'hoare-tut', 'huffman', 'math-classes', 'poltac', 'reglang', 'zfc', 'zorns-lemma'], recomputed [np.str_('buchberger'), np.str_('compcert'), np.str_('dblib'), np.str_('ext-lib'), np.str_('fourcolor'), np.str_('hoare-tut'), np.str_('huffman'), np.str_('math-classes'), np.str_('poltac'), np.str_('reglang'), np.str_('zfc'), np.str_('zorns-lemma')]"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project buchberger counts",
+   "ok": true,
+   "detail": "reported {'n': 658, 'a': 180, 'b': 150, 'both': 113, 'a_only': 67, 'b_only': 37, 'neither': 441}, recomputed {'n': 658, 'a': 180, 'b': 150, 'both': 113, 'a_only': 67, 'b_only': 37, 'neither': 441}"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project buchberger McNemar p",
+   "ok": true,
+   "detail": "reported 0.004232546845609295, recomputed 0.004232546845609295, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project compcert counts",
+   "ok": true,
+   "detail": "reported {'n': 6091, 'a': 1977, 'b': 1427, 'both': 1127, 'a_only': 850, 'b_only': 300, 'neither': 3814}, recomputed {'n': 6091, 'a': 1977, 'b': 1427, 'both': 1127, 'a_only': 850, 'b_only': 300, 'neither': 3814}"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project compcert McNemar p",
+   "ok": true,
+   "detail": "reported 2.46972674051652e-61, recomputed 2.4697267405165585e-61, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project dblib counts",
+   "ok": true,
+   "detail": "reported {'n': 138, 'a': 74, 'b': 67, 'both': 58, 'a_only': 16, 'b_only': 9, 'neither': 55}, recomputed {'n': 138, 'a': 74, 'b': 67, 'both': 58, 'a_only': 16, 'b_only': 9, 'neither': 55}"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project dblib McNemar p",
+   "ok": true,
+   "detail": "reported 0.2295229434967041, recomputed 0.2295229434967041, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project ext-lib counts",
+   "ok": true,
+   "detail": "reported {'n': 165, 'a': 105, 'b': 102, 'both': 89, 'a_only': 16, 'b_only': 13, 'neither': 47}, recomputed {'n': 165, 'a': 105, 'b': 102, 'both': 89, 'a_only': 16, 'b_only': 13, 'neither': 47}"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project ext-lib McNemar p",
+   "ok": true,
+   "detail": "reported 0.711071103811264, recomputed 0.711071103811264, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project fourcolor counts",
+   "ok": true,
+   "detail": "reported {'n': 1341, 'a': 212, 'b': 155, 'both': 103, 'a_only': 109, 'b_only': 52, 'neither': 1077}, recomputed {'n': 1341, 'a': 212, 'b': 155, 'both': 103, 'a_only': 109, 'b_only': 52, 'neither': 1077}"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project fourcolor McNemar p",
+   "ok": true,
+   "detail": "reported 8.2883652550846e-06, recomputed 8.288365255084622e-06, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project hoare-tut counts",
+   "ok": true,
+   "detail": "reported {'n': 25, 'a': 8, 'b': 7, 'both': 7, 'a_only': 1, 'b_only': 0, 'neither': 17}, recomputed {'n': 25, 'a': 8, 'b': 7, 'both': 7, 'a_only': 1, 'b_only': 0, 'neither': 17}"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project hoare-tut McNemar p",
+   "ok": true,
+   "detail": "reported 1.0, recomputed 1.0, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project huffman counts",
+   "ok": true,
+   "detail": "reported {'n': 256, 'a': 82, 'b': 57, 'both': 48, 'a_only': 34, 'b_only': 9, 'neither': 165}, recomputed {'n': 256, 'a': 82, 'b': 57, 'both': 48, 'a_only': 34, 'b_only': 9, 'neither': 165}"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project huffman McNemar p",
+   "ok": true,
+   "detail": "reported 0.00017015517460094998, recomputed 0.00017015517460094998, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project math-classes counts",
+   "ok": true,
+   "detail": "reported {'n': 763, 'a': 303, 'b': 242, 'both': 190, 'a_only': 113, 'b_only': 52, 'neither': 408}, recomputed {'n': 763, 'a': 303, 'b': 242, 'both': 190, 'a_only': 113, 'b_only': 52, 'neither': 408}"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project math-classes McNemar p",
+   "ok": true,
+   "detail": "reported 2.3282140481738736e-06, recomputed 2.3282140481738897e-06, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project poltac counts",
+   "ok": true,
+   "detail": "reported {'n': 259, 'a': 216, 'b': 216, 'both': 188, 'a_only': 28, 'b_only': 28, 'neither': 15}, recomputed {'n': 259, 'a': 216, 'b': 216, 'both': 188, 'a_only': 28, 'b_only': 28, 'neither': 15}"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project poltac McNemar p",
+   "ok": true,
+   "detail": "reported 1.0, recomputed 1.0, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project reglang counts",
+   "ok": true,
+   "detail": "reported {'n': 318, 'a': 42, 'b': 38, 'both': 23, 'a_only': 19, 'b_only': 15, 'neither': 261}, recomputed {'n': 318, 'a': 42, 'b': 38, 'both': 23, 'a_only': 19, 'b_only': 15, 'neither': 261}"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project reglang McNemar p",
+   "ok": true,
+   "detail": "reported 0.6075913612730801, recomputed 0.6075913612730801, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project zfc counts",
+   "ok": true,
+   "detail": "reported {'n': 207, 'a': 75, 'b': 78, 'both': 61, 'a_only': 14, 'b_only': 17, 'neither': 115}, recomputed {'n': 207, 'a': 75, 'b': 78, 'both': 61, 'a_only': 14, 'b_only': 17, 'neither': 115}"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project zfc McNemar p",
+   "ok": true,
+   "detail": "reported 0.720100131817162, recomputed 0.720100131817162, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project zorns-lemma counts",
+   "ok": true,
+   "detail": "reported {'n': 175, 'a': 51, 'b': 36, 'both': 27, 'a_only': 24, 'b_only': 9, 'neither': 115}, recomputed {'n': 175, 'a': 51, 'b': 36, 'both': 27, 'a_only': 24, 'b_only': 9, 'neither': 115}"
+  },
+  {
+   "name": "table2_rango_vs_tactician: project zorns-lemma McNemar p",
+   "ok": true,
+   "detail": "reported 0.013530986849218607, recomputed 0.013530986849218607, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician: identity per-project n sums to total",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table2_rango_vs_tactician: sign test counts",
+   "ok": true,
+   "detail": "reported [10, 1, 1], recomputed [10, 1, 1]"
+  },
+  {
+   "name": "table2_rango_vs_tactician: sign test p",
+   "ok": true,
+   "detail": "reported 0.01171875, recomputed 0.01171875, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_tactician: leave-one-project-out ratios",
+   "ok": true,
+   "detail": "mismatched []"
+  },
+  {
+   "name": "table2_rango_vs_tactician: exclusive wins a",
+   "ok": true,
+   "detail": "reported [1291, 225], recomputed [1291, 225]"
+  },
+  {
+   "name": "table2_rango_vs_tactician: short-win share a",
+   "ok": true,
+   "detail": "reported 0.1743, recomputed 0.1743, tolerance 5e-05"
+  },
+  {
+   "name": "table2_rango_vs_tactician: exclusive wins b",
+   "ok": true,
+   "detail": "reported [541, 87], recomputed [541, 87]"
+  },
+  {
+   "name": "table2_rango_vs_tactician: short-win share b",
+   "ok": true,
+   "detail": "reported 0.1608, recomputed 0.1608, tolerance 5e-05"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: n",
+   "ok": true,
+   "detail": "reported 10396, recomputed 10396"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: a proved",
+   "ok": true,
+   "detail": "reported 3325, recomputed 3325"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: b proved",
+   "ok": true,
+   "detail": "reported 2007, recomputed 2007"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: paired table",
+   "ok": true,
+   "detail": "reported {'both': 1608, 'a_only': 1717, 'b_only': 399, 'neither': 6672}, recomputed {'both': 1608, 'a_only': 1717, 'b_only': 399, 'neither': 6672}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: identity paired cells sum to n",
+   "ok": true,
+   "detail": "{'both': 1608, 'a_only': 1717, 'b_only': 399, 'neither': 6672} vs n 10396"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: identity both + a_only = a proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table2_rango_vs_proverbot: identity both + b_only = b proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table2_rango_vs_proverbot: diff pp",
+   "ok": true,
+   "detail": "reported 12.68, recomputed np.float64(12.68), tolerance 0.005"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: exact McNemar p",
+   "ok": true,
+   "detail": "reported 4.8336851402007597e-194, recomputed 4.833685140201744e-194, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: CI lower (independent resampler)",
+   "ok": true,
+   "detail": "reported 11.0, recomputed 11.0, tolerance 0.25"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: CI upper (independent resampler)",
+   "ok": true,
+   "detail": "reported 14.34, recomputed 14.34, tolerance 0.25"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: one interval per seed",
+   "ok": true,
+   "detail": "5 of 5"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: per-seed bounds within 0.35 pp of pooled",
+   "ok": true,
+   "detail": "max gap 0.05"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: point estimate inside its interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table2_rango_vs_proverbot: ratio",
+   "ok": true,
+   "detail": "reported 1.6567, recomputed np.float64(1.6567), tolerance 5e-05"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: ratio CI lower",
+   "ok": true,
+   "detail": "reported 1.552, recomputed 1.552, tolerance 0.01"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: ratio CI upper",
+   "ok": true,
+   "detail": "reported 1.7769, recomputed 1.7769, tolerance 0.01"
+  },
+  {
+   "name": "table2_rango_vs_proverbot long10plus: n",
+   "ok": true,
+   "detail": "reported 4389, recomputed 4389"
+  },
+  {
+   "name": "table2_rango_vs_proverbot long10plus: paired table",
+   "ok": true,
+   "detail": "reported {'both': 66, 'a_only': 273, 'b_only': 81, 'neither': 3969}, recomputed {'both': 66, 'a_only': 273, 'b_only': 81, 'neither': 3969}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot long10plus: diff pp",
+   "ok": true,
+   "detail": "reported 4.37, recomputed 4.37, tolerance 0.005"
+  },
+  {
+   "name": "table2_rango_vs_proverbot long10plus: McNemar p",
+   "ok": true,
+   "detail": "reported 1.8944771030457677e-25, recomputed 1.8944771030457953e-25, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot long10plus: CI lower",
+   "ok": true,
+   "detail": "reported 3.16, recomputed 3.16, tolerance 0.25"
+  },
+  {
+   "name": "table2_rango_vs_proverbot long10plus: CI upper",
+   "ok": true,
+   "detail": "reported 5.61, recomputed 5.61, tolerance 0.25"
+  },
+  {
+   "name": "table2_rango_vs_proverbot long10plus: ratio",
+   "ok": true,
+   "detail": "reported 2.3061, recomputed 2.3061, tolerance 5e-05"
+  },
+  {
+   "name": "table2_rango_vs_proverbot long10plus: ratio CI lower",
+   "ok": true,
+   "detail": "reported 1.8497, recomputed 1.8497, tolerance 0.01"
+  },
+  {
+   "name": "table2_rango_vs_proverbot long10plus: ratio CI upper",
+   "ok": true,
+   "detail": "reported 2.9008, recomputed 2.9008, tolerance 0.01"
+  },
+  {
+   "name": "table2_rango_vs_proverbot no_compcert: n",
+   "ok": true,
+   "detail": "reported 4305, recomputed 4305"
+  },
+  {
+   "name": "table2_rango_vs_proverbot no_compcert: paired table",
+   "ok": true,
+   "detail": "reported {'both': 582, 'a_only': 766, 'b_only': 117, 'neither': 2840}, recomputed {'both': 582, 'a_only': 766, 'b_only': 117, 'neither': 2840}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot no_compcert: diff pp",
+   "ok": true,
+   "detail": "reported 15.08, recomputed 15.08, tolerance 0.005"
+  },
+  {
+   "name": "table2_rango_vs_proverbot no_compcert: McNemar p",
+   "ok": true,
+   "detail": "reported 1.4027280177541478e-117, recomputed 1.4027280177541407e-117, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot no_compcert: CI lower",
+   "ok": true,
+   "detail": "reported 12.26, recomputed 12.26, tolerance 0.25"
+  },
+  {
+   "name": "table2_rango_vs_proverbot no_compcert: CI upper",
+   "ok": true,
+   "detail": "reported 18.06, recomputed 18.06, tolerance 0.25"
+  },
+  {
+   "name": "table2_rango_vs_proverbot no_compcert: ratio",
+   "ok": true,
+   "detail": "reported 1.9285, recomputed 1.9285, tolerance 5e-05"
+  },
+  {
+   "name": "table2_rango_vs_proverbot no_compcert: ratio CI lower",
+   "ok": true,
+   "detail": "reported 1.705, recomputed 1.705, tolerance 0.01"
+  },
+  {
+   "name": "table2_rango_vs_proverbot no_compcert: ratio CI upper",
+   "ok": true,
+   "detail": "reported 2.2153, recomputed 2.2153, tolerance 0.01"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project set",
+   "ok": true,
+   "detail": "reported ['buchberger', 'compcert', 'dblib', 'ext-lib', 'fourcolor', 'hoare-tut', 'huffman', 'math-classes', 'poltac', 'reglang', 'zfc', 'zorns-lemma'], recomputed [np.str_('buchberger'), np.str_('compcert'), np.str_('dblib'), np.str_('ext-lib'), np.str_('fourcolor'), np.str_('hoare-tut'), np.str_('huffman'), np.str_('math-classes'), np.str_('poltac'), np.str_('reglang'), np.str_('zfc'), np.str_('zorns-lemma')]"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project buchberger counts",
+   "ok": true,
+   "detail": "reported {'n': 658, 'a': 180, 'b': 103, 'both': 89, 'a_only': 91, 'b_only': 14, 'neither': 464}, recomputed {'n': 658, 'a': 180, 'b': 103, 'both': 89, 'a_only': 91, 'b_only': 14, 'neither': 464}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project buchberger McNemar p",
+   "ok": true,
+   "detail": "reported 5.322015987015649e-15, recomputed 5.322015987015649e-15, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project compcert counts",
+   "ok": true,
+   "detail": "reported {'n': 6091, 'a': 1977, 'b': 1308, 'both': 1026, 'a_only': 951, 'b_only': 282, 'neither': 3832}, recomputed {'n': 6091, 'a': 1977, 'b': 1308, 'both': 1026, 'a_only': 951, 'b_only': 282, 'neither': 3832}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project compcert McNemar p",
+   "ok": true,
+   "detail": "reported 4.496241430948857e-85, recomputed 4.4962414309486237e-85, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project dblib counts",
+   "ok": true,
+   "detail": "reported {'n': 138, 'a': 74, 'b': 51, 'both': 45, 'a_only': 29, 'b_only': 6, 'neither': 58}, recomputed {'n': 138, 'a': 74, 'b': 51, 'both': 45, 'a_only': 29, 'b_only': 6, 'neither': 58}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project dblib McNemar p",
+   "ok": true,
+   "detail": "reported 0.0001168418675661087, recomputed 0.0001168418675661087, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project ext-lib counts",
+   "ok": true,
+   "detail": "reported {'n': 165, 'a': 105, 'b': 32, 'both': 29, 'a_only': 76, 'b_only': 3, 'neither': 57}, recomputed {'n': 165, 'a': 105, 'b': 32, 'both': 29, 'a_only': 76, 'b_only': 3, 'neither': 57}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project ext-lib McNemar p",
+   "ok": true,
+   "detail": "reported 2.72109334305444e-19, recomputed 2.72109334305444e-19, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project fourcolor counts",
+   "ok": true,
+   "detail": "reported {'n': 1341, 'a': 212, 'b': 133, 'both': 83, 'a_only': 129, 'b_only': 50, 'neither': 1079}, recomputed {'n': 1341, 'a': 212, 'b': 133, 'both': 83, 'a_only': 129, 'b_only': 50, 'neither': 1079}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project fourcolor McNemar p",
+   "ok": true,
+   "detail": "reported 3.0975553418291926e-09, recomputed 3.0975553418291674e-09, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project hoare-tut counts",
+   "ok": true,
+   "detail": "reported {'n': 25, 'a': 8, 'b': 7, 'both': 7, 'a_only': 1, 'b_only': 0, 'neither': 17}, recomputed {'n': 25, 'a': 8, 'b': 7, 'both': 7, 'a_only': 1, 'b_only': 0, 'neither': 17}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project hoare-tut McNemar p",
+   "ok": true,
+   "detail": "reported 1.0, recomputed 1.0, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project huffman counts",
+   "ok": true,
+   "detail": "reported {'n': 256, 'a': 82, 'b': 47, 'both': 37, 'a_only': 45, 'b_only': 10, 'neither': 164}, recomputed {'n': 256, 'a': 82, 'b': 47, 'both': 37, 'a_only': 45, 'b_only': 10, 'neither': 164}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project huffman McNemar p",
+   "ok": true,
+   "detail": "reported 2.0572645155203517e-06, recomputed 2.0572645155203517e-06, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project math-classes counts",
+   "ok": true,
+   "detail": "reported {'n': 763, 'a': 303, 'b': 98, 'both': 84, 'a_only': 219, 'b_only': 14, 'neither': 446}, recomputed {'n': 763, 'a': 303, 'b': 98, 'both': 84, 'a_only': 219, 'b_only': 14, 'neither': 446}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project math-classes McNemar p",
+   "ok": true,
+   "detail": "reported 1.655883695668878e-48, recomputed 1.6558836956688784e-48, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project poltac counts",
+   "ok": true,
+   "detail": "reported {'n': 259, 'a': 216, 'b': 140, 'both': 133, 'a_only': 83, 'b_only': 7, 'neither': 36}, recomputed {'n': 259, 'a': 216, 'b': 140, 'both': 133, 'a_only': 83, 'b_only': 7, 'neither': 36}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project poltac McNemar p",
+   "ok": true,
+   "detail": "reported 1.3151874833452022e-17, recomputed 1.3151874833452022e-17, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project reglang counts",
+   "ok": true,
+   "detail": "reported {'n': 318, 'a': 42, 'b': 29, 'both': 24, 'a_only': 18, 'b_only': 5, 'neither': 271}, recomputed {'n': 318, 'a': 42, 'b': 29, 'both': 24, 'a_only': 18, 'b_only': 5, 'neither': 271}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project reglang McNemar p",
+   "ok": true,
+   "detail": "reported 0.010622024536132812, recomputed 0.010622024536132812, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project zfc counts",
+   "ok": true,
+   "detail": "reported {'n': 207, 'a': 75, 'b': 37, 'both': 31, 'a_only': 44, 'b_only': 6, 'neither': 126}, recomputed {'n': 207, 'a': 75, 'b': 37, 'both': 31, 'a_only': 44, 'b_only': 6, 'neither': 126}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project zfc McNemar p",
+   "ok": true,
+   "detail": "reported 3.243740565039843e-08, recomputed 3.243740565039843e-08, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project zorns-lemma counts",
+   "ok": true,
+   "detail": "reported {'n': 175, 'a': 51, 'b': 22, 'both': 20, 'a_only': 31, 'b_only': 2, 'neither': 122}, recomputed {'n': 175, 'a': 51, 'b': 22, 'both': 20, 'a_only': 31, 'b_only': 2, 'neither': 122}"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: project zorns-lemma McNemar p",
+   "ok": true,
+   "detail": "reported 1.3085082173347473e-07, recomputed 1.3085082173347473e-07, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: identity per-project n sums to total",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table2_rango_vs_proverbot: sign test counts",
+   "ok": true,
+   "detail": "reported [12, 0, 0], recomputed [12, 0, 0]"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: sign test p",
+   "ok": true,
+   "detail": "reported 0.00048828125, recomputed 0.00048828125, relative tolerance 1e-06"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: leave-one-project-out ratios",
+   "ok": true,
+   "detail": "mismatched []"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: exclusive wins a",
+   "ok": true,
+   "detail": "reported [1717, 348], recomputed [1717, 348]"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: short-win share a",
+   "ok": true,
+   "detail": "reported 0.2027, recomputed 0.2027, tolerance 5e-05"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: exclusive wins b",
+   "ok": true,
+   "detail": "reported [399, 63], recomputed [399, 63]"
+  },
+  {
+   "name": "table2_rango_vs_proverbot: short-win share b",
+   "ok": true,
+   "detail": "reported 0.1579, recomputed 0.1579, tolerance 5e-05"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: n",
+   "ok": true,
+   "detail": "reported 1171, recomputed 1171"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: a proved",
+   "ok": true,
+   "detail": "reported 352, recomputed 352"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: b proved",
+   "ok": true,
+   "detail": "reported 331, recomputed 331"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: paired table",
+   "ok": true,
+   "detail": "reported {'both': 240, 'a_only': 112, 'b_only': 91, 'neither': 728}, recomputed {'both': 240, 'a_only': 112, 'b_only': 91, 'neither': 728}"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: identity paired cells sum to n",
+   "ok": true,
+   "detail": "{'both': 240, 'a_only': 112, 'b_only': 91, 'neither': 728} vs n 1171"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: identity both + a_only = a proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: identity both + b_only = b proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: diff pp",
+   "ok": true,
+   "detail": "reported 1.79, recomputed np.float64(1.79), tolerance 0.005"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: exact McNemar p",
+   "ok": true,
+   "detail": "reported 0.16023471336290193, recomputed 0.16023471336290232, relative tolerance 1e-06"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: CI lower (independent resampler)",
+   "ok": true,
+   "detail": "reported -2.9, recomputed -2.9, tolerance 0.25"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: CI upper (independent resampler)",
+   "ok": true,
+   "detail": "reported 7.99, recomputed 7.99, tolerance 0.25"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: one interval per seed",
+   "ok": true,
+   "detail": "5 of 5"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: per-seed bounds within 0.35 pp of pooled",
+   "ok": true,
+   "detail": "max gap 0.16"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: point estimate inside its interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: ratio",
+   "ok": true,
+   "detail": "reported 1.0634, recomputed np.float64(1.0634), tolerance 5e-05"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: ratio CI lower",
+   "ok": true,
+   "detail": "reported 0.9015, recomputed 0.9015, tolerance 0.01"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: ratio CI upper",
+   "ok": true,
+   "detail": "reported 1.3046, recomputed 1.3046, tolerance 0.01"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: project set",
+   "ok": true,
+   "detail": "reported ['bb5', 'pnvrocqlib'], recomputed [np.str_('bb5'), np.str_('pnvrocqlib')]"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: project bb5 counts",
+   "ok": true,
+   "detail": "reported {'n': 483, 'a': 186, 'b': 163, 'both': 138, 'a_only': 48, 'b_only': 25, 'neither': 272}, recomputed {'n': 483, 'a': 186, 'b': 163, 'both': 138, 'a_only': 48, 'b_only': 25, 'neither': 272}"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: project bb5 McNemar p",
+   "ok": true,
+   "detail": "reported 0.009542211425865477, recomputed 0.009542211425865475, relative tolerance 1e-06"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: project pnvrocqlib counts",
+   "ok": true,
+   "detail": "reported {'n': 688, 'a': 166, 'b': 168, 'both': 102, 'a_only': 64, 'b_only': 66, 'neither': 456}, recomputed {'n': 688, 'a': 166, 'b': 168, 'both': 102, 'a_only': 64, 'b_only': 66, 'neither': 456}"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: project pnvrocqlib McNemar p",
+   "ok": true,
+   "detail": "reported 0.9301553393082165, recomputed 0.9301553393082157, relative tolerance 1e-06"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: identity per-project n sums to total",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: sign test counts",
+   "ok": true,
+   "detail": "reported [1, 1, 0], recomputed [1, 1, 0]"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: sign test p",
+   "ok": true,
+   "detail": "reported 1.0, recomputed 1.0, relative tolerance 1e-06"
+  },
+  {
+   "name": "cutoff_rango_vs_tactician: leave-one-project-out ratios",
+   "ok": true,
+   "detail": "mismatched []"
+  },
+  {
+   "name": "noise_rango_vs_second_run_table5_set: n",
+   "ok": true,
+   "detail": "reported 500, recomputed 500"
+  },
+  {
+   "name": "noise_rango_vs_second_run_table5_set: a proved",
+   "ok": true,
+   "detail": "reported 160, recomputed 160"
+  },
+  {
+   "name": "noise_rango_vs_second_run_table5_set: b proved",
+   "ok": true,
+   "detail": "reported 170, recomputed 170"
+  },
+  {
+   "name": "noise_rango_vs_second_run_table5_set: paired table",
+   "ok": true,
+   "detail": "reported {'both': 147, 'a_only': 13, 'b_only': 23, 'neither': 317}, recomputed {'both': 147, 'a_only': 13, 'b_only': 23, 'neither': 317}"
+  },
+  {
+   "name": "noise_rango_vs_second_run_table5_set: identity paired cells sum to n",
+   "ok": true,
+   "detail": "{'both': 147, 'a_only': 13, 'b_only': 23, 'neither': 317} vs n 500"
+  },
+  {
+   "name": "noise_rango_vs_second_run_table5_set: identity both + a_only = a proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "noise_rango_vs_second_run_table5_set: identity both + b_only = b proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "noise_rango_vs_second_run_table5_set: diff pp",
+   "ok": true,
+   "detail": "reported -2.0, recomputed np.float64(-2.0), tolerance 0.005"
+  },
+  {
+   "name": "noise_rango_vs_second_run_table5_set: exact McNemar p",
+   "ok": true,
+   "detail": "reported 0.13249816396273675, recomputed 0.13249816396273673, relative tolerance 1e-06"
+  },
+  {
+   "name": "noise_rango_vs_second_run_table5_set: CI lower (independent resampler)",
+   "ok": true,
+   "detail": "reported -3.99, recomputed -3.99, tolerance 0.25"
+  },
+  {
+   "name": "noise_rango_vs_second_run_table5_set: CI upper (independent resampler)",
+   "ok": true,
+   "detail": "reported 0.0, recomputed 0.0, tolerance 0.25"
+  },
+  {
+   "name": "noise_rango_vs_second_run_table5_set: one interval per seed",
+   "ok": true,
+   "detail": "5 of 5"
+  },
+  {
+   "name": "noise_rango_vs_second_run_table5_set: per-seed bounds within 0.35 pp of pooled",
+   "ok": true,
+   "detail": "max gap 0.21"
+  },
+  {
+   "name": "noise_rango_vs_second_run_table5_set: point estimate inside its interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table4_rango_vs_no_lemmas: n",
+   "ok": true,
+   "detail": "reported 500, recomputed 500"
+  },
+  {
+   "name": "table4_rango_vs_no_lemmas: a proved",
+   "ok": true,
+   "detail": "reported 150, recomputed 150"
+  },
+  {
+   "name": "table4_rango_vs_no_lemmas: b proved",
+   "ok": true,
+   "detail": "reported 145, recomputed 145"
+  },
+  {
+   "name": "table4_rango_vs_no_lemmas: paired table",
+   "ok": true,
+   "detail": "reported {'both': 131, 'a_only': 19, 'b_only': 14, 'neither': 336}, recomputed {'both': 131, 'a_only': 19, 'b_only': 14, 'neither': 336}"
+  },
+  {
+   "name": "table4_rango_vs_no_lemmas: identity paired cells sum to n",
+   "ok": true,
+   "detail": "{'both': 131, 'a_only': 19, 'b_only': 14, 'neither': 336} vs n 500"
+  },
+  {
+   "name": "table4_rango_vs_no_lemmas: identity both + a_only = a proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table4_rango_vs_no_lemmas: identity both + b_only = b proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table4_rango_vs_no_lemmas: diff pp",
+   "ok": true,
+   "detail": "reported 1.0, recomputed np.float64(1.0), tolerance 0.005"
+  },
+  {
+   "name": "table4_rango_vs_no_lemmas: exact McNemar p",
+   "ok": true,
+   "detail": "reported 0.48685024166479707, recomputed 0.48685024166479707, relative tolerance 1e-06"
+  },
+  {
+   "name": "table4_rango_vs_no_lemmas: CI lower (independent resampler)",
+   "ok": true,
+   "detail": "reported -1.21, recomputed -1.21, tolerance 0.25"
+  },
+  {
+   "name": "table4_rango_vs_no_lemmas: CI upper (independent resampler)",
+   "ok": true,
+   "detail": "reported 3.19, recomputed 3.19, tolerance 0.25"
+  },
+  {
+   "name": "table4_rango_vs_no_lemmas: one interval per seed",
+   "ok": true,
+   "detail": "5 of 5"
+  },
+  {
+   "name": "table4_rango_vs_no_lemmas: per-seed bounds within 0.35 pp of pooled",
+   "ok": true,
+   "detail": "max gap 0.05"
+  },
+  {
+   "name": "table4_rango_vs_no_lemmas: point estimate inside its interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table6_bm25_vs_tfidf: n",
+   "ok": true,
+   "detail": "reported 10396, recomputed 10396"
+  },
+  {
+   "name": "table6_bm25_vs_tfidf: a proved",
+   "ok": true,
+   "detail": "reported 3325, recomputed 3325"
+  },
+  {
+   "name": "table6_bm25_vs_tfidf: b proved",
+   "ok": true,
+   "detail": "reported 3291, recomputed 3291"
+  },
+  {
+   "name": "table6_bm25_vs_tfidf: paired table",
+   "ok": true,
+   "detail": "reported {'both': 2823, 'a_only': 502, 'b_only': 468, 'neither': 6603}, recomputed {'both': 2823, 'a_only': 502, 'b_only': 468, 'neither': 6603}"
+  },
+  {
+   "name": "table6_bm25_vs_tfidf: identity paired cells sum to n",
+   "ok": true,
+   "detail": "{'both': 2823, 'a_only': 502, 'b_only': 468, 'neither': 6603} vs n 10396"
+  },
+  {
+   "name": "table6_bm25_vs_tfidf: identity both + a_only = a proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table6_bm25_vs_tfidf: identity both + b_only = b proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table6_bm25_vs_tfidf: diff pp",
+   "ok": true,
+   "detail": "reported 0.33, recomputed np.float64(0.33), tolerance 0.005"
+  },
+  {
+   "name": "table6_bm25_vs_tfidf: exact McNemar p",
+   "ok": true,
+   "detail": "reported 0.28933699312108, recomputed 0.28933699312108013, relative tolerance 1e-06"
+  },
+  {
+   "name": "table6_bm25_vs_tfidf: CI lower (independent resampler)",
+   "ok": true,
+   "detail": "reported -0.3, recomputed -0.3, tolerance 0.25"
+  },
+  {
+   "name": "table6_bm25_vs_tfidf: CI upper (independent resampler)",
+   "ok": true,
+   "detail": "reported 0.96, recomputed 0.96, tolerance 0.25"
+  },
+  {
+   "name": "table6_bm25_vs_tfidf: one interval per seed",
+   "ok": true,
+   "detail": "5 of 5"
+  },
+  {
+   "name": "table6_bm25_vs_tfidf: per-seed bounds within 0.35 pp of pooled",
+   "ok": true,
+   "detail": "max gap 0.01"
+  },
+  {
+   "name": "table6_bm25_vs_tfidf: point estimate inside its interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table7_rango_vs_pre: n",
+   "ok": true,
+   "detail": "reported 10396, recomputed 10396"
+  },
+  {
+   "name": "table7_rango_vs_pre: a proved",
+   "ok": true,
+   "detail": "reported 3325, recomputed 3325"
+  },
+  {
+   "name": "table7_rango_vs_pre: b proved",
+   "ok": true,
+   "detail": "reported 3259, recomputed 3259"
+  },
+  {
+   "name": "table7_rango_vs_pre: paired table",
+   "ok": true,
+   "detail": "reported {'both': 2726, 'a_only': 599, 'b_only': 533, 'neither': 6538}, recomputed {'both': 2726, 'a_only': 599, 'b_only': 533, 'neither': 6538}"
+  },
+  {
+   "name": "table7_rango_vs_pre: identity paired cells sum to n",
+   "ok": true,
+   "detail": "{'both': 2726, 'a_only': 599, 'b_only': 533, 'neither': 6538} vs n 10396"
+  },
+  {
+   "name": "table7_rango_vs_pre: identity both + a_only = a proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table7_rango_vs_pre: identity both + b_only = b proved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "table7_rango_vs_pre: diff pp",
+   "ok": true,
+   "detail": "reported 0.63, recomputed np.float64(0.63), tolerance 0.005"
+  },
+  {
+   "name": "table7_rango_vs_pre: exact McNemar p",
+   "ok": true,
+   "detail": "reported 0.053320835204668425, recomputed 0.053320835204668585, relative tolerance 1e-06"
+  },
+  {
+   "name": "table7_rango_vs_pre: CI lower (independent resampler)",
+   "ok": true,
+   "detail": "reported -0.2, recomputed -0.2, tolerance 0.25"
+  },
+  {
+   "name": "table7_rango_vs_pre: CI upper (independent resampler)",
+   "ok": true,
+   "detail": "reported 1.43, recomputed 1.43, tolerance 0.25"
+  },
+  {
+   "name": "table7_rango_vs_pre: one interval per seed",
+   "ok": true,
+   "detail": "5 of 5"
+  },
+  {
+   "name": "table7_rango_vs_pre: per-seed bounds within 0.35 pp of pooled",
+   "ok": true,
+   "detail": "max gap 0.02"
+  },
+  {
+   "name": "table7_rango_vs_pre: point estimate inside its interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "repeat run results/extension/rerun/extension-results.json identical except label and seconds",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the compcert and fourcolor per-project rows",
+   "rejected": true,
+   "failed_checks": [
+    "primary_every_step_vs_first_step: project compcert counts",
+    "primary_every_step_vs_first_step: project compcert McNemar p",
+    "primary_every_step_vs_first_step: project fourcolor counts",
+    "primary_every_step_vs_first_step: project fourcolor McNemar p"
+   ],
+   "n_failed": 4
+  },
+  {
+   "name": "reorder: swap the two systems' proved counts",
+   "rejected": true,
+   "failed_checks": [
+    "primary_every_step_vs_first_step: a proved",
+    "primary_every_step_vs_first_step: b proved",
+    "primary_every_step_vs_first_step: identity both + a_only = a proved",
+    "primary_every_step_vs_first_step: identity both + b_only = b proved"
+   ],
+   "n_failed": 4
+  },
+  {
+   "name": "score change: primary difference +0.4 pp",
+   "rejected": true,
+   "failed_checks": [
+    "primary_every_step_vs_first_step: diff pp"
+   ],
+   "n_failed": 1
+  },
+  {
+   "name": "score change: primary lower bound moved to 3.9 pp",
+   "rejected": true,
+   "failed_checks": [
+    "primary_every_step_vs_first_step: CI lower (independent resampler)",
+    "primary_every_step_vs_first_step: per-seed bounds within 0.35 pp of pooled"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "score change: Table II ratio 1.2913 to 1.3013",
+   "rejected": true,
+   "failed_checks": [
+    "table2_rango_vs_tactician: ratio"
+   ],
+   "n_failed": 1
+  },
+  {
+   "name": "membership change: drop project zfc from the per-project rows",
+   "rejected": true,
+   "failed_checks": [
+    "primary_every_step_vs_first_step: project set",
+    "primary_every_step_vs_first_step: project zfc counts",
+    "primary_every_step_vs_first_step: project zfc McNemar p",
+    "primary_every_step_vs_first_step: identity per-project n sums to total"
+   ],
+   "n_failed": 4
+  },
+  {
+   "name": "membership change: one extra unproved theorem in the cohort",
+   "rejected": true,
+   "failed_checks": [
+    "primary_every_step_vs_first_step: n",
+    "primary_every_step_vs_first_step: paired table"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "label flip: decision to 'tie within the margin'",
+   "rejected": true,
+   "failed_checks": [
+    "primary: decision from recomputed interval",
+    "primary: decision label consistent with reported interval"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "label flip: sign-test winners swapped",
+   "rejected": true,
+   "failed_checks": [
+    "primary_every_step_vs_first_step: sign test counts"
+   ],
+   "n_failed": 1
+  },
+  {
+   "name": "label flip: one proved first-step theorem set to no proof",
+   "rejected": true,
+   "rejected_without_hash_check": true,
+   "failed_checks": [
+    "input hash rango-abl-first-step.json",
+    "primary_every_step_vs_first_step: b proved",
+    "primary_every_step_vs_first_step: paired table",
+    "primary_every_step_vs_first_step: diff pp",
+    "primary_every_step_vs_first_step: exact McNemar p",
+    "primary_every_step_vs_first_step short1to4: paired table"
+   ],
+   "n_failed": 14
+  },
+  {
+   "name": "score change: one first-step proof time set to 600.5 s",
+   "rejected": true,
+   "rejected_without_hash_check": true,
+   "failed_checks": [
+    "input hash rango-abl-first-step.json",
+    "primary_every_step_vs_first_step: b proved",
+    "primary_every_step_vs_first_step: paired table",
+    "primary_every_step_vs_first_step: diff pp",
+    "primary_every_step_vs_first_step: exact McNemar p",
+    "primary_every_step_vs_first_step short1to4: paired table"
+   ],
+   "n_failed": 14
+  },
+  {
+   "name": "membership change: drop one first-step theorem",
+   "rejected": true,
+   "rejected_without_hash_check": true,
+   "failed_checks": [
+    "input hash rango-abl-first-step.json",
+    "cohort: first-step key set equals Table IV key set",
+    "cohort: 500 theorems",
+    "primary_every_step_vs_first_step: n",
+    "primary_every_step_vs_first_step: a proved",
+    "primary_every_step_vs_first_step: b proved"
+   ],
+   "n_failed": 16
+  },
+  {
+   "name": "membership change: duplicate one first-step theorem",
+   "rejected": true,
+   "rejected_without_hash_check": true,
+   "failed_checks": [
+    "input hash rango-abl-first-step.json",
+    "input rango-abl-first-step.json: no duplicate theorem keys"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "reorder: outcomes permuted against theorem keys",
+   "rejected": true,
+   "rejected_without_hash_check": true,
+   "failed_checks": [
+    "input hash rango-abl-first-step.json",
+    "primary_every_step_vs_first_step: paired table",
+    "primary_every_step_vs_first_step: exact McNemar p",
+    "primary_every_step_vs_first_step long5plus: paired table",
+    "primary_every_step_vs_first_step long5plus: diff pp",
+    "primary_every_step_vs_first_step long5plus: McNemar p"
+   ],
+   "n_failed": 36
+  },
+  {
+   "name": "split: one theorem relabelled to another project",
+   "rejected": true,
+   "rejected_without_hash_check": true,
+   "failed_checks": [
+    "input hash rango-abl-first-step.json",
+    "cohort: first-step key set equals Table IV key set",
+    "primary_every_step_vs_first_step: n",
+    "primary_every_step_vs_first_step: a proved",
+    "primary_every_step_vs_first_step: b proved",
+    "primary_every_step_vs_first_step: paired table"
+   ],
+   "n_failed": 15
+  }
+ ],
+ "recomputed": {
+  "primary_every_step_vs_first_step": {
+   "n": 500,
+   "a_proved": 150,
+   "b_proved": 111,
+   "paired": {
+    "both": 100,
+    "a_only": 50,
+    "b_only": 11,
+    "neither": 339
+   },
+   "diff_pp": 7.8,
+   "ci95_pp": [
+    4.73,
+    11.0
+   ],
+   "ci95_pp_per_seed": [
+    [
+     4.69,
+     11.01
+    ],
+    [
+     4.69,
+     11.02
+    ],
+    [
+     4.69,
+     11.01
+    ],
+    [
+     4.79,
+     11.0
+    ],
+    [
+     4.77,
+     10.91
+    ]
+   ],
+   "stratum_long5plus": {
+    "n": 357,
+    "a_proved": 65,
+    "b_proved": 42,
+    "diff_pp": 6.44,
+    "ci95_pp": [
+     3.35,
+     9.75
+    ]
+   },
+   "stratum_short1to4": {
+    "n": 143,
+    "a_proved": 85,
+    "b_proved": 69,
+    "diff_pp": 11.19,
+    "ci95_pp": [
+     4.0,
+     18.75
+    ]
+   },
+   "by_project_sign_test": [
+    7,
+    2,
+    3
+   ],
+   "lopo": {
+    "buchberger": 1.3883,
+    "compcert": 1.3061,
+    "dblib": 1.3458,
+    "ext-lib": 1.3679,
+    "fourcolor": 1.3235,
+    "hoare-tut": 1.3514,
+    "huffman": 1.375,
+    "math-classes": 1.3271,
+    "poltac": 1.3524,
+    "reglang": 1.3636,
+    "zfc": 1.3394,
+    "zorns-lemma": 1.3519
+   }
+  },
+  "primary_endpoint": {
+   "diff_pp": 7.8,
+   "ci95_pp": [
+    4.73,
+    11.0
+   ],
+   "decision": "every-step better",
+   "interaction_pp": -4.75,
+   "interaction_ci95_pp": [
+    -12.87,
+    3.17
+   ]
+  },
+  "table2_rango_vs_tactician": {
+   "n": 10396,
+   "a_proved": 3325,
+   "b_proved": 2575,
+   "paired": {
+    "both": 2034,
+    "a_only": 1291,
+    "b_only": 541,
+    "neither": 6530
+   },
+   "diff_pp": 7.21,
+   "ci95_pp": [
+    5.8,
+    8.71
+   ],
+   "ci95_pp_per_seed": [
+    [
+     5.81,
+     8.69
+    ],
+    [
+     5.8,
+     8.73
+    ],
+    [
+     5.85,
+     8.68
+    ],
+    [
+     5.78,
+     8.72
+    ],
+    [
+     5.79,
+     8.71
+    ]
+   ],
+   "ratio": {
+    "ratio": 1.2913,
+    "ci95": [
+     1.2276,
+     1.3641
+    ]
+   },
+   "stratum_long10plus": {
+    "n": 4389,
+    "a_proved": 339,
+    "b_proved": 236,
+    "diff_pp": 2.35,
+    "ci95_pp": [
+     1.21,
+     3.5
+    ]
+   },
+   "stratum_no_compcert": {
+    "n": 4305,
+    "a_proved": 1348,
+    "b_proved": 1148,
+    "diff_pp": 4.65,
+    "ci95_pp": [
+     2.9,
+     6.53
+    ]
+   },
+   "by_project_sign_test": [
+    10,
+    1,
+    1
+   ],
+   "lopo": {
+    "buchberger": 1.2969,
+    "compcert": 1.1742,
+    "dblib": 1.2963,
+    "ext-lib": 1.3021,
+    "fourcolor": 1.2864,
+    "hoare-tut": 1.2917,
+    "huffman": 1.2879,
+    "math-classes": 1.2953,
+    "poltac": 1.3179,
+    "reglang": 1.294,
+    "zfc": 1.3016,
+    "zorns-lemma": 1.2895
+   }
+  },
+  "table2_rango_vs_proverbot": {
+   "n": 10396,
+   "a_proved": 3325,
+   "b_proved": 2007,
+   "paired": {
+    "both": 1608,
+    "a_only": 1717,
+    "b_only": 399,
+    "neither": 6672
+   },
+   "diff_pp": 12.68,
+   "ci95_pp": [
+    11.0,
+    14.34
+   ],
+   "ci95_pp_per_seed": [
+    [
+     11.0,
+     14.33
+    ],
+    [
+     10.97,
+     14.37
+    ],
+    [
+     11.0,
+     14.29
+    ],
+    [
+     11.02,
+     14.35
+    ],
+    [
+     11.02,
+     14.35
+    ]
+   ],
+   "ratio": {
+    "ratio": 1.6567,
+    "ci95": [
+     1.552,
+     1.7769
+    ]
+   },
+   "stratum_long10plus": {
+    "n": 4389,
+    "a_proved": 339,
+    "b_proved": 147,
+    "diff_pp": 4.37,
+    "ci95_pp": [
+     3.16,
+     5.61
+    ]
+   },
+   "stratum_no_compcert": {
+    "n": 4305,
+    "a_proved": 1348,
+    "b_proved": 699,
+    "diff_pp": 15.08,
+    "ci95_pp": [
+     12.26,
+     18.06
+    ]
+   },
+   "by_project_sign_test": [
+    12,
+    0,
+    0
+   ],
+   "lopo": {
+    "buchberger": 1.6518,
+    "compcert": 1.9285,
+    "dblib": 1.6621,
+    "ext-lib": 1.6304,
+    "fourcolor": 1.6612,
+    "hoare-tut": 1.6585,
+    "huffman": 1.6546,
+    "math-classes": 1.583,
+    "poltac": 1.6652,
+    "reglang": 1.6598,
+    "zfc": 1.6497,
+    "zorns-lemma": 1.6494
+   }
+  },
+  "cutoff_rango_vs_tactician": {
+   "n": 1171,
+   "a_proved": 352,
+   "b_proved": 331,
+   "paired": {
+    "both": 240,
+    "a_only": 112,
+    "b_only": 91,
+    "neither": 728
+   },
+   "diff_pp": 1.79,
+   "ci95_pp": [
+    -2.9,
+    7.99
+   ],
+   "ci95_pp_per_seed": [
+    [
+     -2.87,
+     8.06
+    ],
+    [
+     -2.89,
+     7.98
+    ],
+    [
+     -2.85,
+     7.86
+    ],
+    [
+     -2.88,
+     8.15
+    ],
+    [
+     -2.99,
+     7.87
+    ]
+   ],
+   "ratio": {
+    "ratio": 1.0634,
+    "ci95": [
+     0.9015,
+     1.3046
+    ]
+   },
+   "by_project_sign_test": [
+    1,
+    1,
+    0
+   ],
+   "lopo": {
+    "bb5": 0.9881,
+    "pnvrocqlib": 1.1411
+   }
+  },
+  "noise_rango_vs_second_run_table5_set": {
+   "n": 500,
+   "a_proved": 160,
+   "b_proved": 170,
+   "paired": {
+    "both": 147,
+    "a_only": 13,
+    "b_only": 23,
+    "neither": 317
+   },
+   "diff_pp": -2.0,
+   "ci95_pp": [
+    -3.99,
+    0.0
+   ],
+   "ci95_pp_per_seed": [
+    [
+     -4.01,
+     0.0
+    ],
+    [
+     -3.97,
+     -0.21
+    ],
+    [
+     -4.0,
+     0.0
+    ],
+    [
+     -3.99,
+     0.0
+    ],
+    [
+     -3.95,
+     0.0
+    ]
+   ]
+  },
+  "table4_rango_vs_no_lemmas": {
+   "n": 500,
+   "a_proved": 150,
+   "b_proved": 145,
+   "paired": {
+    "both": 131,
+    "a_only": 19,
+    "b_only": 14,
+    "neither": 336
+   },
+   "diff_pp": 1.0,
+   "ci95_pp": [
+    -1.21,
+    3.19
+   ],
+   "ci95_pp_per_seed": [
+    [
+     -1.21,
+     3.23
+    ],
+    [
+     -1.23,
+     3.19
+    ],
+    [
+     -1.19,
+     3.22
+    ],
+    [
+     -1.19,
+     3.14
+    ],
+    [
+     -1.24,
+     3.16
+    ]
+   ]
+  },
+  "table6_bm25_vs_tfidf": {
+   "n": 10396,
+   "a_proved": 3325,
+   "b_proved": 3291,
+   "paired": {
+    "both": 2823,
+    "a_only": 502,
+    "b_only": 468,
+    "neither": 6603
+   },
+   "diff_pp": 0.33,
+   "ci95_pp": [
+    -0.3,
+    0.96
+   ],
+   "ci95_pp_per_seed": [
+    [
+     -0.29,
+     0.97
+    ],
+    [
+     -0.3,
+     0.95
+    ],
+    [
+     -0.3,
+     0.96
+    ],
+    [
+     -0.31,
+     0.96
+    ],
+    [
+     -0.3,
+     0.95
+    ]
+   ]
+  },
+  "table7_rango_vs_pre": {
+   "n": 10396,
+   "a_proved": 3325,
+   "b_proved": 3259,
+   "paired": {
+    "both": 2726,
+    "a_only": 599,
+    "b_only": 533,
+    "neither": 6538
+   },
+   "diff_pp": 0.63,
+   "ci95_pp": [
+    -0.2,
+    1.43
+   ],
+   "ci95_pp_per_seed": [
+    [
+     -0.2,
+     1.43
+    ],
+    [
+     -0.18,
+     1.44
+    ],
+    [
+     -0.2,
+     1.44
+    ],
+    [
+     -0.21,
+     1.44
+    ],
+    [
+     -0.18,
+     1.42
+    ]
+   ]
+  }
+ },
+ "seconds": 78.9
+}

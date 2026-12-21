@@ -1,0 +1,16 @@
+# Structural numbers shown on the page that are not study results.
+# arXiv identifier of the paper (2412.14063) and its DOI prefix (10.1109/ICSE55347.2025.00161)
+2412
+10.1109
+# publication year of the paper (ICSE 2025)
+2025
+# the authors' scoring constant: a proof counts when its search time is under 600 seconds
+600
+# licence version: SIL Open Font License 1.1
+1.1
+# interval-plot axis ticks, in percentage points (rendered from the page script)
+-10
+10
+20
+# software version of the proof assistant the designed rerun needs (Coq 8.18)
+8.18

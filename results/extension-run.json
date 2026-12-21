@@ -1,0 +1,129 @@
+{
+ "ran": true,
+ "command": "cd . && ./environment/.venv/bin/python ./scripts/receipt_call.py --receipt results/amendment-1/receipts/a1.json.gz -- ./environment/.venv/bin/python -W error::RuntimeWarning ./scripts/run_amendment_1.py --run-id a1",
+ "run_id": "a1",
+ "amendment": "AMENDMENT-1.md",
+ "seal": "results/freeze-amendment-1.json",
+ "started": "2026-12-10T01:40:51+0530",
+ "finished": "2026-12-10T01:41:17+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/amendment-1/a1/amendment-1-results.json",
+  "results/amendment-1/a1/progress.jsonl",
+  "results/amendment-1/receipts/a1.json.gz",
+  "results/amendment-1/exposure-ledger.md",
+  "results/freeze-amendment-1.json",
+  "results/extension/primary/extension-results.json",
+  "results/extension/primary/progress.jsonl",
+  "results/extension/rerun/extension-results.json",
+  "results/extension/rerun/progress.jsonl"
+ ],
+ "receipts": 1,
+ "receipt_files": [
+  "results/amendment-1/receipts/a1.json.gz"
+ ],
+ "heavy_queue": "not used for a1: a CPU-only analysis of 25.4 s, run directly under the light-job rule",
+ "notes": "Parts A and B of AMENDMENT-1.md on the released outputs. Both seals checked by the runner (results/freeze.json, results/freeze-amendment-1.json). 29 of 29 tests passed before the run (14 v1, 15 new). Evidence label: released-output replay.",
+ "primary_result": {
+  "n": 500,
+  "primary_diff_pp": 7.8,
+  "one_step_cell": {
+   "a": 11,
+   "b": 1,
+   "diff_pp": 2.0,
+   "ci95_pp": [
+    0.75,
+    3.46
+   ],
+   "exact_binomial_p_descriptive": 0.00634765625,
+   "decision": "one-step component present"
+  },
+  "multi_step_cell": {
+   "a": 39,
+   "b": 10,
+   "diff_pp": 5.8,
+   "ci95_pp": [
+    3.14,
+    8.5
+   ],
+   "exact_binomial_p_descriptive": 3.845911694355664e-05,
+   "decision": "multi-step component present"
+  },
+  "one_step_share_of_gap": {
+   "value": 0.2564,
+   "ci95": [
+    0.1087,
+    0.4286
+   ]
+  },
+  "file_sign_flip_p": {
+   "primary": 4.9999750001249995e-06,
+   "one_step_cell": 0.011054944725276374,
+   "multi_step_cell": 0.00014999925000374999
+  }
+ },
+ "step_count_diagnostic": {
+  "proofs": 261,
+  "sentence_equals_line_count": 105,
+  "cell_changes": 68
+ },
+ "part_c_native_rerun": {
+  "status": "not started: toolchain phase 1 running detached; the runner and patches are sealed in AMENDMENT-2.md before any cohort search",
+  "searches_run": 0,
+  "phase1_command": "cd ../../toolkit && PRT_HEAVY_GB=6 python3 -m prt heavy -- bash ./scripts/native/build_toolchain_phase1.sh",
+  "phase1_pid": 18679,
+  "phase1_started": "2026-12-10T01:44:06+0530",
+  "phase1_log": "private/native/logs/phase1-heavy.log",
+  "phase1_status_file": "private/native/build-status.jsonl"
+ },
+ "v1_record": "results/extension-run.v1.json",
+ "v1": {
+  "ran": true,
+  "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_with_receipt.py --label primary",
+  "started": "2026-12-09T01:31:13+0530",
+  "finished": "2026-12-09T01:32:26+0530",
+  "exit_code": 0,
+  "outputs": [
+   "results/extension/primary/extension-results.json",
+   "results/extension/primary/progress.jsonl",
+   "results/extension/rerun/extension-results.json",
+   "results/extension/rerun/progress.jsonl"
+  ],
+  "receipts": 2,
+  "receipt_files": [
+   "results/extension/receipts/primary.json.gz",
+   "results/extension/receipts/rerun.json.gz"
+  ],
+  "notes": "started is the launch time; the runner itself started at 01:32:16 after the shared heavy lock and took 9.2 s (17.19 s with interpreter start, per receipt). scripts/run_with_receipt.py wraps the sealed runner to write one gzip receipt per call; it is not part of the seal and does not change the analysis.",
+  "repeat_same_environment": {
+   "label": "rerun",
+   "command": "same command with --label rerun",
+   "started": "2026-12-09T01:32:33+0530",
+   "finished": "2026-12-09T01:52:59+0530",
+   "exit_code": 0,
+   "matched": true,
+   "excluded_fields": [
+    "label",
+    "seconds"
+   ],
+   "differences": 0,
+   "note": "waited about 20 minutes behind other packages' heavy jobs; same venv as the primary run, so it is not the fresh-environment clean rerun"
+  },
+  "primary_result": {
+   "every_step_proved": 150,
+   "first_step_only_proved": 111,
+   "n": 500,
+   "discordant": {
+    "every_step_only": 50,
+    "first_step_only": 11
+   },
+   "mcnemar_p": 4.588831219506234e-07,
+   "diff_pp": 7.8,
+   "ci95_pp": [
+    4.73,
+    11.0
+   ],
+   "decision": "every-step better"
+  }
+ }
+}

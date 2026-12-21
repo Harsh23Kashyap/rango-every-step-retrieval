@@ -1,0 +1,60 @@
+{
+  "paper": {
+    "title": "Rango: Adaptive Retrieval-Augmented Proving for Automated Software Verification",
+    "version": "arXiv 2412.14063v3 (28 Jan 2025); DOI 10.1109/ICSE55347.2025.00161",
+    "url": "https://arxiv.org/abs/2412.14063",
+    "pdf_sha256": "35de83a737f3caefbd5af8337993bd6b2340138e0f926a6b713437ae22d3e724"
+  },
+  "depth": "full",
+  "pages_total": 13,
+  "pages_read": 13,
+  "reading_method": "LaTeX source main.tex read end to end (1,532 lines, including commented-out drafts, which are not part of the paper); all 13 PDF pages rendered at 70 dpi and viewed as images; the six figure PDFs from the source bundle rendered at 110 dpi and viewed as images.",
+  "tables_total": 9,
+  "tables_read": ["I dataset", "II tool comparison", "III post-cutoff", "IV retriever ablation", "V file-wise split", "VI proof retrieval variants", "VII prefix and hybrid", "VIII searcher variants", "IX proof length and edit distance"],
+  "figures_total": 6,
+  "figures_inspected": [
+    "Fig. 1 overview.pdf (architecture: tactic generator with proof and lemma retrievers, rollout searcher)",
+    "Fig. 2 steps_violin.pdf (proof length quartiles: training 4/6/11, benchmark 4/7/14, validation 3/5/9)",
+    "Fig. 3 proofs_violin.pdf (project size quartiles: training 7/20/53, benchmark 168/258/737, validation 237/706/1327)",
+    "Fig. 4 retriever-abl.pdf (theorems proven over 600 s for Rango and three ablations on the 500-theorem set)",
+    "Fig. 5 success_by_length.pdf (success rate by human proof length bins 1-4 to 21+)",
+    "Fig. 6 proofs_by_deps.pdf (success rate by number of file dependencies)"
+  ],
+  "code": {
+    "repo": "https://github.com/rkthomps/coq-modeling",
+    "commit": "0fd949a57e0770cb1b2f84ae13f687c2fc0bbd9b",
+    "license": "MIT",
+    "files_read": [
+      {"path": "scripts/replicate.py", "lines": 1136},
+      {"path": "ARTIFACT.md", "lines": 106},
+      {"path": "MAP.md", "lines": 64},
+      {"path": "src/proof_retrieval/proof_retriever.py (lines 100 to 250, SparseProofRetriever and get_available_proofs)", "lines": 151},
+      {"path": "src/proof_retrieval/bm25.py", "lines": 71},
+      {"path": "src/model_deployment/straight_line_searcher.py (lines 60 to 225, rollout search)", "lines": 166},
+      {"path": "CoqStoq coqstoq/check.py (repo rkthomps/CoqStoq at 5058862, no license, read only)", "lines": 113},
+      {"path": "CoqStoq coqstoq/eval_thms.py (no license, read only)", "lines": 250},
+      {"path": "CoqStoq coqstoq/__init__.py (no license, read only)", "lines": 42},
+      {"path": "results/*.json (28 files, record schema and per-file counts inspected with a script, not read line by line)", "lines": 0}
+    ]
+  },
+  "excluded": [
+    {"path": "src/tactic_gen/ (train_decoder.py, tactic_data.py, lm_example.py)", "reason": "fine-tuning code for the 1.3B model on 4 A100 GPUs; the study re-scores released outputs and does not retrain"},
+    {"path": "src/data_management/ (dataset_file.py, splits.py, create_dataset.py and others)", "reason": "corpus extraction and splitting over 2,226 repositories; needs the 7.16 GB archive and a SLURM cluster; not part of re-scoring"},
+    {"path": "src/premise_selection/", "reason": "lemma retriever internals (TF-IDF, dense and rerank variants); the lemma ablation is re-scored from released outputs"},
+    {"path": "src/model_deployment/ other than straight_line_searcher.py", "reason": "inference servers, best-first searcher and proof manager; only needed for the optional native rerun"},
+    {"path": "src/evaluation/", "reason": "SLURM evaluation drivers and cross-tool analysis; replicate.py is the authors' table code and was read in full instead"},
+    {"path": "scripts/ other than replicate.py", "reason": "data creation, Tactician, CoqHammer and GPT evaluation drivers; not used by re-scoring"},
+    {"path": "src/proof_retrieval/proof_retriever.py lines 1 to 99 and 251 to 479", "reason": "configuration parsing and the dense (CodeBERT) retriever client; the sparse BM-25 path used by Rango was read"},
+    {"path": "coqpyt submodule", "reason": "Coq language-server client used for extraction and checking; only needed for a native rerun"},
+    {"path": "Zenodo archive 10.5281/zenodo.14853833 (7.16 GB)", "reason": "not downloaded; released per-theorem results in the repo are enough for re-scoring"},
+    {"path": "paper bundle all_violin.pdf", "reason": "figure is commented out of main.tex and does not appear in the paper; viewed anyway"}
+  ],
+  "open_questions": [
+    "The combined-tools row (Rango + Tool) uses min(time_1, time_2) row by row with Python min; a missing time becomes NaN in pandas, and min(NaN, x) returns NaN while min(x, NaN) returns x, so the result can depend on argument order. A quick replay matched 3,866 and 3,724; the baseline stage must confirm the rule is order-insensitive on these files.",
+    "Rango has 6 records with a proof but time of 600 s or more and Proverbot has 14; the 600 s cutoff scores them as failures. Proverbot also has 77 records with no time. The paper says Proverbot runs with depth limits instead of a timeout.",
+    "Table IV (500-theorem ablation set) gives Rango 150/500, while Table V gives Rango 160/500 on a different 500-theorem intersection set. Both must be re-scored from rango.json filtered to each set.",
+    "The proof bank includes every proof in every dependency file but only earlier proofs in the current file (get_available_proofs). The paper text says the same; whether dependency files can contain proofs that were themselves benchmark theorems is not discussed.",
+    "Rango was run on a GPU (RTX 2080) and Tactician and Proverbot on one CPU, each with a 600 s wall-clock limit, so a per-theorem time comparison across tools mixes hardware. Any extension should compare solved or not solved, not times.",
+    "Graph2Tac ran on Coq 8.11 project versions and only 496 theorems on 3 projects; it is out of scope for the paired reanalysis."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_with_receipt.py --label primary",
+ "started": "2026-12-09T01:31:13+0530",
+ "finished": "2026-12-09T01:32:26+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/primary/extension-results.json",
+  "results/extension/primary/progress.jsonl",
+  "results/extension/rerun/extension-results.json",
+  "results/extension/rerun/progress.jsonl"
+ ],
+ "receipts": 2,
+ "receipt_files": [
+  "results/extension/receipts/primary.json.gz",
+  "results/extension/receipts/rerun.json.gz"
+ ],
+ "notes": "started is the launch time; the runner itself started at 01:32:16 after the shared heavy lock and took 9.2 s (17.19 s with interpreter start, per receipt). scripts/run_with_receipt.py wraps the sealed runner to write one gzip receipt per call; it is not part of the seal and does not change the analysis.",
+ "repeat_same_environment": {
+  "label": "rerun",
+  "command": "same command with --label rerun",
+  "started": "2026-12-09T01:32:33+0530",
+  "finished": "2026-12-09T01:52:59+0530",
+  "exit_code": 0,
+  "matched": true,
+  "excluded_fields": [
+   "label",
+   "seconds"
+  ],
+  "differences": 0,
+  "note": "waited about 20 minutes behind other packages' heavy jobs; same venv as the primary run, so it is not the fresh-environment clean rerun"
+ },
+ "primary_result": {
+  "every_step_proved": 150,
+  "first_step_only_proved": 111,
+  "n": 500,
+  "discordant": {
+   "every_step_only": 50,
+   "first_step_only": 11
+  },
+  "mcnemar_p": 4.588831219506234e-07,
+  "diff_pp": 7.8,
+  "ci95_pp": [
+   4.73,
+   11.0
+  ],
+  "decision": "every-step better"
+ }
+}

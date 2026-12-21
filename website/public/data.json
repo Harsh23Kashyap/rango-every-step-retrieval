@@ -1,0 +1,10184 @@
+{
+ "schema": 1,
+ "package_version": "1.1.0",
+ "source": {
+  "repository": "github.com/rkthomps/coq-modeling",
+  "commit": "0fd949a",
+  "licence": "MIT",
+  "paper": "arXiv 2412.14063v3",
+  "extension_results": "results/extension/clean-rerun/extension-results.json",
+  "extension_results_sha256": "d8ed4e624c12685c397ee34f445aa9ae9fa13180e29e548065fa31f1e11a2669",
+  "amendment_results": "results/amendment-1/a1/amendment-1-results.json",
+  "amendment_results_sha256": "f8e3f96c946456e5cef53471874bc0e4b62e147165e63c2866f81fe7d172871b",
+  "baseline_results_sha256": "089bef1858f2f44c482d52eeb4e602220ad110059047ea2a409b838f6a85f87e"
+ },
+ "claims": [
+  {
+   "id": "C1",
+   "text": "The released every-step configuration proves 150 of 500 theorems (30.0%); the released first-step-only configuration, whose proof retriever always queries with the initial proof state, proves 111 of 500 (22.2%).",
+   "label": "released-output replay",
+   "display_values": [
+    "150",
+    "500",
+    "30.0%",
+    "111",
+    "22.2%"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Paired by theorem, 100 are proved by both, 50 only by every-step, 11 only by first-step-only and 339 by neither; the exact McNemar p of 4.6e-7 on the 61 discordant theorems treats theorems as independent and is a description only.",
+   "label": "clean rerun",
+   "display_values": [
+    "100",
+    "50",
+    "11",
+    "339",
+    "4.6e-7",
+    "61"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The released every-step configuration proves 7.8 percentage points more of the 500 theorems than the released first-step-only configuration (95% interval 4.73 to 11.0, file-cluster bootstrap inside each of 12 projects, 5 resampling streams of 10,000 resamples). The interval is conditional on these two released runs, which differ in their fine-tuning runs as well as in the query state, so the gap is not credited to updating the query.",
+   "label": "clean rerun",
+   "display_values": [
+    "7.8",
+    "500",
+    "95%",
+    "4.73",
+    "11.0",
+    "12",
+    "5",
+    "10,000"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Under the decision rule in the locally hash-sealed protocol (margin 4.0 points), the label is every-step better, because the interval's lower bound is above 0; the margin was set from the design's projected precision, not from an argument about what size of gap matters.",
+   "label": "clean rerun",
+   "display_values": [
+    "4.0",
+    "0"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The paper's no-proof-retrieval ablation proves 102 of the same 500 theorems, 9.6 points below Rango. The first-step-only configuration proves a net 9 more: 25 that the ablation misses, against 16 the ablation proves and it misses. Of the 61 theorems every-step proves and the ablation misses, first-step-only proves 18. These are three separately trained models, so the counts do not split the gain into causes.",
+   "label": "released-output replay",
+   "display_values": [
+    "102",
+    "500",
+    "9.6",
+    "9",
+    "25",
+    "16",
+    "61",
+    "18"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Two released Rango files on the paper's Table V set (160 and 170 of 500) disagree on 36 theorems (13 and 23), a difference of -2.0 points (95% interval -3.99 to 0.0). The second file's configuration is known only from its name and 170 matches no Table V cell, so this pair is not used as a measure of run-to-run noise.",
+   "label": "clean rerun",
+   "display_values": [
+    "160",
+    "170",
+    "500",
+    "36",
+    "13",
+    "23",
+    "-2.0",
+    "2.0",
+    "95%",
+    "-3.99",
+    "3.99",
+    "0.0"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The mechanism check failed: the gap was 6.44 points for theorems with 5 or more human tactics (3.35 to 9.75, n = 357) and 11.19 points for 1 to 4 tactics (4.0 to 18.75, n = 143); long minus short is -4.75 points (-12.87 to 3.17), so the data do not show which group gains more.",
+   "label": "clean rerun",
+   "display_values": [
+    "6.44",
+    "5",
+    "3.35",
+    "9.75",
+    "357",
+    "11.19",
+    "1",
+    "4",
+    "4.0",
+    "18.75",
+    "143",
+    "-4.75",
+    "4.75",
+    "-12.87",
+    "12.87",
+    "3.17"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Across projects, 7 favour every-step, 2 favour first-step-only and 3 tie (sign test p = 0.18, descriptive); CompCert holds 278 of the 500 theorems and 28 of the 50 every-step-only wins; the success ratio is 1.35 (150 over 111) and stays between 1.31 and 1.39 when any one project is left out.",
+   "label": "clean rerun",
+   "display_values": [
+    "7",
+    "2",
+    "3",
+    "0.18",
+    "278",
+    "500",
+    "28",
+    "50",
+    "1.35",
+    "150",
+    "111",
+    "1.31",
+    "1.39"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On the full benchmark, Rango proves 3,325 and Tactician 2,575 of 10,396 theorems, a ratio of 1.2913 (95% interval 1.2276 to 1.3641) and a difference of +7.21 points (5.8 to 8.71; unclustered 6.43 to 8.0; exact file sign-flip p = 6.1e-21); Rango proves more in 10 of 12 projects, Tactician in 1, with 1 tie (sign test p = 0.012, descriptive).",
+   "label": "clean rerun",
+   "display_values": [
+    "3,325",
+    "2,575",
+    "10,396",
+    "1.2913",
+    "95%",
+    "1.2276",
+    "1.3641",
+    "+7.21",
+    "7.21",
+    "5.8",
+    "8.71",
+    "6.43",
+    "8.0",
+    "6.1e-21",
+    "10",
+    "12",
+    "1",
+    "0.012"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "CompCert holds 6,091 of the 10,396 theorems (58.6%); without it the Rango to Tactician ratio is 1.1742 (1.1039 to 1.2599) and the difference +4.65 points (2.9 to 6.53; unclustered 3.46 to 5.83; exact file sign-flip p = 3.7e-7 over 290 files), and leaving out any other single project keeps the ratio between 1.2864 and 1.3179.",
+   "label": "clean rerun",
+   "display_values": [
+    "6,091",
+    "10,396",
+    "58.6%",
+    "1.1742",
+    "1.1039",
+    "1.2599",
+    "+4.65",
+    "4.65",
+    "2.9",
+    "6.53",
+    "3.46",
+    "5.83",
+    "3.7e-7",
+    "290",
+    "1.2864",
+    "1.3179"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "For the 4,389 theorems whose human proof has 10 or more tactics, the ratio is 1.4364 (1.2066 to 1.7202), with 339 and 236 proved.",
+   "label": "clean rerun",
+   "display_values": [
+    "4,389",
+    "10",
+    "1.4364",
+    "1.2066",
+    "1.7202",
+    "339",
+    "236"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "225 of Rango's 1,291 exclusive wins (17.4%) have human proofs of 1 or 2 tactics, against 87 of Tactician's 541 (16.1%); this comparison is descriptive.",
+   "label": "clean rerun",
+   "display_values": [
+    "225",
+    "1,291",
+    "17.4%",
+    "1",
+    "2",
+    "87",
+    "541",
+    "16.1%"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "Against Proverbot (2,007 of 10,396), the ratio is 1.6567 (1.552 to 1.7769), and Rango proves more in all 12 projects.",
+   "label": "clean rerun",
+   "display_values": [
+    "2,007",
+    "10,396",
+    "1.6567",
+    "1.552",
+    "1.7769",
+    "12"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "On the two projects created after the model's training cutoff, Rango proves 352 and Tactician 331 of 1,171, a ratio of 1.0634 (0.9015 to 1.3046) and a difference of +1.79 points (-2.9 to 7.99; unclustered -0.6 to 4.18; exact file sign-flip p = 0.53). The set has 2 projects (bb5 with 24 files, pnvrocqlib with 21), so the lead over Tactician there is not resolved.",
+   "label": "clean rerun",
+   "display_values": [
+    "352",
+    "331",
+    "1,171",
+    "1.0634",
+    "0.9015",
+    "1.3046",
+    "+1.79",
+    "1.79",
+    "-2.9",
+    "2.9",
+    "7.99",
+    "-0.6",
+    "0.6",
+    "4.18",
+    "0.53",
+    "2",
+    "24",
+    "21"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Three smaller gaps the paper reports have paired intervals that contain 0: no lemma retrieval 150 against 145 of 500, +1.0 point (-1.21 to 3.19); BM-25 against TF-IDF 3,325 against 3,291, +0.33 (-0.3 to 0.96); Rango against Rango-PRE 3,325 against 3,259, +0.63 (-0.2 to 1.43).",
+   "label": "clean rerun",
+   "display_values": [
+    "0",
+    "150",
+    "145",
+    "500",
+    "+1.0",
+    "1.0",
+    "-1.21",
+    "1.21",
+    "3.19",
+    "25",
+    "3,325",
+    "3,291",
+    "+0.33",
+    "0.33",
+    "-0.3",
+    "0.3",
+    "0.96",
+    "3,259",
+    "+0.63",
+    "0.63",
+    "-0.2",
+    "0.2",
+    "1.43"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "Re-scoring the released outputs matches every count in the paper's Tables II to VIII exactly, including Rango 3,325 (32.0%), Tactician 2,575 (24.8%) and Proverbot 2,007 (19.3%) of 10,396 and the combined rows 3,866 and 3,724; the Fig. 5 bins match the bars within 1 point.",
+   "label": "released-output replay",
+   "display_values": [
+    "3,325",
+    "32.0%",
+    "2,575",
+    "24.8%",
+    "2,007",
+    "19.3%",
+    "10,396",
+    "3,866",
+    "3,724",
+    "5",
+    "1"
+   ]
+  },
+  {
+   "id": "C17",
+   "text": "A second implementation of the first version, written by the same author from the protocol and the raw released files and importing none of the analysis code, passed 341 of 341 checks and rejected 15 of 15 planted corruptions; it used the same numpy generator and resampling streams, so matching bounds confirm the method, not independent draws.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "341",
+    "15"
+   ]
+  },
+  {
+   "id": "C18",
+   "text": "A clean rerun of the first version in a fresh environment reproduced all 592 extension values and 301 baseline values, counts exactly and interval bounds within 0.01.",
+   "label": "clean rerun",
+   "display_values": [
+    "592",
+    "301",
+    "0.01"
+   ]
+  },
+  {
+   "id": "C19",
+   "text": "A same-checkpoint rerun (Rango's checkpoint-54500 with only the query state toggled, 20 of the 61 discordant theorems, seeds 1 to 5 in both arms, 200 searches) is designed but has not run; no proof search ran on this machine.",
+   "label": "unrun",
+   "display_values": [
+    "54500",
+    "20",
+    "61",
+    "1",
+    "5",
+    "200"
+   ]
+  },
+  {
+   "id": "C20",
+   "text": "By project on the 500-theorem set, every-step and first-step-only prove: CompCert 86 and 62 of 278; FourColor 15 and 9 of 66; BuchBerger 7 and 8 of 46; MathClasses 8 and 4 of 29; Huffman 7 and 7 of 14; RegLang 0 and 1 of 14; Zfc 4 and 2 of 14; DBLib 6 and 4 of 11; PolTac 8 and 6 of 11; ExtLib 5 and 5 of 9; ZornsLemma 4 and 3 of 7; HoareTut 0 and 0 of 1.",
+   "label": "released-output replay",
+   "display_values": [
+    "500",
+    "86",
+    "62",
+    "278",
+    "15",
+    "9",
+    "66",
+    "7",
+    "8",
+    "46",
+    "4",
+    "29",
+    "14",
+    "0",
+    "1",
+    "2",
+    "6",
+    "11",
+    "5",
+    "3"
+   ]
+  },
+  {
+   "id": "C21",
+   "text": "By project on the full benchmark, Rango and Tactician prove: CompCert 1,977 and 1,427 of 6,091; FourColor 212 and 155 of 1,341; MathClasses 303 and 242 of 763; BuchBerger 180 and 150 of 658; RegLang 42 and 38 of 318; PolTac 216 and 216 of 259; Huffman 82 and 57 of 256; Zfc 75 and 78 of 207; ZornsLemma 51 and 36 of 175; ExtLib 105 and 102 of 165; DBLib 74 and 67 of 138; HoareTut 8 and 7 of 25.",
+   "label": "released-output replay",
+   "display_values": [
+    "1,977",
+    "1,427",
+    "6,091",
+    "212",
+    "155",
+    "1,341",
+    "303",
+    "242",
+    "763",
+    "180",
+    "150",
+    "658",
+    "42",
+    "38",
+    "318",
+    "216",
+    "259",
+    "82",
+    "57",
+    "256",
+    "75",
+    "78",
+    "207",
+    "51",
+    "36",
+    "175",
+    "105",
+    "102",
+    "165",
+    "74",
+    "67",
+    "138",
+    "8",
+    "7",
+    "25"
+   ]
+  },
+  {
+   "id": "C22",
+   "text": "Of the 50 every-step-only wins, 11 are one-sentence proofs, against 1 of the 11 first-step-only wins: a one-step component of +2.0 points (95% interval 0.75 to 3.46; exact file sign-flip p = 0.0107), in proofs where the two configurations query with the same proof state. Part of the gap therefore sits where updating the query cannot act.",
+   "label": "clean rerun",
+   "display_values": [
+    "50",
+    "11",
+    "1",
+    "+2.0",
+    "2.0",
+    "95%",
+    "0.75",
+    "3.46",
+    "0.0107"
+   ]
+  },
+  {
+   "id": "C23",
+   "text": "The multi-step component is +5.8 points (39 against 10 wins; 95% interval 3.14 to 8.5; exact file sign-flip p = 1.5e-4); it still mixes updating with any checkpoint difference that shows only on longer proofs.",
+   "label": "clean rerun",
+   "display_values": [
+    "+5.8",
+    "5.8",
+    "39",
+    "10",
+    "95%",
+    "3.14",
+    "8.5",
+    "1.5e-4"
+   ]
+  },
+  {
+   "id": "C24",
+   "text": "The one-step share of the 7.8-point gap is 0.2564 (95% interval 0.1087 to 0.4286).",
+   "label": "clean rerun",
+   "display_values": [
+    "7.8",
+    "0.2564",
+    "95%",
+    "0.1087",
+    "0.4286"
+   ]
+  },
+  {
+   "id": "C25",
+   "text": "Of the 31 theorems every-step proves in one sentence, first-step-only also proves 20; of the 23 first-step-only proves in one sentence, every-step also proves 22; on the 100 theorems both prove, the mean proof length is 3.22 sentences for every-step and 4.15 for first-step-only.",
+   "label": "clean rerun",
+   "display_values": [
+    "31",
+    "20",
+    "23",
+    "22",
+    "100",
+    "3.22",
+    "4.15"
+   ]
+  },
+  {
+   "id": "C26",
+   "text": "A file-level sign-flip test, which keeps theorems from one file together, gives an exact two-sided p of 4.3e-6 for the primary, with 52 of the 216 files showing a nonzero net difference; treating each theorem as its own unit gives an interval of 4.8 to 10.8.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "4.3e-6",
+    "52",
+    "216",
+    "4.8",
+    "10.8"
+   ]
+  },
+  {
+   "id": "C27",
+   "text": "At the Bonferroni level for the first version's 22 intervals (99.77%), the primary is 3.07 to 12.76, the Table II ratio 1.1964 to 1.4086, the ratio without CompCert 1.0702 to 1.3149 and the post-cutoff difference -5.22 to 11.03; the only interval that excluded 0 at 95% and reaches 0 at this level is the 1-to-4-tactic stratum of the mechanism check.",
+   "label": "clean rerun",
+   "display_values": [
+    "22",
+    "99.77%",
+    "3.07",
+    "12.76",
+    "1.1964",
+    "1.4086",
+    "1.0702",
+    "1.3149",
+    "-5.22",
+    "5.22",
+    "11.03",
+    "0",
+    "95%",
+    "1",
+    "4"
+   ]
+  },
+  {
+   "id": "C28",
+   "text": "A second implementation of the amendment, with its own random draws and exact sign-flip p values, passed 384 of 384 checks and rejected 21 of 21 planted corruptions; its own draws give 0.74 to 3.47 for the one-step component and 3.16 to 8.48 for the multi-step component.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "384",
+    "21",
+    "0.74",
+    "3.47",
+    "3.16",
+    "8.48"
+   ]
+  },
+  {
+   "id": "C29",
+   "text": "A clean rerun of the amendment in a fresh environment reproduced 402 values with 0 differences, and 29 of 29 tests passed.",
+   "label": "clean rerun",
+   "display_values": [
+    "402",
+    "0",
+    "29"
+   ]
+  },
+  {
+   "id": "C30",
+   "text": "Counting proof steps by lines instead of sentences agrees on 105 of 261 found proofs and moves 68 of them between cells, because found proofs often put several sentences on one line; the sentence rule, fixed before the run, stays primary.",
+   "label": "clean rerun",
+   "display_values": [
+    "105",
+    "261",
+    "68"
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "project": "compcert",
+   "name": "CompCert",
+   "n": 278,
+   "every": 86,
+   "first": 62,
+   "both": 58,
+   "every_only": 28,
+   "first_only": 4,
+   "neither": 188
+  },
+  {
+   "project": "fourcolor",
+   "name": "FourColor",
+   "n": 66,
+   "every": 15,
+   "first": 9,
+   "both": 6,
+   "every_only": 9,
+   "first_only": 3,
+   "neither": 48
+  },
+  {
+   "project": "buchberger",
+   "name": "BuchBerger",
+   "n": 46,
+   "every": 7,
+   "first": 8,
+   "both": 5,
+   "every_only": 2,
+   "first_only": 3,
+   "neither": 36
+  },
+  {
+   "project": "math-classes",
+   "name": "MathClasses",
+   "n": 29,
+   "every": 8,
+   "first": 4,
+   "both": 4,
+   "every_only": 4,
+   "first_only": 0,
+   "neither": 21
+  },
+  {
+   "project": "huffman",
+   "name": "Huffman",
+   "n": 14,
+   "every": 7,
+   "first": 7,
+   "both": 7,
+   "every_only": 0,
+   "first_only": 0,
+   "neither": 7
+  },
+  {
+   "project": "reglang",
+   "name": "RegLang",
+   "n": 14,
+   "every": 0,
+   "first": 1,
+   "both": 0,
+   "every_only": 0,
+   "first_only": 1,
+   "neither": 13
+  },
+  {
+   "project": "zfc",
+   "name": "Zfc",
+   "n": 14,
+   "every": 4,
+   "first": 2,
+   "both": 2,
+   "every_only": 2,
+   "first_only": 0,
+   "neither": 10
+  },
+  {
+   "project": "dblib",
+   "name": "DBLib",
+   "n": 11,
+   "every": 6,
+   "first": 4,
+   "both": 4,
+   "every_only": 2,
+   "first_only": 0,
+   "neither": 5
+  },
+  {
+   "project": "poltac",
+   "name": "PolTac",
+   "n": 11,
+   "every": 8,
+   "first": 6,
+   "both": 6,
+   "every_only": 2,
+   "first_only": 0,
+   "neither": 3
+  },
+  {
+   "project": "ext-lib",
+   "name": "ExtLib",
+   "n": 9,
+   "every": 5,
+   "first": 5,
+   "both": 5,
+   "every_only": 0,
+   "first_only": 0,
+   "neither": 4
+  },
+  {
+   "project": "zorns-lemma",
+   "name": "ZornsLemma",
+   "n": 7,
+   "every": 4,
+   "first": 3,
+   "both": 3,
+   "every_only": 1,
+   "first_only": 0,
+   "neither": 3
+  },
+  {
+   "project": "hoare-tut",
+   "name": "HoareTut",
+   "n": 1,
+   "every": 0,
+   "first": 0,
+   "both": 0,
+   "every_only": 0,
+   "first_only": 0,
+   "neither": 1
+  }
+ ],
+ "table2_projects": [
+  {
+   "project": "compcert",
+   "name": "CompCert",
+   "n": 6091,
+   "rango": 1977,
+   "tactician": 1427
+  },
+  {
+   "project": "fourcolor",
+   "name": "FourColor",
+   "n": 1341,
+   "rango": 212,
+   "tactician": 155
+  },
+  {
+   "project": "math-classes",
+   "name": "MathClasses",
+   "n": 763,
+   "rango": 303,
+   "tactician": 242
+  },
+  {
+   "project": "buchberger",
+   "name": "BuchBerger",
+   "n": 658,
+   "rango": 180,
+   "tactician": 150
+  },
+  {
+   "project": "reglang",
+   "name": "RegLang",
+   "n": 318,
+   "rango": 42,
+   "tactician": 38
+  },
+  {
+   "project": "poltac",
+   "name": "PolTac",
+   "n": 259,
+   "rango": 216,
+   "tactician": 216
+  },
+  {
+   "project": "huffman",
+   "name": "Huffman",
+   "n": 256,
+   "rango": 82,
+   "tactician": 57
+  },
+  {
+   "project": "zfc",
+   "name": "Zfc",
+   "n": 207,
+   "rango": 75,
+   "tactician": 78
+  },
+  {
+   "project": "zorns-lemma",
+   "name": "ZornsLemma",
+   "n": 175,
+   "rango": 51,
+   "tactician": 36
+  },
+  {
+   "project": "ext-lib",
+   "name": "ExtLib",
+   "n": 165,
+   "rango": 105,
+   "tactician": 102
+  },
+  {
+   "project": "dblib",
+   "name": "DBLib",
+   "n": 138,
+   "rango": 74,
+   "tactician": 67
+  },
+  {
+   "project": "hoare-tut",
+   "name": "HoareTut",
+   "n": 25,
+   "rango": 8,
+   "tactician": 7
+  }
+ ],
+ "forest": [
+  {
+   "id": "primary",
+   "group": "ablation",
+   "label": "Every-step against first-step-only, all 500",
+   "value": 7.8,
+   "ci": [
+    4.73,
+    11.0
+   ],
+   "claim": "C3",
+   "primary": true
+  },
+  {
+   "id": "onestep",
+   "group": "ablation",
+   "label": "Part of it in one-sentence wins",
+   "value": 2.0,
+   "ci": [
+    0.75,
+    3.46
+   ],
+   "claim": "C22",
+   "primary": false
+  },
+  {
+   "id": "multistep",
+   "group": "ablation",
+   "label": "Part of it in longer wins",
+   "value": 5.8,
+   "ci": [
+    3.14,
+    8.5
+   ],
+   "claim": "C23",
+   "primary": false
+  },
+  {
+   "id": "long",
+   "group": "ablation",
+   "label": "Same, human proofs of 5 or more tactics (357)",
+   "value": 6.44,
+   "ci": [
+    3.35,
+    9.75
+   ],
+   "claim": "C7",
+   "primary": false
+  },
+  {
+   "id": "short",
+   "group": "ablation",
+   "label": "Same, human proofs of 1 to 4 tactics (143)",
+   "value": 11.19,
+   "ci": [
+    4.0,
+    18.75
+   ],
+   "claim": "C7",
+   "primary": false
+  },
+  {
+   "id": "interaction",
+   "group": "ablation",
+   "label": "Long minus short",
+   "value": -4.75,
+   "ci": [
+    -12.87,
+    3.17
+   ],
+   "claim": "C7",
+   "primary": false
+  },
+  {
+   "id": "nolemmas",
+   "group": "ablation",
+   "label": "Rango against no lemma retrieval",
+   "value": 1.0,
+   "ci": [
+    -1.21,
+    3.19
+   ],
+   "claim": "C15",
+   "primary": false
+  },
+  {
+   "id": "noise",
+   "group": "table5",
+   "label": "Rango against a second released Rango file",
+   "value": -2.0,
+   "ci": [
+    -3.99,
+    0.0
+   ],
+   "claim": "C6",
+   "primary": false
+  },
+  {
+   "id": "tactician",
+   "group": "benchmark",
+   "label": "Rango against Tactician",
+   "value": 7.21,
+   "ci": [
+    5.8,
+    8.71
+   ],
+   "claim": "C9",
+   "primary": false
+  },
+  {
+   "id": "tfidf",
+   "group": "benchmark",
+   "label": "BM-25 against TF-IDF proof retrieval",
+   "value": 0.33,
+   "ci": [
+    -0.3,
+    0.96
+   ],
+   "claim": "C15",
+   "primary": false
+  },
+  {
+   "id": "pre",
+   "group": "benchmark",
+   "label": "Rango against Rango-PRE",
+   "value": 0.63,
+   "ci": [
+    -0.2,
+    1.43
+   ],
+   "claim": "C15",
+   "primary": false
+  },
+  {
+   "id": "cutoff",
+   "group": "cutoff",
+   "label": "Rango against Tactician",
+   "value": 1.79,
+   "ci": [
+    -2.9,
+    7.99
+   ],
+   "claim": "C14",
+   "primary": false
+  }
+ ],
+ "cases": [
+  {
+   "project": "buchberger",
+   "path": "theories/Bar.v",
+   "line": 120,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 154.3,
+    "tactics": 4,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 44.7,
+    "tactics": 5,
+    "sentences": 5
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t001"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Buch.v",
+   "line": 899,
+   "human_tactics": 17,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t002"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Buch.v",
+   "line": 914,
+   "human_tactics": 33,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t003"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Buch.v",
+   "line": 1127,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t004"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Buch.v",
+   "line": 1410,
+   "human_tactics": 19,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": true,
+    "seconds": 322.9,
+    "tactics": 7,
+    "sentences": 3
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "first",
+   "cell": "multi-step",
+   "id": "t005"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/BuchAux.v",
+   "line": 37,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 12.2,
+    "tactics": 10,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 34.4,
+    "tactics": 7,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t006"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/BuchAux.v",
+   "line": 220,
+   "human_tactics": 13,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t007"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/BuchAux.v",
+   "line": 723,
+   "human_tactics": 17,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t008"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/BuchRed.v",
+   "line": 420,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t009"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/BuchRed.v",
+   "line": 433,
+   "human_tactics": 77,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t010"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/BuchRed.v",
+   "line": 499,
+   "human_tactics": 124,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t011"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Dickson.v",
+   "line": 58,
+   "human_tactics": 41,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t012"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Dickson.v",
+   "line": 172,
+   "human_tactics": 16,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t013"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/DivTerm.v",
+   "line": 290,
+   "human_tactics": 17,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t014"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/DivTerm.v",
+   "line": 590,
+   "human_tactics": 35,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t015"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/DivTerm.v",
+   "line": 685,
+   "human_tactics": 27,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t016"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/DivTerm.v",
+   "line": 761,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t017"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Fred.v",
+   "line": 178,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": true,
+    "seconds": 460.0,
+    "tactics": 6,
+    "sentences": 6
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "first",
+   "cell": "multi-step",
+   "id": "t018"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Monomials.v",
+   "line": 230,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 19.4,
+    "tactics": 4,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 6.3,
+    "tactics": 3,
+    "sentences": 2
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t019"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Monomials.v",
+   "line": 291,
+   "human_tactics": 11,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": true,
+    "seconds": 270.9,
+    "tactics": 4,
+    "sentences": 4
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "first",
+   "cell": "multi-step",
+   "id": "t020"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/POrder.v",
+   "line": 58,
+   "human_tactics": 9,
+   "every": {
+    "proved": true,
+    "seconds": 278.8,
+    "tactics": 3,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 90.7,
+    "tactics": 10,
+    "sentences": 4
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t021"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/POrder.v",
+   "line": 257,
+   "human_tactics": 7,
+   "every": {
+    "proved": true,
+    "seconds": 5.0,
+    "tactics": 3,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 11.4,
+    "tactics": 7,
+    "sentences": 2
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t022"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/POrder.v",
+   "line": 276,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t023"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/POrder.v",
+   "line": 465,
+   "human_tactics": 13,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t024"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Pcomb.v",
+   "line": 253,
+   "human_tactics": 26,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t025"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Pcomb.v",
+   "line": 702,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t026"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Pcomb.v",
+   "line": 712,
+   "human_tactics": 41,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t027"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Pcrit.v",
+   "line": 1181,
+   "human_tactics": 34,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t028"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Peq.v",
+   "line": 152,
+   "human_tactics": 16,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t029"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Peq.v",
+   "line": 226,
+   "human_tactics": 17,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t030"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Pminus.v",
+   "line": 881,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t031"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Pminus.v",
+   "line": 985,
+   "human_tactics": 16,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t032"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Pminus.v",
+   "line": 1195,
+   "human_tactics": 15,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t033"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Pmults.v",
+   "line": 124,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t034"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Pplus.v",
+   "line": 514,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 7.4,
+    "tactics": 4,
+    "sentences": 1
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "one-step",
+   "id": "t035"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Preduce.v",
+   "line": 179,
+   "human_tactics": 31,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t036"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Preduce.v",
+   "line": 243,
+   "human_tactics": 21,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t037"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Pspminus.v",
+   "line": 189,
+   "human_tactics": 14,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t038"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Pspminus.v",
+   "line": 765,
+   "human_tactics": 9,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t039"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Pspoly.v",
+   "line": 1679,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t040"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Relation_Operators_compat.v",
+   "line": 104,
+   "human_tactics": 55,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t041"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Term.v",
+   "line": 50,
+   "human_tactics": 9,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t042"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/Term.v",
+   "line": 178,
+   "human_tactics": 8,
+   "every": {
+    "proved": true,
+    "seconds": 175.3,
+    "tactics": 6,
+    "sentences": 1
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "one-step",
+   "id": "t043"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/moreCoefStructure.v",
+   "line": 47,
+   "human_tactics": 15,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t044"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/moreCoefStructure.v",
+   "line": 83,
+   "human_tactics": 20,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t045"
+  },
+  {
+   "project": "buchberger",
+   "path": "theories/moreCoefStructure.v",
+   "line": 116,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t046"
+  },
+  {
+   "project": "compcert",
+   "path": "MenhirLib/Interpreter.v",
+   "line": 241,
+   "human_tactics": 31,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t047"
+  },
+  {
+   "project": "compcert",
+   "path": "MenhirLib/Interpreter_complete.v",
+   "line": 324,
+   "human_tactics": 9,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t048"
+  },
+  {
+   "project": "compcert",
+   "path": "MenhirLib/Interpreter_complete.v",
+   "line": 472,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t049"
+  },
+  {
+   "project": "compcert",
+   "path": "aarch64/Op.v",
+   "line": 746,
+   "human_tactics": 5,
+   "every": {
+    "proved": true,
+    "seconds": 21.6,
+    "tactics": 5,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 258.0,
+    "tactics": 9,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t050"
+  },
+  {
+   "project": "compcert",
+   "path": "aarch64/Op.v",
+   "line": 942,
+   "human_tactics": 13,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t051"
+  },
+  {
+   "project": "compcert",
+   "path": "aarch64/Op.v",
+   "line": 1032,
+   "human_tactics": 75,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t052"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Allocation.v",
+   "line": 413,
+   "human_tactics": 31,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t053"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Allocproof.v",
+   "line": 449,
+   "human_tactics": 11,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t054"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Allocproof.v",
+   "line": 992,
+   "human_tactics": 21,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t055"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Allocproof.v",
+   "line": 1119,
+   "human_tactics": 13,
+   "every": {
+    "proved": true,
+    "seconds": 159.4,
+    "tactics": 13,
+    "sentences": 9
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t056"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Allocproof.v",
+   "line": 1184,
+   "human_tactics": 21,
+   "every": {
+    "proved": true,
+    "seconds": 108.4,
+    "tactics": 21,
+    "sentences": 15
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t057"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Allocproof.v",
+   "line": 1341,
+   "human_tactics": 9,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t058"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Allocproof.v",
+   "line": 2485,
+   "human_tactics": 31,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t059"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Asmgenproof0.v",
+   "line": 68,
+   "human_tactics": 5,
+   "every": {
+    "proved": true,
+    "seconds": 20.4,
+    "tactics": 4,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 29.7,
+    "tactics": 5,
+    "sentences": 2
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t060"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Asmgenproof0.v",
+   "line": 192,
+   "human_tactics": 11,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t061"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Asmgenproof0.v",
+   "line": 304,
+   "human_tactics": 13,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t062"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Asmgenproof0.v",
+   "line": 491,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t063"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Asmgenproof0.v",
+   "line": 555,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t064"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Asmgenproof0.v",
+   "line": 774,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 25.0,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 16.8,
+    "tactics": 3,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t065"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Asmgenproof0.v",
+   "line": 973,
+   "human_tactics": 7,
+   "every": {
+    "proved": true,
+    "seconds": 204.3,
+    "tactics": 10,
+    "sentences": 6
+   },
+   "first": {
+    "proved": true,
+    "seconds": 77.0,
+    "tactics": 8,
+    "sentences": 6
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t066"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/CSEdomain.v",
+   "line": 156,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t067"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/CSEproof.v",
+   "line": 87,
+   "human_tactics": 15,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t068"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/CSEproof.v",
+   "line": 187,
+   "human_tactics": 14,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t069"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/CSEproof.v",
+   "line": 271,
+   "human_tactics": 20,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t070"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/CminorSel.v",
+   "line": 574,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t071"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Cminortyping.v",
+   "line": 517,
+   "human_tactics": 10,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t072"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Cminortyping.v",
+   "line": 617,
+   "human_tactics": 9,
+   "every": {
+    "proved": true,
+    "seconds": 118.8,
+    "tactics": 10,
+    "sentences": 5
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t073"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Constpropproof.v",
+   "line": 151,
+   "human_tactics": 22,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t074"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Deadcodeproof.v",
+   "line": 717,
+   "human_tactics": 752,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t075"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Deadcodeproof.v",
+   "line": 1133,
+   "human_tactics": 29,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t076"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Debugvarproof.v",
+   "line": 38,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t077"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Debugvarproof.v",
+   "line": 74,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t078"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Debugvarproof.v",
+   "line": 355,
+   "human_tactics": 33,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t079"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Inliningproof.v",
+   "line": 126,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t080"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Inliningproof.v",
+   "line": 570,
+   "human_tactics": 112,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t081"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Inliningspec.v",
+   "line": 178,
+   "human_tactics": 13,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t082"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Inliningspec.v",
+   "line": 212,
+   "human_tactics": 20,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t083"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Inliningspec.v",
+   "line": 408,
+   "human_tactics": 18,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t084"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Kildall.v",
+   "line": 875,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t085"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Lineartyping.v",
+   "line": 102,
+   "human_tactics": 11,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t086"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Lineartyping.v",
+   "line": 113,
+   "human_tactics": 16,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t087"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Lineartyping.v",
+   "line": 143,
+   "human_tactics": 11,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": true,
+    "seconds": 425.5,
+    "tactics": 13,
+    "sentences": 10
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "first",
+   "cell": "multi-step",
+   "id": "t088"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Lineartyping.v",
+   "line": 162,
+   "human_tactics": 5,
+   "every": {
+    "proved": true,
+    "seconds": 34.0,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 24.9,
+    "tactics": 2,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t089"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Locations.v",
+   "line": 400,
+   "human_tactics": 10,
+   "every": {
+    "proved": true,
+    "seconds": 112.7,
+    "tactics": 10,
+    "sentences": 9
+   },
+   "first": {
+    "proved": true,
+    "seconds": 23.3,
+    "tactics": 9,
+    "sentences": 5
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t090"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Locations.v",
+   "line": 538,
+   "human_tactics": 56,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t091"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Mach.v",
+   "line": 180,
+   "human_tactics": 7,
+   "every": {
+    "proved": true,
+    "seconds": 25.6,
+    "tactics": 7,
+    "sentences": 3
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t092"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/NeedDomain.v",
+   "line": 149,
+   "human_tactics": 10,
+   "every": {
+    "proved": true,
+    "seconds": 242.9,
+    "tactics": 10,
+    "sentences": 6
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t093"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/NeedDomain.v",
+   "line": 431,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t094"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/NeedDomain.v",
+   "line": 983,
+   "human_tactics": 19,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t095"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/NeedDomain.v",
+   "line": 1062,
+   "human_tactics": 2,
+   "every": {
+    "proved": true,
+    "seconds": 19.9,
+    "tactics": 5,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 94.1,
+    "tactics": 5,
+    "sentences": 5
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t096"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/NeedDomain.v",
+   "line": 1457,
+   "human_tactics": 10,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t097"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/NeedDomain.v",
+   "line": 1478,
+   "human_tactics": 10,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t098"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/RTLgen.v",
+   "line": 76,
+   "human_tactics": 11,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t099"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/RTLgenproof.v",
+   "line": 110,
+   "human_tactics": 7,
+   "every": {
+    "proved": true,
+    "seconds": 66.6,
+    "tactics": 7,
+    "sentences": 5
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t100"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/RTLgenproof.v",
+   "line": 516,
+   "human_tactics": 46,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t101"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/RTLgenspec.v",
+   "line": 215,
+   "human_tactics": 8,
+   "every": {
+    "proved": true,
+    "seconds": 61.4,
+    "tactics": 6,
+    "sentences": 4
+   },
+   "first": {
+    "proved": true,
+    "seconds": 44.9,
+    "tactics": 6,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t102"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/RTLtyping.v",
+   "line": 486,
+   "human_tactics": 97,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t103"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Selectionproof.v",
+   "line": 231,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t104"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Selectionproof.v",
+   "line": 418,
+   "human_tactics": 31,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t105"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Selectionproof.v",
+   "line": 1002,
+   "human_tactics": 61,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t106"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Selectionproof.v",
+   "line": 1149,
+   "human_tactics": 21,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t107"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Selectionproof.v",
+   "line": 1174,
+   "human_tactics": 15,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t108"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/SplitLongproof.v",
+   "line": 714,
+   "human_tactics": 61,
+   "every": {
+    "proved": true,
+    "seconds": 259.9,
+    "tactics": 5,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 61.8,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t109"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Stackingproof.v",
+   "line": 889,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 19.9,
+    "tactics": 3,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 23.7,
+    "tactics": 6,
+    "sentences": 5
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t110"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Stackingproof.v",
+   "line": 1177,
+   "human_tactics": 50,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t111"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Tunnelingproof.v",
+   "line": 443,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 111.3,
+    "tactics": 9,
+    "sentences": 4
+   },
+   "first": {
+    "proved": true,
+    "seconds": 244.5,
+    "tactics": 12,
+    "sentences": 9
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t112"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Tunnelingproof.v",
+   "line": 532,
+   "human_tactics": 300,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t113"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Unusedglobproof.v",
+   "line": 106,
+   "human_tactics": 18,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t114"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Unusedglobproof.v",
+   "line": 157,
+   "human_tactics": 13,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t115"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Unusedglobproof.v",
+   "line": 349,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t116"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Unusedglobproof.v",
+   "line": 371,
+   "human_tactics": 27,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t117"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/Unusedglobproof.v",
+   "line": 478,
+   "human_tactics": 11,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t118"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueAnalysis.v",
+   "line": 332,
+   "human_tactics": 2,
+   "every": {
+    "proved": true,
+    "seconds": 158.0,
+    "tactics": 3,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 32.0,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t119"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueAnalysis.v",
+   "line": 1165,
+   "human_tactics": 16,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t120"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueAnalysis.v",
+   "line": 1856,
+   "human_tactics": 52,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t121"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueDomain.v",
+   "line": 38,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t122"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueDomain.v",
+   "line": 347,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 20.9,
+    "tactics": 4,
+    "sentences": 2
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t123"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueDomain.v",
+   "line": 511,
+   "human_tactics": 29,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t124"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueDomain.v",
+   "line": 634,
+   "human_tactics": 15,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t125"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueDomain.v",
+   "line": 678,
+   "human_tactics": 10,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t126"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueDomain.v",
+   "line": 945,
+   "human_tactics": 23,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t127"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueDomain.v",
+   "line": 956,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 27.8,
+    "tactics": 4,
+    "sentences": 3
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t128"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueDomain.v",
+   "line": 983,
+   "human_tactics": 4,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t129"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueDomain.v",
+   "line": 1739,
+   "human_tactics": 19,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t130"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueDomain.v",
+   "line": 1811,
+   "human_tactics": 14,
+   "every": {
+    "proved": true,
+    "seconds": 202.2,
+    "tactics": 6,
+    "sentences": 2
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t131"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueDomain.v",
+   "line": 1996,
+   "human_tactics": 9,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t132"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueDomain.v",
+   "line": 2688,
+   "human_tactics": 34,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t133"
+  },
+  {
+   "project": "compcert",
+   "path": "backend/ValueDomain.v",
+   "line": 3018,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 441.7,
+    "tactics": 4,
+    "sentences": 1
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "one-step",
+   "id": "t134"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/Cexec.v",
+   "line": 77,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 112.4,
+    "tactics": 9,
+    "sentences": 6
+   },
+   "first": {
+    "proved": true,
+    "seconds": 121.6,
+    "tactics": 5,
+    "sentences": 2
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t135"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/Cexec.v",
+   "line": 1272,
+   "human_tactics": 15,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t136"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/Cexec.v",
+   "line": 1282,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t137"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/Cexec.v",
+   "line": 2217,
+   "human_tactics": 28,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t138"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/Cminorgenproof.v",
+   "line": 759,
+   "human_tactics": 9,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t139"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/Cop.v",
+   "line": 1181,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 27.0,
+    "tactics": 6,
+    "sentences": 4
+   },
+   "first": {
+    "proved": true,
+    "seconds": 17.0,
+    "tactics": 6,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t140"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/Cshmgenproof.v",
+   "line": 1641,
+   "human_tactics": 16,
+   "every": {
+    "proved": true,
+    "seconds": 41.6,
+    "tactics": 8,
+    "sentences": 4
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t141"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/Ctypes.v",
+   "line": 657,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t142"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/Ctypes.v",
+   "line": 1113,
+   "human_tactics": 8,
+   "every": {
+    "proved": true,
+    "seconds": 372.0,
+    "tactics": 10,
+    "sentences": 6
+   },
+   "first": {
+    "proved": true,
+    "seconds": 532.5,
+    "tactics": 12,
+    "sentences": 12
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t143"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/Ctyping.v",
+   "line": 1198,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 36.3,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t144"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/Initializersproof.v",
+   "line": 692,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t145"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/Initializersproof.v",
+   "line": 709,
+   "human_tactics": 14,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t146"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/SimplExprproof.v",
+   "line": 417,
+   "human_tactics": 19,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t147"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/SimplExprproof.v",
+   "line": 446,
+   "human_tactics": 874,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t148"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/SimplExprproof.v",
+   "line": 1214,
+   "human_tactics": 19,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t149"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/SimplExprproof.v",
+   "line": 2081,
+   "human_tactics": 5,
+   "every": {
+    "proved": true,
+    "seconds": 119.1,
+    "tactics": 13,
+    "sentences": 10
+   },
+   "first": {
+    "proved": true,
+    "seconds": 74.6,
+    "tactics": 8,
+    "sentences": 7
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t150"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/SimplExprproof.v",
+   "line": 2089,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t151"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/SimplExprspec.v",
+   "line": 744,
+   "human_tactics": 8,
+   "every": {
+    "proved": true,
+    "seconds": 467.3,
+    "tactics": 12,
+    "sentences": 10
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t152"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/SimplLocalsproof.v",
+   "line": 183,
+   "human_tactics": 57,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t153"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/SimplLocalsproof.v",
+   "line": 769,
+   "human_tactics": 18,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t154"
+  },
+  {
+   "project": "compcert",
+   "path": "cfrontend/SimplLocalsproof.v",
+   "line": 1820,
+   "human_tactics": 42,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t155"
+  },
+  {
+   "project": "compcert",
+   "path": "common/AST.v",
+   "line": 346,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 34.2,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "one-step",
+   "id": "t156"
+  },
+  {
+   "project": "compcert",
+   "path": "common/AST.v",
+   "line": 636,
+   "human_tactics": 9,
+   "every": {
+    "proved": true,
+    "seconds": 45.9,
+    "tactics": 10,
+    "sentences": 8
+   },
+   "first": {
+    "proved": true,
+    "seconds": 193.4,
+    "tactics": 14,
+    "sentences": 13
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t157"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Behaviors.v",
+   "line": 379,
+   "human_tactics": 35,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t158"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Behaviors.v",
+   "line": 418,
+   "human_tactics": 25,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t159"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Determinism.v",
+   "line": 298,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t160"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Events.v",
+   "line": 164,
+   "human_tactics": 5,
+   "every": {
+    "proved": true,
+    "seconds": 111.7,
+    "tactics": 7,
+    "sentences": 3
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t161"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Events.v",
+   "line": 175,
+   "human_tactics": 20,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t162"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Events.v",
+   "line": 247,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 111.2,
+    "tactics": 5,
+    "sentences": 5
+   },
+   "first": {
+    "proved": true,
+    "seconds": 164.2,
+    "tactics": 8,
+    "sentences": 4
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t163"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Events.v",
+   "line": 255,
+   "human_tactics": 5,
+   "every": {
+    "proved": true,
+    "seconds": 56.6,
+    "tactics": 6,
+    "sentences": 6
+   },
+   "first": {
+    "proved": true,
+    "seconds": 256.3,
+    "tactics": 5,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t164"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Globalenvs.v",
+   "line": 361,
+   "human_tactics": 7,
+   "every": {
+    "proved": true,
+    "seconds": 30.9,
+    "tactics": 7,
+    "sentences": 7
+   },
+   "first": {
+    "proved": true,
+    "seconds": 87.3,
+    "tactics": 3,
+    "sentences": 2
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t165"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Globalenvs.v",
+   "line": 1685,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t166"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Linking.v",
+   "line": 547,
+   "human_tactics": 7,
+   "every": {
+    "proved": true,
+    "seconds": 20.3,
+    "tactics": 4,
+    "sentences": 4
+   },
+   "first": {
+    "proved": true,
+    "seconds": 20.6,
+    "tactics": 6,
+    "sentences": 6
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t167"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Linking.v",
+   "line": 783,
+   "human_tactics": 15,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t168"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memdata.v",
+   "line": 235,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 363.1,
+    "tactics": 5,
+    "sentences": 5
+   },
+   "first": {
+    "proved": true,
+    "seconds": 60.6,
+    "tactics": 5,
+    "sentences": 5
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t169"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memdata.v",
+   "line": 890,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t170"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 78,
+   "human_tactics": 4,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t171"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 333,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 19.8,
+    "tactics": 5,
+    "sentences": 4
+   },
+   "first": {
+    "proved": true,
+    "seconds": 69.5,
+    "tactics": 4,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t172"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 685,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t173"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 971,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 257.0,
+    "tactics": 7,
+    "sentences": 4
+   },
+   "first": {
+    "proved": true,
+    "seconds": 255.1,
+    "tactics": 6,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t174"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 1102,
+   "human_tactics": 13,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t175"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 1316,
+   "human_tactics": 23,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t176"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 1403,
+   "human_tactics": 14,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t177"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 1501,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 25.9,
+    "tactics": 4,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 46.8,
+    "tactics": 4,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t178"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 1947,
+   "human_tactics": 12,
+   "every": {
+    "proved": true,
+    "seconds": 186.1,
+    "tactics": 12,
+    "sentences": 7
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t179"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 1977,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t180"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 2146,
+   "human_tactics": 17,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t181"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 2261,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t182"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 3108,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t183"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 3678,
+   "human_tactics": 31,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t184"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 3962,
+   "human_tactics": 20,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t185"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 4127,
+   "human_tactics": 5,
+   "every": {
+    "proved": true,
+    "seconds": 153.3,
+    "tactics": 5,
+    "sentences": 5
+   },
+   "first": {
+    "proved": true,
+    "seconds": 205.7,
+    "tactics": 5,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t186"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Memory.v",
+   "line": 4238,
+   "human_tactics": 19,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t187"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Separation.v",
+   "line": 165,
+   "human_tactics": 10,
+   "every": {
+    "proved": true,
+    "seconds": 137.5,
+    "tactics": 4,
+    "sentences": 2
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t188"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Separation.v",
+   "line": 273,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 18.4,
+    "tactics": 5,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 202.9,
+    "tactics": 7,
+    "sentences": 6
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t189"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Separation.v",
+   "line": 350,
+   "human_tactics": 19,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t190"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Smallstep.v",
+   "line": 202,
+   "human_tactics": 8,
+   "every": {
+    "proved": true,
+    "seconds": 391.9,
+    "tactics": 8,
+    "sentences": 5
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t191"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Smallstep.v",
+   "line": 878,
+   "human_tactics": 46,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t192"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Smallstep.v",
+   "line": 1633,
+   "human_tactics": 42,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t193"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Smallstep.v",
+   "line": 2143,
+   "human_tactics": 42,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t194"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Switch.v",
+   "line": 224,
+   "human_tactics": 23,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t195"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Unityping.v",
+   "line": 123,
+   "human_tactics": 15,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t196"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Values.v",
+   "line": 1111,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 13.0,
+    "tactics": 4,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 48.7,
+    "tactics": 6,
+    "sentences": 2
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t197"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Values.v",
+   "line": 1141,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t198"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Values.v",
+   "line": 1207,
+   "human_tactics": 7,
+   "every": {
+    "proved": true,
+    "seconds": 20.9,
+    "tactics": 8,
+    "sentences": 4
+   },
+   "first": {
+    "proved": true,
+    "seconds": 331.0,
+    "tactics": 6,
+    "sentences": 5
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t199"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Values.v",
+   "line": 1350,
+   "human_tactics": 7,
+   "every": {
+    "proved": true,
+    "seconds": 73.5,
+    "tactics": 11,
+    "sentences": 6
+   },
+   "first": {
+    "proved": true,
+    "seconds": 249.5,
+    "tactics": 41,
+    "sentences": 41
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t200"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Values.v",
+   "line": 1398,
+   "human_tactics": 8,
+   "every": {
+    "proved": true,
+    "seconds": 59.3,
+    "tactics": 12,
+    "sentences": 11
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t201"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Values.v",
+   "line": 1890,
+   "human_tactics": 6,
+   "every": {
+    "proved": true,
+    "seconds": 15.7,
+    "tactics": 4,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 185.3,
+    "tactics": 6,
+    "sentences": 6
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t202"
+  },
+  {
+   "project": "compcert",
+   "path": "common/Values.v",
+   "line": 1902,
+   "human_tactics": 6,
+   "every": {
+    "proved": true,
+    "seconds": 19.2,
+    "tactics": 6,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 48.0,
+    "tactics": 7,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t203"
+  },
+  {
+   "project": "compcert",
+   "path": "driver/Complements.v",
+   "line": 224,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t204"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Calc/Bracket.v",
+   "line": 603,
+   "human_tactics": 9,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t205"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Calc/Bracket.v",
+   "line": 667,
+   "human_tactics": 4,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t206"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Calc/Div.v",
+   "line": 131,
+   "human_tactics": 24,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t207"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Calc/Operations.v",
+   "line": 142,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 98.8,
+    "tactics": 4,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 128.3,
+    "tactics": 4,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t208"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Calc/Round.v",
+   "line": 122,
+   "human_tactics": 21,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t209"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Calc/Round.v",
+   "line": 699,
+   "human_tactics": 39,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t210"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Digits.v",
+   "line": 554,
+   "human_tactics": 6,
+   "every": {
+    "proved": true,
+    "seconds": 95.5,
+    "tactics": 7,
+    "sentences": 7
+   },
+   "first": {
+    "proved": true,
+    "seconds": 63.6,
+    "tactics": 6,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t211"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Digits.v",
+   "line": 950,
+   "human_tactics": 4,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t212"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/FLT.v",
+   "line": 281,
+   "human_tactics": 19,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t213"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Float_prop.v",
+   "line": 215,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 8.4,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t214"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Generic_fmt.v",
+   "line": 599,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t215"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Generic_fmt.v",
+   "line": 1051,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t216"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Generic_fmt.v",
+   "line": 1247,
+   "human_tactics": 14,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t217"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Generic_fmt.v",
+   "line": 1289,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t218"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Generic_fmt.v",
+   "line": 2233,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t219"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Raux.v",
+   "line": 28,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 4.5,
+    "tactics": 2,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 9.5,
+    "tactics": 2,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t220"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Raux.v",
+   "line": 68,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t221"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Raux.v",
+   "line": 205,
+   "human_tactics": 10,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t222"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Raux.v",
+   "line": 448,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 39.6,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 265.7,
+    "tactics": 6,
+    "sentences": 6
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t223"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Raux.v",
+   "line": 718,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 372.7,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t224"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Raux.v",
+   "line": 789,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t225"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Raux.v",
+   "line": 905,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t226"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Raux.v",
+   "line": 1087,
+   "human_tactics": 7,
+   "every": {
+    "proved": true,
+    "seconds": 25.4,
+    "tactics": 7,
+    "sentences": 6
+   },
+   "first": {
+    "proved": true,
+    "seconds": 63.8,
+    "tactics": 4,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t227"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Raux.v",
+   "line": 1501,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t228"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Raux.v",
+   "line": 1712,
+   "human_tactics": 14,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t229"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Round_NE.v",
+   "line": 255,
+   "human_tactics": 2,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t230"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Round_NE.v",
+   "line": 330,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 145.7,
+    "tactics": 5,
+    "sentences": 5
+   },
+   "first": {
+    "proved": true,
+    "seconds": 23.6,
+    "tactics": 4,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t231"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Round_pred.v",
+   "line": 224,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t232"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Round_pred.v",
+   "line": 1005,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t233"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Round_pred.v",
+   "line": 1029,
+   "human_tactics": 104,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t234"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Round_pred.v",
+   "line": 1130,
+   "human_tactics": 20,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t235"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Ulp.v",
+   "line": 280,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t236"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Ulp.v",
+   "line": 833,
+   "human_tactics": 4,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": true,
+    "seconds": 162.4,
+    "tactics": 7,
+    "sentences": 7
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "first",
+   "cell": "multi-step",
+   "id": "t237"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Ulp.v",
+   "line": 1648,
+   "human_tactics": 34,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t238"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Ulp.v",
+   "line": 1883,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t239"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Ulp.v",
+   "line": 2028,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t240"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Zaux.v",
+   "line": 810,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 67.8,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 500.5,
+    "tactics": 6,
+    "sentences": 3
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t241"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Core/Zaux.v",
+   "line": 985,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t242"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/IEEE754/Binary.v",
+   "line": 74,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 12.5,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 9.0,
+    "tactics": 4,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t243"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/IEEE754/Binary.v",
+   "line": 348,
+   "human_tactics": 20,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t244"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/IEEE754/BinarySingleNaN.v",
+   "line": 1147,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 247.2,
+    "tactics": 14,
+    "sentences": 12
+   },
+   "first": {
+    "proved": true,
+    "seconds": 19.5,
+    "tactics": 5,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t245"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/IEEE754/BinarySingleNaN.v",
+   "line": 1696,
+   "human_tactics": 10,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t246"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/IEEE754/BinarySingleNaN.v",
+   "line": 3233,
+   "human_tactics": 141,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t247"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/IEEE754/Bits.v",
+   "line": 158,
+   "human_tactics": 45,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t248"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Prop/Div_sqrt_error.v",
+   "line": 836,
+   "human_tactics": 17,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t249"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Prop/Double_rounding.v",
+   "line": 793,
+   "human_tactics": 9,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t250"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Prop/Double_rounding.v",
+   "line": 1167,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t251"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Prop/Double_rounding.v",
+   "line": 1633,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t252"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Prop/Double_rounding.v",
+   "line": 3363,
+   "human_tactics": 7,
+   "every": {
+    "proved": true,
+    "seconds": 54.7,
+    "tactics": 7,
+    "sentences": 7
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t253"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Prop/Plus_error.v",
+   "line": 148,
+   "human_tactics": 31,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t254"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Prop/Relative.v",
+   "line": 186,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t255"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Prop/Round_odd.v",
+   "line": 220,
+   "human_tactics": 49,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t256"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Prop/Round_odd.v",
+   "line": 559,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t257"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Prop/Round_odd.v",
+   "line": 636,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t258"
+  },
+  {
+   "project": "compcert",
+   "path": "flocq/Prop/Round_odd.v",
+   "line": 1095,
+   "human_tactics": 84,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t259"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Coqlib.v",
+   "line": 112,
+   "human_tactics": 7,
+   "every": {
+    "proved": true,
+    "seconds": 165.2,
+    "tactics": 9,
+    "sentences": 5
+   },
+   "first": {
+    "proved": true,
+    "seconds": 26.8,
+    "tactics": 7,
+    "sentences": 7
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t260"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Coqlib.v",
+   "line": 315,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 2.9,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 3.1,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t261"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Coqlib.v",
+   "line": 458,
+   "human_tactics": 14,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t262"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Coqlib.v",
+   "line": 713,
+   "human_tactics": 11,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t263"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Coqlib.v",
+   "line": 734,
+   "human_tactics": 6,
+   "every": {
+    "proved": true,
+    "seconds": 7.5,
+    "tactics": 5,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 10.0,
+    "tactics": 6,
+    "sentences": 6
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t264"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Coqlib.v",
+   "line": 785,
+   "human_tactics": 9,
+   "every": {
+    "proved": true,
+    "seconds": 98.4,
+    "tactics": 7,
+    "sentences": 4
+   },
+   "first": {
+    "proved": true,
+    "seconds": 14.9,
+    "tactics": 10,
+    "sentences": 8
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t265"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Coqlib.v",
+   "line": 954,
+   "human_tactics": 5,
+   "every": {
+    "proved": true,
+    "seconds": 6.6,
+    "tactics": 5,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 190.0,
+    "tactics": 4,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t266"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/FSetAVLplus.v",
+   "line": 96,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 67.5,
+    "tactics": 6,
+    "sentences": 5
+   },
+   "first": {
+    "proved": true,
+    "seconds": 40.9,
+    "tactics": 3,
+    "sentences": 2
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t267"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Floats.v",
+   "line": 127,
+   "human_tactics": 4,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t268"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Floats.v",
+   "line": 865,
+   "human_tactics": 115,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t269"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Floats.v",
+   "line": 1213,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t270"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Heaps.v",
+   "line": 530,
+   "human_tactics": 5,
+   "every": {
+    "proved": true,
+    "seconds": 35.2,
+    "tactics": 5,
+    "sentences": 3
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t271"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/IEEE754_extra.v",
+   "line": 922,
+   "human_tactics": 69,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t272"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 92,
+   "human_tactics": 2,
+   "every": {
+    "proved": true,
+    "seconds": 20.4,
+    "tactics": 2,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 73.2,
+    "tactics": 2,
+    "sentences": 2
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t273"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 664,
+   "human_tactics": 5,
+   "every": {
+    "proved": true,
+    "seconds": 20.4,
+    "tactics": 4,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 15.8,
+    "tactics": 8,
+    "sentences": 7
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t274"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 690,
+   "human_tactics": 2,
+   "every": {
+    "proved": true,
+    "seconds": 12.5,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 11.7,
+    "tactics": 4,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t275"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 782,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t276"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 975,
+   "human_tactics": 18,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t277"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 1077,
+   "human_tactics": 79,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t278"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 1375,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 15.1,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 50.2,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t279"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 1522,
+   "human_tactics": 15,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t280"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 2182,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 12.6,
+    "tactics": 3,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 38.2,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t281"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 2232,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t282"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 2901,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t283"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 3073,
+   "human_tactics": 11,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t284"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 3269,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t285"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 3299,
+   "human_tactics": 9,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t286"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 3314,
+   "human_tactics": 4,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t287"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 4013,
+   "human_tactics": 14,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t288"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Integers.v",
+   "line": 4849,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 52.2,
+    "tactics": 4,
+    "sentences": 3
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t289"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Intv.v",
+   "line": 29,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t290"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Intv.v",
+   "line": 189,
+   "human_tactics": 19,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t291"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Lattice.v",
+   "line": 612,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 71.8,
+    "tactics": 5,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 172.3,
+    "tactics": 6,
+    "sentences": 6
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t292"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Lattice.v",
+   "line": 634,
+   "human_tactics": 4,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": true,
+    "seconds": 28.8,
+    "tactics": 4,
+    "sentences": 2
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "first",
+   "cell": "multi-step",
+   "id": "t293"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Maps.v",
+   "line": 1206,
+   "human_tactics": 13,
+   "every": {
+    "proved": true,
+    "seconds": 134.8,
+    "tactics": 12,
+    "sentences": 9
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t294"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Maps.v",
+   "line": 1265,
+   "human_tactics": 6,
+   "every": {
+    "proved": true,
+    "seconds": 19.7,
+    "tactics": 7,
+    "sentences": 7
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t295"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Maps.v",
+   "line": 1458,
+   "human_tactics": 6,
+   "every": {
+    "proved": true,
+    "seconds": 52.9,
+    "tactics": 7,
+    "sentences": 6
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t296"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Maps.v",
+   "line": 1487,
+   "human_tactics": 2,
+   "every": {
+    "proved": true,
+    "seconds": 39.5,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 13.7,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t297"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Parmov.v",
+   "line": 842,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t298"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Parmov.v",
+   "line": 1011,
+   "human_tactics": 17,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t299"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Parmov.v",
+   "line": 1455,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": true,
+    "seconds": 57.1,
+    "tactics": 9,
+    "sentences": 8
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "first",
+   "cell": "multi-step",
+   "id": "t300"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/UnionFind.v",
+   "line": 235,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 4.8,
+    "tactics": 3,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 24.3,
+    "tactics": 3,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t301"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Zbits.v",
+   "line": 108,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t302"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Zbits.v",
+   "line": 247,
+   "human_tactics": 18,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t303"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Zbits.v",
+   "line": 388,
+   "human_tactics": 17,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t304"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Zbits.v",
+   "line": 606,
+   "human_tactics": 50,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t305"
+  },
+  {
+   "project": "compcert",
+   "path": "lib/Zbits.v",
+   "line": 987,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t306"
+  },
+  {
+   "project": "compcert",
+   "path": "powerpc/Stacklayout.v",
+   "line": 101,
+   "human_tactics": 23,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t307"
+  },
+  {
+   "project": "compcert",
+   "path": "powerpc/Stacklayout.v",
+   "line": 122,
+   "human_tactics": 25,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t308"
+  },
+  {
+   "project": "compcert",
+   "path": "riscV/Stacklayout.v",
+   "line": 50,
+   "human_tactics": 49,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t309"
+  },
+  {
+   "project": "compcert",
+   "path": "x86/Asmgenproof.v",
+   "line": 298,
+   "human_tactics": 10,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t310"
+  },
+  {
+   "project": "compcert",
+   "path": "x86/Asmgenproof1.v",
+   "line": 354,
+   "human_tactics": 21,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t311"
+  },
+  {
+   "project": "compcert",
+   "path": "x86/Asmgenproof1.v",
+   "line": 613,
+   "human_tactics": 10,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t312"
+  },
+  {
+   "project": "compcert",
+   "path": "x86/Asmgenproof1.v",
+   "line": 879,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 34.8,
+    "tactics": 3,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 21.1,
+    "tactics": 4,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t313"
+  },
+  {
+   "project": "compcert",
+   "path": "x86/CombineOpproof.v",
+   "line": 72,
+   "human_tactics": 11,
+   "every": {
+    "proved": true,
+    "seconds": 305.5,
+    "tactics": 12,
+    "sentences": 7
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t314"
+  },
+  {
+   "project": "compcert",
+   "path": "x86/ConstpropOpproof.v",
+   "line": 90,
+   "human_tactics": 46,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t315"
+  },
+  {
+   "project": "compcert",
+   "path": "x86/ConstpropOpproof.v",
+   "line": 242,
+   "human_tactics": 98,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t316"
+  },
+  {
+   "project": "compcert",
+   "path": "x86/ConstpropOpproof.v",
+   "line": 373,
+   "human_tactics": 29,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t317"
+  },
+  {
+   "project": "compcert",
+   "path": "x86/Conventions1.v",
+   "line": 316,
+   "human_tactics": 30,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t318"
+  },
+  {
+   "project": "compcert",
+   "path": "x86/Conventions1.v",
+   "line": 331,
+   "human_tactics": 58,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t319"
+  },
+  {
+   "project": "compcert",
+   "path": "x86/Conventions1.v",
+   "line": 444,
+   "human_tactics": 5,
+   "every": {
+    "proved": true,
+    "seconds": 28.3,
+    "tactics": 5,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 43.0,
+    "tactics": 5,
+    "sentences": 3
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t320"
+  },
+  {
+   "project": "compcert",
+   "path": "x86/SelectLongproof.v",
+   "line": 195,
+   "human_tactics": 14,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t321"
+  },
+  {
+   "project": "compcert",
+   "path": "x86/SelectOpproof.v",
+   "line": 492,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t322"
+  },
+  {
+   "project": "compcert",
+   "path": "x86/SelectOpproof.v",
+   "line": 721,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t323"
+  },
+  {
+   "project": "compcert",
+   "path": "x86_64/Archi.v",
+   "line": 51,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 6.8,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 11.1,
+    "tactics": 2,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t324"
+  },
+  {
+   "project": "dblib",
+   "path": "src/DeBruijn.v",
+   "line": 848,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 3.2,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 31.0,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t325"
+  },
+  {
+   "project": "dblib",
+   "path": "src/DeBruijn.v",
+   "line": 1624,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 25.2,
+    "tactics": 4,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 70.7,
+    "tactics": 6,
+    "sentences": 6
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t326"
+  },
+  {
+   "project": "dblib",
+   "path": "src/DemoExplicitSystemF.v",
+   "line": 222,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t327"
+  },
+  {
+   "project": "dblib",
+   "path": "src/DemoImplicitSystemF.v",
+   "line": 313,
+   "human_tactics": 19,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t328"
+  },
+  {
+   "project": "dblib",
+   "path": "src/Environments.v",
+   "line": 141,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 9.0,
+    "tactics": 5,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 6.3,
+    "tactics": 3,
+    "sentences": 2
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t329"
+  },
+  {
+   "project": "dblib",
+   "path": "src/Environments.v",
+   "line": 809,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 8.2,
+    "tactics": 4,
+    "sentences": 4
+   },
+   "first": {
+    "proved": true,
+    "seconds": 15.6,
+    "tactics": 4,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t330"
+  },
+  {
+   "project": "dblib",
+   "path": "src/Environments.v",
+   "line": 970,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t331"
+  },
+  {
+   "project": "dblib",
+   "path": "src/Environments.v",
+   "line": 981,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t332"
+  },
+  {
+   "project": "dblib",
+   "path": "src/Environments.v",
+   "line": 993,
+   "human_tactics": 44,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t333"
+  },
+  {
+   "project": "dblib",
+   "path": "src/Environments.v",
+   "line": 1129,
+   "human_tactics": 7,
+   "every": {
+    "proved": true,
+    "seconds": 351.8,
+    "tactics": 8,
+    "sentences": 6
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t334"
+  },
+  {
+   "project": "dblib",
+   "path": "tests/bugs/closed/bug_8.v",
+   "line": 29,
+   "human_tactics": 2,
+   "every": {
+    "proved": true,
+    "seconds": 21.5,
+    "tactics": 2,
+    "sentences": 2
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t335"
+  },
+  {
+   "project": "ext-lib",
+   "path": "theories/Data/Fin.v",
+   "line": 23,
+   "human_tactics": 13,
+   "every": {
+    "proved": true,
+    "seconds": 528.9,
+    "tactics": 6,
+    "sentences": 4
+   },
+   "first": {
+    "proved": true,
+    "seconds": 283.4,
+    "tactics": 7,
+    "sentences": 5
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t336"
+  },
+  {
+   "project": "ext-lib",
+   "path": "theories/Data/ListNth.v",
+   "line": 35,
+   "human_tactics": 2,
+   "every": {
+    "proved": true,
+    "seconds": 1.8,
+    "tactics": 2,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 2.0,
+    "tactics": 2,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t337"
+  },
+  {
+   "project": "ext-lib",
+   "path": "theories/Data/Map/FMapAList.v",
+   "line": 140,
+   "human_tactics": 31,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t338"
+  },
+  {
+   "project": "ext-lib",
+   "path": "theories/Data/Map/FMapPositive.v",
+   "line": 187,
+   "human_tactics": 33,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t339"
+  },
+  {
+   "project": "ext-lib",
+   "path": "theories/Data/Map/FMapPositive.v",
+   "line": 205,
+   "human_tactics": 30,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t340"
+  },
+  {
+   "project": "ext-lib",
+   "path": "theories/Data/Prop.v",
+   "line": 76,
+   "human_tactics": 2,
+   "every": {
+    "proved": true,
+    "seconds": 9.9,
+    "tactics": 2,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 4.8,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t341"
+  },
+  {
+   "project": "ext-lib",
+   "path": "theories/Data/SumN.v",
+   "line": 77,
+   "human_tactics": 14,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t342"
+  },
+  {
+   "project": "ext-lib",
+   "path": "theories/Programming/Extras.v",
+   "line": 35,
+   "human_tactics": 2,
+   "every": {
+    "proved": true,
+    "seconds": 5.1,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 3.5,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t343"
+  },
+  {
+   "project": "ext-lib",
+   "path": "theories/Tactics/Consider.v",
+   "line": 36,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 12.8,
+    "tactics": 2,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 34.9,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t344"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/approx.v",
+   "line": 89,
+   "human_tactics": 2,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t345"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/approx.v",
+   "line": 122,
+   "human_tactics": 2,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t346"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/approx.v",
+   "line": 191,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t347"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/approx.v",
+   "line": 221,
+   "human_tactics": 4,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t348"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/birkhoff.v",
+   "line": 154,
+   "human_tactics": 2,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t349"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/cfcolor.v",
+   "line": 175,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t350"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/cfmap.v",
+   "line": 144,
+   "human_tactics": 1,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t351"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/cfmap.v",
+   "line": 612,
+   "human_tactics": 14,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t352"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/cfmap.v",
+   "line": 967,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 10.5,
+    "tactics": 2,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 482.3,
+    "tactics": 5,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t353"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/cfmap.v",
+   "line": 1323,
+   "human_tactics": 6,
+   "every": {
+    "proved": true,
+    "seconds": 223.9,
+    "tactics": 6,
+    "sentences": 5
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t354"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/chromogram.v",
+   "line": 68,
+   "human_tactics": 2,
+   "every": {
+    "proved": true,
+    "seconds": 6.8,
+    "tactics": 2,
+    "sentences": 1
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "one-step",
+   "id": "t355"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/color.v",
+   "line": 126,
+   "human_tactics": 2,
+   "every": {
+    "proved": true,
+    "seconds": 6.0,
+    "tactics": 3,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 19.0,
+    "tactics": 3,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t356"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/color.v",
+   "line": 316,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t357"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/color.v",
+   "line": 410,
+   "human_tactics": 2,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": true,
+    "seconds": 13.2,
+    "tactics": 7,
+    "sentences": 6
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "first",
+   "cell": "multi-step",
+   "id": "t358"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/color.v",
+   "line": 433,
+   "human_tactics": 4,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t359"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/coloring.v",
+   "line": 209,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t360"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/coloring.v",
+   "line": 450,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 5.1,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "one-step",
+   "id": "t361"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/ctree.v",
+   "line": 243,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 3.2,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 3.4,
+    "tactics": 2,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t362"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/ctree.v",
+   "line": 318,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": true,
+    "seconds": 128.6,
+    "tactics": 14,
+    "sentences": 13
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "first",
+   "cell": "multi-step",
+   "id": "t363"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/ctree.v",
+   "line": 351,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t364"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/ctree.v",
+   "line": 404,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 19.6,
+    "tactics": 3,
+    "sentences": 2
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t365"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/ctree.v",
+   "line": 434,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t366"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/ctreerestrict.v",
+   "line": 148,
+   "human_tactics": 2,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t367"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/dedekind.v",
+   "line": 87,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 76.7,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "one-step",
+   "id": "t368"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/dedekind.v",
+   "line": 294,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t369"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/dedekind.v",
+   "line": 640,
+   "human_tactics": 1,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t370"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/discharge.v",
+   "line": 199,
+   "human_tactics": 13,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t371"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/discretize.v",
+   "line": 82,
+   "human_tactics": 39,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t372"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/dyck.v",
+   "line": 35,
+   "human_tactics": 2,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t373"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/geometry.v",
+   "line": 216,
+   "human_tactics": 2,
+   "every": {
+    "proved": true,
+    "seconds": 58.2,
+    "tactics": 3,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 236.4,
+    "tactics": 5,
+    "sentences": 5
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t374"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/geometry.v",
+   "line": 294,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 151.4,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "one-step",
+   "id": "t375"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/geometry.v",
+   "line": 325,
+   "human_tactics": 1,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t376"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/grid.v",
+   "line": 157,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t377"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/grid.v",
+   "line": 409,
+   "human_tactics": 2,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t378"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/grid.v",
+   "line": 486,
+   "human_tactics": 4,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t379"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/grid.v",
+   "line": 546,
+   "human_tactics": 1,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t380"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/gridmap.v",
+   "line": 260,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t381"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/gtree.v",
+   "line": 285,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t382"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/gtreerestrict.v",
+   "line": 122,
+   "human_tactics": 17,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t383"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/gtreerestrict.v",
+   "line": 142,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": true,
+    "seconds": 340.6,
+    "tactics": 9,
+    "sentences": 3
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "first",
+   "cell": "multi-step",
+   "id": "t384"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/hubcap.v",
+   "line": 370,
+   "human_tactics": 77,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t385"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/hypermap.v",
+   "line": 188,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 28.0,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "one-step",
+   "id": "t386"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/kempetree.v",
+   "line": 65,
+   "human_tactics": 32,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t387"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/matte.v",
+   "line": 207,
+   "human_tactics": 1,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t388"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/part.v",
+   "line": 435,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t389"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/part.v",
+   "line": 515,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t390"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/part.v",
+   "line": 1155,
+   "human_tactics": 94,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t391"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/patch.v",
+   "line": 556,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 35.9,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "one-step",
+   "id": "t392"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/patch.v",
+   "line": 590,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 11.1,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "one-step",
+   "id": "t393"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/quiz.v",
+   "line": 296,
+   "human_tactics": 80,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t394"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/realprop.v",
+   "line": 107,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 79.9,
+    "tactics": 2,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 13.4,
+    "tactics": 2,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t395"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/realprop.v",
+   "line": 109,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 17.5,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 12.1,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t396"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/realprop.v",
+   "line": 115,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t397"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/realprop.v",
+   "line": 290,
+   "human_tactics": 1,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t398"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/realprop.v",
+   "line": 474,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t399"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/realprop.v",
+   "line": 690,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t400"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/redpart.v",
+   "line": 646,
+   "human_tactics": 26,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t401"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/redpart.v",
+   "line": 709,
+   "human_tactics": 4,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t402"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/redpart.v",
+   "line": 782,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t403"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/redpart.v",
+   "line": 928,
+   "human_tactics": 60,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t404"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/revsnip.v",
+   "line": 143,
+   "human_tactics": 1,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t405"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/snip.v",
+   "line": 317,
+   "human_tactics": 44,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t406"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/snip.v",
+   "line": 470,
+   "human_tactics": 2,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t407"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/walkup.v",
+   "line": 79,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t408"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/walkup.v",
+   "line": 290,
+   "human_tactics": 18,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t409"
+  },
+  {
+   "project": "fourcolor",
+   "path": "theories/walkup.v",
+   "line": 445,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t410"
+  },
+  {
+   "project": "hoare-tut",
+   "path": "exgcd.v",
+   "line": 165,
+   "human_tactics": 20,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t411"
+  },
+  {
+   "project": "huffman",
+   "path": "theories/AuxLib.v",
+   "line": 523,
+   "human_tactics": 41,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t412"
+  },
+  {
+   "project": "huffman",
+   "path": "theories/AuxLib.v",
+   "line": 551,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 537.8,
+    "tactics": 4,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 9.3,
+    "tactics": 4,
+    "sentences": 4
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t413"
+  },
+  {
+   "project": "huffman",
+   "path": "theories/Code.v",
+   "line": 462,
+   "human_tactics": 9,
+   "every": {
+    "proved": true,
+    "seconds": 309.9,
+    "tactics": 8,
+    "sentences": 4
+   },
+   "first": {
+    "proved": true,
+    "seconds": 45.5,
+    "tactics": 7,
+    "sentences": 6
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t414"
+  },
+  {
+   "project": "huffman",
+   "path": "theories/Frequency.v",
+   "line": 59,
+   "human_tactics": 21,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t415"
+  },
+  {
+   "project": "huffman",
+   "path": "theories/HeightPred.v",
+   "line": 466,
+   "human_tactics": 23,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t416"
+  },
+  {
+   "project": "huffman",
+   "path": "theories/Ordered.v",
+   "line": 133,
+   "human_tactics": 11,
+   "every": {
+    "proved": true,
+    "seconds": 103.7,
+    "tactics": 3,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 565.4,
+    "tactics": 8,
+    "sentences": 7
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t417"
+  },
+  {
+   "project": "huffman",
+   "path": "theories/PBTree.v",
+   "line": 483,
+   "human_tactics": 43,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t418"
+  },
+  {
+   "project": "huffman",
+   "path": "theories/PBTree.v",
+   "line": 772,
+   "human_tactics": 22,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t419"
+  },
+  {
+   "project": "huffman",
+   "path": "theories/PBTree.v",
+   "line": 831,
+   "human_tactics": 8,
+   "every": {
+    "proved": true,
+    "seconds": 8.1,
+    "tactics": 7,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 35.1,
+    "tactics": 13,
+    "sentences": 12
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t420"
+  },
+  {
+   "project": "huffman",
+   "path": "theories/PBTree2BTree.v",
+   "line": 64,
+   "human_tactics": 7,
+   "every": {
+    "proved": true,
+    "seconds": 28.9,
+    "tactics": 8,
+    "sentences": 6
+   },
+   "first": {
+    "proved": true,
+    "seconds": 10.3,
+    "tactics": 7,
+    "sentences": 5
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t421"
+  },
+  {
+   "project": "huffman",
+   "path": "theories/Restrict.v",
+   "line": 55,
+   "human_tactics": 17,
+   "every": {
+    "proved": true,
+    "seconds": 5.4,
+    "tactics": 3,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 251.5,
+    "tactics": 3,
+    "sentences": 2
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t422"
+  },
+  {
+   "project": "huffman",
+   "path": "theories/Restrict.v",
+   "line": 95,
+   "human_tactics": 34,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t423"
+  },
+  {
+   "project": "huffman",
+   "path": "theories/UniqueKey.v",
+   "line": 51,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 20.7,
+    "tactics": 4,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 23.7,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t424"
+  },
+  {
+   "project": "huffman",
+   "path": "theories/UniqueKey.v",
+   "line": 58,
+   "human_tactics": 26,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t425"
+  },
+  {
+   "project": "math-classes",
+   "path": "implementations/ZType_integers.v",
+   "line": 188,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t426"
+  },
+  {
+   "project": "math-classes",
+   "path": "implementations/list.v",
+   "line": 27,
+   "human_tactics": 2,
+   "every": {
+    "proved": true,
+    "seconds": 341.9,
+    "tactics": 4,
+    "sentences": 3
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t427"
+  },
+  {
+   "project": "math-classes",
+   "path": "implementations/list.v",
+   "line": 91,
+   "human_tactics": 5,
+   "every": {
+    "proved": true,
+    "seconds": 175.4,
+    "tactics": 4,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 245.6,
+    "tactics": 7,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t428"
+  },
+  {
+   "project": "math-classes",
+   "path": "implementations/polynomials.v",
+   "line": 57,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 8.6,
+    "tactics": 4,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 163.3,
+    "tactics": 2,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t429"
+  },
+  {
+   "project": "math-classes",
+   "path": "orders/maps.v",
+   "line": 214,
+   "human_tactics": 28,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t430"
+  },
+  {
+   "project": "math-classes",
+   "path": "orders/orders.v",
+   "line": 174,
+   "human_tactics": 11,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t431"
+  },
+  {
+   "project": "math-classes",
+   "path": "orders/rings.v",
+   "line": 247,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t432"
+  },
+  {
+   "project": "math-classes",
+   "path": "orders/semirings.v",
+   "line": 551,
+   "human_tactics": 1,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t433"
+  },
+  {
+   "project": "math-classes",
+   "path": "orders/semirings.v",
+   "line": 686,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 37.4,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t434"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/cut_minus.v",
+   "line": 41,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 145.1,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 67.8,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t435"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/cut_minus.v",
+   "line": 47,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t436"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/cut_minus.v",
+   "line": 82,
+   "human_tactics": 10,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t437"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/dec_fields.v",
+   "line": 44,
+   "human_tactics": 9,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t438"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/dec_fields.v",
+   "line": 128,
+   "human_tactics": 2,
+   "every": {
+    "proved": true,
+    "seconds": 109.1,
+    "tactics": 2,
+    "sentences": 2
+   },
+   "first": {
+    "proved": true,
+    "seconds": 15.2,
+    "tactics": 4,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t439"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/finite_sets.v",
+   "line": 208,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t440"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/finite_sets.v",
+   "line": 215,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 39.4,
+    "tactics": 2,
+    "sentences": 2
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t441"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/finite_sets.v",
+   "line": 288,
+   "human_tactics": 2,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t442"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/finite_sets.v",
+   "line": 291,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t443"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/int_to_nat.v",
+   "line": 75,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t444"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/int_to_nat.v",
+   "line": 178,
+   "human_tactics": 2,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t445"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/naturals.v",
+   "line": 176,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t446"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/rationals.v",
+   "line": 21,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t447"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/rings.v",
+   "line": 129,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 6.7,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t448"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/rings.v",
+   "line": 139,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t449"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/rings.v",
+   "line": 263,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t450"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/sequences.v",
+   "line": 67,
+   "human_tactics": 2,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t451"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/series.v",
+   "line": 188,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t452"
+  },
+  {
+   "project": "math-classes",
+   "path": "theory/shiftl.v",
+   "line": 70,
+   "human_tactics": 2,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t453"
+  },
+  {
+   "project": "math-classes",
+   "path": "varieties/abgroup.v",
+   "line": 81,
+   "human_tactics": 4,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t454"
+  },
+  {
+   "project": "poltac",
+   "path": "NAux.v",
+   "line": 50,
+   "human_tactics": 21,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t455"
+  },
+  {
+   "project": "poltac",
+   "path": "NGroundTac.v",
+   "line": 7,
+   "human_tactics": 1,
+   "every": {
+    "proved": true,
+    "seconds": 0.9,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 1.1,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t456"
+  },
+  {
+   "project": "poltac",
+   "path": "Natex.v",
+   "line": 22,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 6.5,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 63.6,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t457"
+  },
+  {
+   "project": "poltac",
+   "path": "PolAux.v",
+   "line": 422,
+   "human_tactics": 6,
+   "every": {
+    "proved": true,
+    "seconds": 20.7,
+    "tactics": 6,
+    "sentences": 3
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t458"
+  },
+  {
+   "project": "poltac",
+   "path": "RAux.v",
+   "line": 186,
+   "human_tactics": 7,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t459"
+  },
+  {
+   "project": "poltac",
+   "path": "Rex.v",
+   "line": 74,
+   "human_tactics": 9,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t460"
+  },
+  {
+   "project": "poltac",
+   "path": "ZAux.v",
+   "line": 93,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 2.8,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 302.1,
+    "tactics": 4,
+    "sentences": 2
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t461"
+  },
+  {
+   "project": "poltac",
+   "path": "ZAux.v",
+   "line": 146,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 9.7,
+    "tactics": 3,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 344.2,
+    "tactics": 3,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t462"
+  },
+  {
+   "project": "poltac",
+   "path": "ZAux.v",
+   "line": 161,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 3.1,
+    "tactics": 1,
+    "sentences": 1
+   },
+   "first": {
+    "proved": true,
+    "seconds": 329.4,
+    "tactics": 4,
+    "sentences": 1
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t463"
+  },
+  {
+   "project": "poltac",
+   "path": "ZAux.v",
+   "line": 290,
+   "human_tactics": 9,
+   "every": {
+    "proved": true,
+    "seconds": 64.5,
+    "tactics": 9,
+    "sentences": 3
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t464"
+  },
+  {
+   "project": "poltac",
+   "path": "Zex.v",
+   "line": 5,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 228.7,
+    "tactics": 4,
+    "sentences": 4
+   },
+   "first": {
+    "proved": true,
+    "seconds": 239.4,
+    "tactics": 3,
+    "sentences": 3
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t465"
+  },
+  {
+   "project": "reglang",
+   "path": "theories/dfa.v",
+   "line": 425,
+   "human_tactics": 11,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t466"
+  },
+  {
+   "project": "reglang",
+   "path": "theories/languages.v",
+   "line": 167,
+   "human_tactics": 2,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t467"
+  },
+  {
+   "project": "reglang",
+   "path": "theories/misc.v",
+   "line": 43,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t468"
+  },
+  {
+   "project": "reglang",
+   "path": "theories/myhill_nerode.v",
+   "line": 63,
+   "human_tactics": 3,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t469"
+  },
+  {
+   "project": "reglang",
+   "path": "theories/myhill_nerode.v",
+   "line": 158,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t470"
+  },
+  {
+   "project": "reglang",
+   "path": "theories/myhill_nerode.v",
+   "line": 171,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t471"
+  },
+  {
+   "project": "reglang",
+   "path": "theories/nfa.v",
+   "line": 85,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t472"
+  },
+  {
+   "project": "reglang",
+   "path": "theories/nfa.v",
+   "line": 106,
+   "human_tactics": 19,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t473"
+  },
+  {
+   "project": "reglang",
+   "path": "theories/nfa.v",
+   "line": 360,
+   "human_tactics": 1,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": true,
+    "seconds": 6.1,
+    "tactics": 6,
+    "sentences": 1
+   },
+   "no_lemmas": false,
+   "no_proofs": true,
+   "outcome": "first",
+   "cell": "one-step",
+   "id": "t474"
+  },
+  {
+   "project": "reglang",
+   "path": "theories/regexp.v",
+   "line": 88,
+   "human_tactics": 4,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t475"
+  },
+  {
+   "project": "reglang",
+   "path": "theories/shepherdson.v",
+   "line": 120,
+   "human_tactics": 16,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t476"
+  },
+  {
+   "project": "reglang",
+   "path": "theories/shepherdson.v",
+   "line": 330,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t477"
+  },
+  {
+   "project": "reglang",
+   "path": "theories/wmso.v",
+   "line": 579,
+   "human_tactics": 27,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t478"
+  },
+  {
+   "project": "reglang",
+   "path": "theories/wmso.v",
+   "line": 704,
+   "human_tactics": 16,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t479"
+  },
+  {
+   "project": "zfc",
+   "path": "Cartesian.v",
+   "line": 134,
+   "human_tactics": 3,
+   "every": {
+    "proved": true,
+    "seconds": 46.5,
+    "tactics": 4,
+    "sentences": 3
+   },
+   "first": {
+    "proved": true,
+    "seconds": 17.3,
+    "tactics": 5,
+    "sentences": 4
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t480"
+  },
+  {
+   "project": "zfc",
+   "path": "Cartesian.v",
+   "line": 226,
+   "human_tactics": 12,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t481"
+  },
+  {
+   "project": "zfc",
+   "path": "Constructive.v",
+   "line": 179,
+   "human_tactics": 15,
+   "every": {
+    "proved": true,
+    "seconds": 16.5,
+    "tactics": 14,
+    "sentences": 9
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t482"
+  },
+  {
+   "project": "zfc",
+   "path": "Plump.v",
+   "line": 166,
+   "human_tactics": 55,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t483"
+  },
+  {
+   "project": "zfc",
+   "path": "Plump.v",
+   "line": 392,
+   "human_tactics": 32,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t484"
+  },
+  {
+   "project": "zfc",
+   "path": "Sets.v",
+   "line": 129,
+   "human_tactics": 8,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t485"
+  },
+  {
+   "project": "zfc",
+   "path": "zfc.v",
+   "line": 261,
+   "human_tactics": 5,
+   "every": {
+    "proved": true,
+    "seconds": 50.6,
+    "tactics": 6,
+    "sentences": 2
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t486"
+  },
+  {
+   "project": "zfc",
+   "path": "zfc.v",
+   "line": 668,
+   "human_tactics": 11,
+   "every": {
+    "proved": true,
+    "seconds": 97.9,
+    "tactics": 11,
+    "sentences": 5
+   },
+   "first": {
+    "proved": true,
+    "seconds": 99.1,
+    "tactics": 17,
+    "sentences": 9
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t487"
+  },
+  {
+   "project": "zfc",
+   "path": "zfc.v",
+   "line": 737,
+   "human_tactics": 36,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t488"
+  },
+  {
+   "project": "zfc",
+   "path": "zfc.v",
+   "line": 1111,
+   "human_tactics": 128,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t489"
+  },
+  {
+   "project": "zfc",
+   "path": "zfc.v",
+   "line": 1236,
+   "human_tactics": 24,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t490"
+  },
+  {
+   "project": "zfc",
+   "path": "zfc.v",
+   "line": 1411,
+   "human_tactics": 11,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t491"
+  },
+  {
+   "project": "zfc",
+   "path": "zfc.v",
+   "line": 1515,
+   "human_tactics": 32,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t492"
+  },
+  {
+   "project": "zfc",
+   "path": "zfc.v",
+   "line": 1647,
+   "human_tactics": 5,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t493"
+  },
+  {
+   "project": "zorns-lemma",
+   "path": "EnsemblesSpec.v",
+   "line": 14,
+   "human_tactics": 9,
+   "every": {
+    "proved": true,
+    "seconds": 234.2,
+    "tactics": 9,
+    "sentences": 6
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "every",
+   "cell": "multi-step",
+   "id": "t494"
+  },
+  {
+   "project": "zorns-lemma",
+   "path": "IndexedFamilies.v",
+   "line": 64,
+   "human_tactics": 9,
+   "every": {
+    "proved": true,
+    "seconds": 10.0,
+    "tactics": 10,
+    "sentences": 5
+   },
+   "first": {
+    "proved": true,
+    "seconds": 142.1,
+    "tactics": 8,
+    "sentences": 8
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t495"
+  },
+  {
+   "project": "zorns-lemma",
+   "path": "Quotients.v",
+   "line": 158,
+   "human_tactics": 6,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t496"
+  },
+  {
+   "project": "zorns-lemma",
+   "path": "Quotients.v",
+   "line": 225,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 7.9,
+    "tactics": 5,
+    "sentences": 4
+   },
+   "first": {
+    "proved": true,
+    "seconds": 31.7,
+    "tactics": 4,
+    "sentences": 4
+   },
+   "no_lemmas": true,
+   "no_proofs": true,
+   "outcome": "both",
+   "cell": null,
+   "id": "t497"
+  },
+  {
+   "project": "zorns-lemma",
+   "path": "Quotients.v",
+   "line": 341,
+   "human_tactics": 4,
+   "every": {
+    "proved": true,
+    "seconds": 10.0,
+    "tactics": 5,
+    "sentences": 5
+   },
+   "first": {
+    "proved": true,
+    "seconds": 264.0,
+    "tactics": 5,
+    "sentences": 5
+   },
+   "no_lemmas": true,
+   "no_proofs": false,
+   "outcome": "both",
+   "cell": null,
+   "id": "t498"
+  },
+  {
+   "project": "zorns-lemma",
+   "path": "WellOrders.v",
+   "line": 64,
+   "human_tactics": 39,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t499"
+  },
+  {
+   "project": "zorns-lemma",
+   "path": "ZornsLemma.v",
+   "line": 244,
+   "human_tactics": 20,
+   "every": {
+    "proved": false
+   },
+   "first": {
+    "proved": false
+   },
+   "no_lemmas": false,
+   "no_proofs": false,
+   "outcome": "neither",
+   "cell": null,
+   "id": "t500"
+  }
+ ],
+ "saved_case": "t057",
+ "data_sha256": "8963839119743b90938ff5301db5ccc14847be1f168eac79a4aca3cc84ef2e9a"
+}

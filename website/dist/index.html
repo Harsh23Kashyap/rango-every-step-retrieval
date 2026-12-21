@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Rango re-scored: reproducing per-step proof retrieval</title>
+  <meta name="description" content="Rango (ICSE 2025) re-scored from its released outputs: every-step proves 150 of 500 theorems, first-step-only 111; 11 of the 50 wins are one-sentence proofs.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="tech">
+  <meta name="theme-color" content="#fcfaf8">
+  <meta property="og:title" content="Rango re-scored: reproducing per-step proof retrieval">
+  <meta property="og:description" content="The released every-step Rango run proves 150 of 500 theorems and the first-step-only run 111; 11 of the 50 every-step-only wins are one-sentence proofs.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://rango-every-step-retrieval.pages.dev/share.png">
+  <meta property="og:url" content="https://rango-every-step-retrieval.pages.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://rango-every-step-retrieval.pages.dev/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>try{var p=JSON.parse(localStorage.getItem("rango-every-step-prefs")||"{}").theme}catch(e){p=null}document.documentElement.dataset.theme=(p==="dark"||p==="light")?p:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.classList.add("m-enter");setTimeout(function(){document.documentElement.classList.add("m-enter-done")},700)</script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <script type="module" crossorigin src="/assets/main-Cvk15i4Z.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-t6yA-b60.css">
+  <link rel="preload" href="./assets/martian-mono-latin-wght-normal-5W32yIyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/literata-latin-wght-normal-DLxlUchJ.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <!-- deal (tasteskill): kind tech; hero collage (the theorem sheet in a frame on the right); moment pinned-chapters on #method; palette and type fixed by the design registry claim (see TASTE_REVIEW.md) -->
+  <header class="nav">
+    <div class="wrap nav__bar">
+      <a class="skip skip-link" href="#main">Skip to content</a>
+      <a class="nav__logo" href="#top" aria-label="Rango re-scored, back to top"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" class="mark__frame"/><rect x="5" y="5" width="7" height="14" rx="1" class="mark__every"/><rect x="12" y="5" width="7" height="14" rx="1" class="mark__first"/></svg><span>Rango re-scored</span></a>
+      <nav class="nav__links" aria-label="Sections">
+        <a class="nav__link" href="#paper">Paper</a>
+        <a class="nav__link" href="#study">Study</a>
+        <a class="nav__link" href="#sheet">Sheet</a>
+        <a class="nav__link" href="#methods">Methods</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" id="theme" type="button" aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+        <a class="btn btn--primary nav__cta" href="#sheet">Compare the two runs</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="top" data-enter aria-labelledby="hero-h">
+      <div class="wrap"><div class="hero-text grid">
+        <div class="hero__text">
+          <div class="load-line">
+          <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+            <div id="error" class="error-box" role="alert" hidden>
+              <p><strong>The saved results could not be loaded.</strong> The page reads one file, data.json, from this site; the charts, the theorem sheet and the case file need it. Check the connection and press Retry.</p>
+              <button id="retry" class="btn btn--secondary" type="button">Retry</button>
+            </div>
+          </div>
+          <p class="notice">Reproduction study of an ICSE 2025 paper</p>
+          <h1 id="hero-h">Rango's <span class="nb">per-step</span> proof retrieval, <span class="nb">re-scored</span></h1>
+          <p class="lead">Rango writes Coq proofs and retrieves similar proofs again at every step. Its authors also released a run whose proof retriever only queries with the first proof state; we compared the two.</p>
+          <p class="finding" data-claim="C1 C3">On the paper's 500-theorem ablation set, every-step Rango proves 150 and the <span class="nb">first-step-only</span> run 111: <strong>7.8 points more</strong> (95% interval 4.73 to 11.0). The two are separately fine-tuned models.</p>
+          <p class="control" data-claim="C22 C24">11 of the 50 every-step-only wins are one-sentence proofs, where both runs query with the same proof state, against 1 of the 11 first-step-only wins. That part is a 0.2564 share of the gap (95% interval 0.1087 to 0.4286).</p>
+          <figure class="hero__mini frame" data-ui aria-labelledby="mini-cap">
+            <div class="mini" id="hero-mini"><p class="chart-state">Loading the 61 theorems</p></div>
+            <figcaption class="mini__cap" id="mini-cap" data-claim="C22 C24">Dot: a one-sentence proof, where both runs query with the same proof state; a 0.2564 share of the gap (95% interval 0.1087 to 0.4286).</figcaption>
+          </figure>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#sheet">Compare the two runs</a>
+            <a class="btn btn--secondary" href="#method">See the paper's method</a>
+          </div>
+          <div class="saved" id="saved-case" aria-live="polite"></div>
+        </div>
+        <figure class="hero__art stage" aria-labelledby="hero-sheet-h"><div class="frame" data-ui>
+          <div class="frame__head">
+            <p class="frame__title" id="hero-sheet-h">The 500 theorems, one cell each</p>
+            <ul class="legend" aria-label="How to read a cell">
+              <li><span class="key cell" data-o="every" aria-hidden="true"><span class="cell__l"></span><span class="cell__r"></span></span>Left half: every-step proved it</li>
+              <li><span class="key cell" data-o="first" aria-hidden="true"><span class="cell__l"></span><span class="cell__r"></span></span>Right half: first-step-only proved it</li>
+              <li><span class="key cell" data-o="neither" aria-hidden="true"><span class="cell__l"></span><span class="cell__r"></span></span>Outline: neither did</li>
+            </ul>
+          </div>
+          <div class="sheet sheet--hero" id="hero-sheet"><p class="chart-state">Loading the theorem sheet</p></div>
+          <p class="frame__foot" data-claim="C2">100 proved by both runs, 50 only by every-step, 11 only by first-step-only, 339 by neither. Blocks are projects, largest first; CompCert alone holds 278.</p>
+        </div></figure>
+      </div></div>
+    </section>
+
+    <section class="section" id="paper" style="--h: 1; --hm: 2" aria-labelledby="paper-h">
+      <div class="wrap grid">
+        <div class="col-text">
+          <h2 id="paper-h">What the Rango paper set out to do</h2>
+          <p>Thompson, Saavedra, Carrott, Fisher, Sanchez-Stern, Brun, Ferreira, Lerner and First built Rango to write Coq proofs with no human in the loop. Coq checks every attempt, so a proof it accepts is correct by construction. The tools differ in how often they find a proof within 10 minutes.</p>
+          <p>Their idea is to look things up as the proof goes: at each step Rango retrieves proofs and lemmas from the same project and hands them to a fine-tuned language model that writes the next tactic. On CoqStoq's benchmark of 12 projects it proves more theorems than Tactician and Proverbot.</p>
+          <p class="provenance">Paper: <a class="link" href="https://arxiv.org/abs/2412.14063">arXiv 2412.14063v3</a>, ICSE 2025, Distinguished Paper. Counts from its Table II, matched exactly by our re-scoring.</p>
+        </div>
+        <figure class="col-figure frame panel" aria-labelledby="t2-h" data-ui>
+          <h3 id="t2-h">Theorems proved, full benchmark of 10,396</h3>
+          <div id="tools-chart" class="chart"><p class="chart-state">Loading the chart</p></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="method" data-moment="pinned-chapters" style="--hm: 2" aria-labelledby="method-h">
+      <div class="wrap mo-pc__grid">
+        <div class="mo-pc__text">
+          <h2 id="method-h">How Rango writes a proof</h2>
+          <ol class="mo-pc__steps">
+            <li class="mo-pc__step">
+              <h3>Rango retrieves proofs and lemmas</h3>
+              <p>BM-25 ranks proofs from earlier in the file and its dependencies against the current proof state; TF-IDF ranks lemma statements. The first-step-only run keeps the initial state as its proof query.</p>
+              <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="Drawing: the current proof state is matched against a bank of earlier proofs, and the closest four are ranked by score.">
+                <svg viewBox="0 0 400 300" class="fig">
+                  <rect x="16" y="24" width="176" height="120" rx="8" class="fig-box"/>
+                  <text x="30" y="50" class="fig-label">proof state</text>
+                  <rect x="30" y="64" width="110" height="8" rx="2" class="fig-line"/>
+                  <rect x="30" y="82" width="86" height="8" rx="2" class="fig-line"/>
+                  <rect x="30" y="100" width="120" height="8" rx="2" class="fig-ink"/>
+                  <rect x="30" y="118" width="64" height="8" rx="2" class="fig-line"/>
+                  <path d="M192 84 H206" class="fig-arrow"/>
+                  <path d="M200 78 L208 84 L200 90" class="fig-arrow"/>
+                  <text x="216" y="40" class="fig-label">proof bank, ranked</text>
+                  <rect x="216" y="54" width="170" height="34" rx="6" class="fig-hit"/>
+                  <rect x="228" y="66" width="104" height="10" rx="2" class="fig-every"/>
+                  <rect x="216" y="98" width="170" height="34" rx="6" class="fig-box"/>
+                  <rect x="228" y="110" width="80" height="10" rx="2" class="fig-line"/>
+                  <rect x="216" y="142" width="170" height="34" rx="6" class="fig-box"/>
+                  <rect x="228" y="154" width="58" height="10" rx="2" class="fig-line"/>
+                  <rect x="216" y="186" width="170" height="34" rx="6" class="fig-box"/>
+                  <rect x="228" y="198" width="36" height="10" rx="2" class="fig-line"/>
+                  <rect x="16" y="168" width="176" height="104" rx="8" class="fig-box"/>
+                  <text x="30" y="194" class="fig-label">first-step-only</text>
+                  <rect x="30" y="208" width="110" height="8" rx="2" class="fig-first"/>
+                  <text x="30" y="238" class="fig-small">query fixed</text>
+                  <text x="30" y="256" class="fig-small">at step one</text>
+                </svg>
+              </figure>
+            </li>
+            <li class="mo-pc__step">
+              <h3>Rango's model writes one tactic</h3>
+              <p>A fine-tuned DeepSeek-Coder model of 1.3B parameters reads the retrieved text, the theorem and the proof so far, and samples the next tactic.</p>
+              <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="Drawing: retrieved proofs, lemmas and the proof so far feed one model, which outputs one tactic.">
+                <svg viewBox="0 0 400 300" class="fig">
+                  <rect x="16" y="30" width="176" height="56" rx="8" class="fig-box"/>
+                  <text x="30" y="63" class="fig-label">retrieved proofs</text>
+                  <rect x="16" y="104" width="176" height="56" rx="8" class="fig-box"/>
+                  <text x="30" y="137" class="fig-label">lemmas</text>
+                  <rect x="16" y="178" width="176" height="56" rx="8" class="fig-box"/>
+                  <text x="30" y="211" class="fig-label">proof so far</text>
+                  <path d="M192 58 C210 58 206 132 222 132" class="fig-arrow"/>
+                  <path d="M192 132 H222" class="fig-arrow"/>
+                  <path d="M192 206 C210 206 206 132 222 132" class="fig-arrow"/>
+                  <rect x="224" y="96" width="92" height="72" rx="10" class="fig-hit"/>
+                  <text x="244" y="137" class="fig-label">model</text>
+                  <path d="M316 132 H338" class="fig-arrow"/>
+                  <path d="M332 126 L340 132 L332 138" class="fig-arrow"/>
+                  <rect x="342" y="116" width="50" height="32" rx="6" class="fig-every"/>
+                  <text x="224" y="200" class="fig-small">one tactic per call</text>
+                </svg>
+              </figure>
+            </li>
+            <li class="mo-pc__step">
+              <h3>Coq checks each Rango tactic</h3>
+              <p>Coq accepts the tactic, rejects it, which starts a fresh attempt from an empty proof, or reports no goals left. The loop runs until a proof is found or 10 minutes pass.</p>
+              <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="Drawing: Coq checks the tactic; accepted means the next step, rejected means a new attempt, no goals left means the proof is found.">
+                <svg viewBox="0 0 400 300" class="fig">
+                  <rect x="16" y="112" width="86" height="40" rx="6" class="fig-every"/>
+                  <text x="30" y="137" class="fig-on">tactic</text>
+                  <path d="M102 132 H124" class="fig-arrow"/>
+                  <path d="M118 126 L126 132 L118 138" class="fig-arrow"/>
+                  <rect x="128" y="96" width="96" height="72" rx="10" class="fig-hit"/>
+                  <text x="160" y="137" class="fig-label">Coq</text>
+                  <path d="M224 114 C256 80 262 60 290 60" class="fig-arrow"/>
+                  <path d="M224 132 H290" class="fig-arrow"/>
+                  <path d="M224 150 C256 184 262 204 290 204" class="fig-arrow"/>
+                  <rect x="290" y="44" width="104" height="32" rx="6" class="fig-box"/>
+                  <text x="300" y="65" class="fig-small">next step</text>
+                  <rect x="290" y="116" width="104" height="32" rx="6" class="fig-box"/>
+                  <text x="300" y="137" class="fig-small">new attempt</text>
+                  <rect x="290" y="188" width="104" height="32" rx="6" class="fig-hit"/>
+                  <text x="300" y="209" class="fig-small">proof found</text>
+                  <text x="128" y="250" class="fig-small">until a proof or the time limit</text>
+                </svg>
+              </figure>
+            </li>
+          </ol>
+        </div>
+        <div class="mo-pc__visuals frame"></div>
+      </div>
+    </section>
+
+    <section class="section" id="reproduction" style="--h: 1; --hm: 2" aria-labelledby="repro-h">
+      <div class="wrap grid">
+        <div class="col-text">
+          <h2 id="repro-h">Rango's Tables II to VIII, re-scored</h2>
+          <p>The authors released one file per system with each theorem's proof (or none) and its search time. We scored them with the rule in their own replication script: a theorem counts as proved when a proof is present and its time is under 600 seconds. No proof search ran on this machine.</p>
+          <p data-claim="C16">Every count in Tables II to VIII came out exactly, and the Fig. 5 length bins match the bars within 1 point. The checks on our own analysis are listed under Methods.</p>
+          <p>The authors' own replication script, Table IX and Fig. 6 stay unrun here: they need a submodule, the proof texts and the paper's full dataset archive.</p>
+        </div>
+        <figure class="col-figure frame panel" aria-labelledby="match-h" data-ui>
+          <h3 id="match-h">The paper's tables against our re-scoring</h3>
+          <dl class="match-list">
+            <div><dt>Table II, three tools</dt> <dd data-claim="C16">3,325, 2,575 and 2,007 of 10,396: exact</dd></div>
+            <div><dt>Table II, combined rows</dt> <dd data-claim="C16">3,866 and 3,724: exact, with the authors' merge rule</dd></div>
+            <div><dt>Tables III to VIII</dt> <dd data-claim="C16">every cell exact</dd></div>
+            <div><dt>Fig. 5, proof-length bins</dt> <dd data-claim="C16">within 1 point of each bar</dd></div>
+            <div><dt>Native proof search</dt> <dd data-claim="C19">not run here: a same-checkpoint rerun of 200 searches is designed, but Coq 8.18 has not yet built on this machine</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="study" style="--h: 1; --hm: 2" aria-labelledby="study-h">
+      <div class="wrap">
+        <div class="grid">
+          <div class="col-text">
+            <h2 id="study-h">Retrieving once against retrieving at every step</h2>
+            <p>The paper's ablations switch retrieval off; none keeps it and stops it from updating. The repository releases one run that does, <code>rango-abl-first-step.json</code>, on the same 500 theorems as Table IV, and the paper does not report it. It is its own fine-tuning run. Its settings are read from the authors' run script; no log of the released run records them.</p>
+            <p data-claim="C4">Under the decision rule in our locally hash-sealed protocol (margin 4.0 points) the label is "every-step better": the interval's lower bound is above 0. The margin came from the design's projected precision; no judgement of what size of gap matters went into it.</p>
+            <p data-claim="C5">For reference, the paper's no-proof-retrieval ablation proves 102 of the same 500 theorems, 9.6 points below Rango, and the first-step-only run a net 9 more (25 against 16, paired). Three separately trained models cannot split the gain into causes.</p>
+          </div>
+          <figure class="col-figure frame panel" aria-labelledby="pair-h" data-ui>
+            <h3 id="pair-h">The 500 Table IV theorems, paired by theorem</h3>
+            <table class="pair" data-claim="C2" aria-labelledby="pair-h">
+              <thead><tr><td></td><th scope="col">First-step-only proved it</th><th scope="col">First-step-only did not</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Every-step proved it</th><td><span class="key cell" data-o="both" aria-hidden="true"><span class="cell__l"></span><span class="cell__r"></span></span><span class="pair__n">100</span> both</td><td class="pair__win"><span class="key cell" data-o="every" aria-hidden="true"><span class="cell__l"></span><span class="cell__r"></span></span><span class="pair__n">50</span> every-step only</td></tr>
+                <tr><th scope="row">Every-step did not</th><td class="pair__win"><span class="key cell" data-o="first" aria-hidden="true"><span class="cell__l"></span><span class="cell__r"></span></span><span class="pair__n">11</span> first-step-only only</td><td><span class="key cell" data-o="neither" aria-hidden="true"><span class="cell__l"></span><span class="cell__r"></span></span><span class="pair__n">339</span> neither</td></tr>
+              </tbody>
+            </table>
+            <p class="pull" data-claim="C2 C26">A file-level sign-flip test, which keeps each file's theorems together, gives p = 4.3e-6 for the 61 discordant theorems. The exact McNemar p of 4.6e-7 treats them as independent and is a description only.</p>
+            <p class="provenance" data-claim="C3">Every interval in the next section is a 95% interval from a bootstrap that resamples source files inside each project (5 resampling streams of 10,000 resamples, pooled). The streams are draws over the released outcomes. No search or training seed varies, so every interval is conditional on the released runs.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="intervals" style="--h: 1; --hm: 2" aria-labelledby="intervals-h">
+      <div class="wrap">
+        <h2 id="intervals-h">Rango's 95% intervals on four theorem sets</h2>
+        <p class="intervals__note">Each row: the difference in percentage points of theorems proved, with its 95% interval. The grey line is 0.</p>
+        <div class="forest-groups" id="forest" data-ui>
+          <p class="chart-state">Loading the interval plot</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="length" style="--h: 1; --hm: 2" aria-labelledby="length-h">
+      <div class="wrap grid">
+        <div class="col-text">
+          <h2 id="length-h">One-sentence wins on the 500-theorem ablation set</h2>
+          <p>When a found proof is one tactic sentence, Rango queried its proof retriever only with the theorem's first proof state, so both runs retrieve the same proofs for it. Updating the query cannot be what won such a theorem.</p>
+          <p data-claim="C22">Of the 50 every-step-only wins, 11 are one-sentence proofs, against 1 of the 11 first-step-only wins: a one-step component of +2.0 points (95% interval 0.75 to 3.46; exact file sign-flip p = 0.0107).</p>
+          <p data-claim="C23 C24">The longer wins give +5.8 points (3.14 to 8.5), which still mixes updating with any checkpoint difference that shows only on longer proofs. The one-step share of the 7.8-point gap is 0.2564 (0.1087 to 0.4286).</p>
+          <p class="provenance" data-claim="C25">Of the 31 theorems every-step proves in one sentence, first-step-only also proves 20; of the 23 first-step-only proves in one sentence, every-step also proves 22. On the 100 theorems both prove, proofs average 3.22 sentences for every-step and 4.15 for first-step-only. The winning proof's length sets the cell; no search trace was read.</p>
+        </div>
+        <figure class="col-figure" aria-labelledby="len-fig-h">
+          <h3 id="len-fig-h">Rango's discordant theorems by the length of the winning proof</h3>
+          <div id="length-chart" class="chart" data-ui><p class="chart-state">Loading the chart</p></div>
+          <div class="split" data-ui data-claim="C22 C23 C24">
+            <p class="split__title" id="split-h">The 7.8-point gap by proof length</p>
+            <div class="split__bar" aria-hidden="true"><span class="split__seg split__seg--one" style="--w: 25.64%"></span><span class="split__seg split__seg--multi" style="--w: 74.36%"></span></div>
+            <div class="split__ci" aria-hidden="true"><span class="split__ci-line" style="--a: 10.87%; --b: 42.86%"></span><span class="split__ci-dot" style="--x: 25.64%"></span></div>
+            <dl class="split__key" aria-labelledby="split-h">
+              <div><dt><span class="split__swatch split__swatch--one" aria-hidden="true"></span>One sentence</dt><dd>+2.0 points (0.75 to 3.46)</dd></div>
+              <div><dt><span class="split__swatch split__swatch--multi" aria-hidden="true"></span>Two or more sentences</dt><dd>+5.8 points (3.14 to 8.5)</dd></div>
+              <div><dt><span class="split__swatch split__swatch--ci" aria-hidden="true"></span>One-step share</dt><dd>0.2564 (0.1087 to 0.4286)</dd></div>
+            </dl>
+            <p class="provenance">Bar: the whole gap. Line: the one-step share's 95% interval. Claims C22 to C24.</p>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="weaker" style="--h: 1; --hm: 2" aria-labelledby="weaker-h">
+      <div class="wrap grid">
+        <div class="col-text">
+          <h2 id="weaker-h">Two checks on the 500-theorem set that did not support our hypothesis</h2>
+          <p data-claim="C7">We expected the gain to grow with proof length. It did not: 6.44 points for theorems whose human proof has 5 or more tactics (n = 357) against 11.19 for 1 to 4 tactics (n = 143). Long minus short is -4.75 points, an interval from -12.87 to 3.17 that contains 0.</p>
+          <p data-claim="C8">The gain is also concentrated. CompCert holds 278 of the 500 theorems and 28 of the 50 every-step-only wins. Seven projects favour every-step, 2 favour first-step-only and 3 tie (sign test p = 0.18, descriptive). Leaving any one project out keeps the success ratio between 1.31 and 1.39.</p>
+          <p>With the one-sentence wins above, both checks run against reading the whole gap as an effect of updating the query at every step.</p>
+        </div>
+        <figure class="col-figure" aria-labelledby="proj-h">
+          <h3 id="proj-h">Proved by project, 500-theorem ablation set</h3>
+          <div id="project-chart" class="chart" data-ui><p class="chart-state">Loading the chart</p></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="headline" style="--h: 1; --hm: 2" aria-labelledby="headline-h">
+      <div class="wrap grid">
+        <div class="col-text">
+          <h2 id="headline-h">The paper's main comparison on the full benchmark</h2>
+          <p data-claim="C9">On the full benchmark of 10,396 theorems, Rango proves 3,325 and Tactician 2,575: a ratio of 1.2913 (95% interval 1.2276 to 1.3641). Rango proves more in 10 of 12 projects, Tactician in 1, with 1 tie (sign test p = 0.012).</p>
+          <p data-claim="C10">CompCert holds 6,091 of the 10,396 theorems (58.6%). Without it the ratio is 1.1742 (1.1039 to 1.2599).</p>
+          <p data-claim="C11 C13">For the 4,389 theorems whose human proof has 10 or more tactics the ratio is 1.4364 (1.2066 to 1.7202). Against Proverbot (2,007) the ratio is 1.6567, and Rango proves more in all 12 projects.</p>
+          <h3>Post-cutoff projects, 1,171 theorems</h3>
+          <p data-claim="C14">On the 2 projects created after the model's training cutoff, Rango proves 352 and Tactician 331 of 1,171: a difference of 1.79 points whose interval, -2.9 to 7.99, contains 0 (exact file sign-flip p = 0.53, over bb5's 24 files and pnvrocqlib's 21). The lead over Tactician there is not resolved.</p>
+        </div>
+        <figure class="col-figure" aria-labelledby="t2p-h">
+          <h3 id="t2p-h">Rango and Tactician by project, full benchmark</h3>
+          <div id="table2-chart" class="chart" data-ui><p class="chart-state">Loading the chart</p></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="methods" style="--h: 1" aria-labelledby="methods-h">
+      <div class="wrap">
+        <h2 id="methods-h">Methods and sources for the Rango study</h2>
+        <p class="methods__intro">Every number on this page comes from the released per-theorem files at commit 0fd949a, scored with the authors' rule: proved when a proof exists and its time is under 600 s. Each claim id on the page points to its evidence in the list below.</p>
+        <div class="disclosures">
+          <details>
+            <summary>What was replicated, what we measured, what the sheet does</summary>
+            <div class="details__body">
+              <p><strong>Replicated:</strong> the paper's Tables II to VIII and Fig. 5, re-scored from the released per-theorem outputs with the authors' rule. This checks the scoring and the statistics. Whether a fresh proof search gives the same outputs stays open.</p>
+              <p><strong>Extended and measured:</strong> the unreported first-step-only run against every-step Rango on the Table IV set, paired by theorem, with a margin fixed in advance, a file-cluster bootstrap inside each project, a mechanism check by human proof length, a per-project sign test and leave-one-project-out ratios; then, under a second locally hash-sealed amendment, the split of the gap by the length of the winning proof, a file-level sign-flip test, intervals with each theorem as its own unit and a check for many intervals at once; and the same paired treatment of the paper's headline and of three smaller gaps.</p>
+              <p><strong>The application:</strong> the theorem sheet draws every theorem of the Table IV set from the released files. For each it shows both runs' outcomes, the found proofs' times, sentence and tactic counts, the human proof's tactic count, the paper's two ablations and, for a theorem only one run proved, whether the winning proof is one sentence. It writes a case file with the data hash and claim ids, and it shows no proof text.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Method and statistics</summary>
+            <div class="details__body">
+              <p>Scoring: proved when the released proof is present and its time is under 600 seconds, as in the authors' <code>scripts/replicate.py</code>; combined rows take the shorter time of the two tools.</p>
+              <p data-claim="C3">Intervals: source files are resampled with replacement inside each of the 12 projects, because theorems in one file share definitions and retrieved proofs. The 5 resampling streams of 10,000 resamples are draws over fixed outcomes, so every interval is conditional on the released runs and on these projects.</p>
+              <p data-claim="C26">Tests: the file-level sign-flip test flips the sign of each file's net difference, and its p values are exact; 52 of the 216 files have a nonzero net difference in the primary. Treating each theorem as its own unit gives a primary interval of 4.8 to 10.8. McNemar p values treat theorems as independent and are descriptions only.</p>
+              <p data-claim="C30">Proof length: a found proof's sentences are counted with comments removed, leaving out the Proof and Qed lines. Counting by lines instead agrees on 105 of 261 found proofs and moves 68 of them between cells, because found proofs often put several sentences on one line; the sentence rule, fixed before the run, stays primary.</p>
+              <p data-claim="C27">Many intervals at once: at the Bonferroni level for the first version's 22 intervals (99.77%), the primary is 3.07 to 12.76 and the post-cutoff difference -5.22 to 11.03. The only interval that then reaches 0, after excluding it at 95%, is the 1-to-4-tactic stratum of the mechanism check.</p>
+              <p data-claim="C17 C28">Second implementations, written by the same author from the protocol texts and the raw released files and importing none of the analysis code, passed 341 of 341 checks for the first version and 384 of 384 for the amendment, and rejected 15 of 15 and 21 of 21 planted corruptions. The amendment's has its own random draws: 0.74 to 3.47 for the one-step component and 3.16 to 8.48 for the longer wins.</p>
+              <p data-claim="C18 C29">Clean reruns in fresh environments reproduced 592 extension and 301 baseline values of the first version, interval bounds within 0.01, and 402 values of the amendment with 0 differences; 29 of 29 tests passed.</p>
+              <p>Registration: the protocol and the amendment were each locally hash-sealed with their code before they ran, and the first-step outcomes were not read before the first seal. The seals are local hashes; no outside registry holds them.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Limits</summary>
+            <div class="details__body">
+              <p>One fine-tuning run per configuration and one stochastic search per theorem per system. Nothing released measures how far two searches or two training runs of one configuration differ, so no part of the 7.8 points is credited to updating the query.</p>
+              <p>The first-step-only run's settings (the same proof retrieval, lemma retrieval and time limit as Rango's) come from the authors' run script at commit 0fd949a; no log or manifest of the released run states them.</p>
+              <p data-claim="C6">The first version of this study used two released Rango files on the paper's Table V set as a yardstick for run-to-run noise. That is withdrawn. They prove 160 and 170 of 500 and disagree on 36 theorems, -2.0 points (95% interval -3.99 to 0.0), but the second file's configuration is known only from its name and 170 matches no Table V cell.</p>
+              <p>The winning proof's length sets the one-step cell, and no search trace was read: within 600 seconds, time spent on longer attempts also changes how many first sentences each run samples.</p>
+              <p>The intervals say how stable a result is to the choice of files within these 12 projects. How a result would carry to other Coq projects is outside what they measure. The released files embed proof text from the benchmark projects, which keep their own licences, so this page shows identifiers, outcomes and counts only.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Evidence: every claim on this page</summary>
+            <div class="details__body">
+              <ol class="claims" id="claims-list"><li>Loading the claims</li></ol>
+            </div>
+          </details>
+          <details>
+            <summary>Sources and licences</summary>
+            <div class="details__body">
+              <ul class="sources">
+                <li>Paper: Thompson et al., "Rango: Adaptive Retrieval-Augmented Proving for Automated Software Verification", ICSE 2025, <a class="link" href="https://arxiv.org/abs/2412.14063">arXiv 2412.14063v3</a>, DOI <a class="link" href="https://doi.org/10.1109/ICSE55347.2025.00161">10.1109/ICSE55347.2025.00161</a>.</li>
+                <li>Released outputs: <a class="link" href="https://github.com/rkthomps/coq-modeling">github.com/rkthomps/coq-modeling</a>, commit 0fd949a, MIT licence. Benchmark projects keep their own licences; no proof text is reproduced here.</li>
+                <li>Fonts: Martian Mono (Evil Martians) and Literata (TypeTogether), both SIL Open Font License 1.1, self-hosted. Icons: Lucide, ISC licence.</li>
+                <li>Method section motion: the pinned-chapters moment from tasteskill, MIT licence.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>What was not run</summary>
+            <div class="details__body">
+              <p data-claim="C19">A same-checkpoint rerun is designed but has not run: Rango's checkpoint-54500 with only the query state toggled, on 20 of the 61 discordant theorems, seeds 1 to 5 in both arms, 200 searches. It needs Coq 8.18, built here without Docker; two attempts have failed so far, once on downloads during a network outage and once in the configure step of its core package. No proof search ran on this machine, so the released-output audit above is what this study delivers.</p>
+              <p>The authors' own replication script, Table IX and Fig. 6 also stay unrun here (see the re-scoring section).</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="section app" id="sheet" style="--h: 2" aria-labelledby="sheet-h">
+      <div class="wrap">
+        <h2 id="sheet-h">A theorem sheet for comparing the two runs</h2>
+        <p class="intro">Pick a theorem to see what each run did with it, how long the found proofs are and what the paper's ablations did. Arrow keys move through the sheet. Download the case file to keep the record; <code>tools/check_export.py</code> checks it against this page's data.</p>
+        <div class="filters" role="group" aria-labelledby="filter-h">
+          <span id="filter-h" class="filters__label">Show</span>
+          <div class="chips" id="outcome-chips" role="radiogroup" aria-label="Outcome"></div>
+          <label class="select"><span>Project</span><select id="project-select"><option value="all">All projects</option></select></label>
+        </div>
+        <div class="app__grid">
+          <div class="app__sheet frame">
+            <ul class="legend sheet-key" aria-label="How to read a cell">
+              <li><span class="key cell" data-o="every" aria-hidden="true"><span class="cell__l"></span><span class="cell__r"></span></span>Left half: every-step</li>
+              <li><span class="key cell" data-o="first" aria-hidden="true"><span class="cell__l"></span><span class="cell__r"></span></span>Right half: first-step-only</li>
+              <li><span class="key cell" data-o="every" data-cell="one-step" aria-hidden="true"><span class="cell__l"></span><span class="cell__r"></span></span>Dot: a one-sentence win</li>
+            </ul>
+            <p class="shown" id="shown-count" aria-live="polite"></p>
+            <div class="sheet sheet--app" id="app-sheet" data-ui><p class="chart-state">Loading the theorem sheet</p></div>
+          </div>
+          <div class="app__side">
+            <section class="case frame" id="case" data-ui aria-labelledby="case-h" aria-live="polite">
+              <h3 id="case-h">Selected theorem</h3>
+              <div id="case-body"><p class="chart-state">Loading the case</p></div>
+            </section>
+            <section class="tally" aria-labelledby="tally-h">
+              <h3 id="tally-h">Rango project tally</h3>
+              <p class="tally__note">Every-step against first-step-only, theorems proved in each project.</p>
+              <div class="replay">
+                <button class="btn btn--secondary btn--icon" id="play" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Replay the project tally</button>
+                <button class="btn btn--secondary btn--icon" id="pause" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>Pause</button>
+                <button class="btn btn--secondary btn--icon" id="reset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Start over</button>
+                <p class="replay__state" id="playstate" role="status">Showing the full tally</p>
+              </div>
+              <div class="scroll-region" role="region" aria-label="Project tally table" tabindex="0">
+                <table class="tally__table" id="tally-table"><caption class="sr">Theorems proved per project by each run</caption><thead><tr><th scope="col">Project</th><th scope="col">Every-step</th><th scope="col">First-step-only</th><th scope="col">Theorems</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+              </div>
+            </section>
+            <div class="export">
+              <button class="btn btn--secondary btn--icon" id="export" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download the case file</button>
+              <p class="export__status" id="export-status" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer closing" style="--h: 1; --hm: 2" aria-labelledby="close-h">
+    <div class="wrap closing__wrap">
+      <div class="closing__row">
+      <div class="closing__cta">
+        <h2 id="close-h">Check any theorem against the released files</h2>
+        <p class="closing__line">The case file carries the data file's hash and the claim ids, and <code>tools/check_export.py</code> accepts it only when every field matches this page's data.</p>
+        <a class="btn btn--primary closing__btn" href="#sheet">Compare the two runs</a>
+      </div>
+      <figure class="closing__file frame" aria-labelledby="file-h" data-ui>
+        <h3 id="file-h">Case file fields for the saved theorem</h3>
+        <dl class="file-fields" id="file-fields"><div><dt>kind</dt><dd>loading</dd></div></dl>
+      </figure>
+      </div>
+      <div class="closing__links">
+        <nav class="closing__nav" aria-label="Sections, again">
+          <a href="#paper">Paper</a> <a href="#study">Study</a> <a href="#methods">Methods</a> <a href="#sheet">Sheet</a>
+          <a href="https://arxiv.org/abs/2412.14063">arXiv 2412.14063v3</a> <a href="https://github.com/rkthomps/coq-modeling">Released outputs</a>
+        </nav>
+        <div class="footer__grid">
+          <div>
+            <p>Study and website by Harsh Kashyap.</p>
+            <p>An independent study of "Rango: Adaptive Retrieval-Augmented Proving for Automated Software Verification" (ICSE 2025); not affiliated with or endorsed by its authors.</p>
+          </div>
+          <div class="footer__meta">
+            <p id="data-hash">Data file: loading</p>
+            <p>This page asks search engines not to index it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  <p><a href="/source/">Download the source and saved evidence</a></p>
+</footer>
+</body>
+</html>
