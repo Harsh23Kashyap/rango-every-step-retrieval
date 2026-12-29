@@ -1,5 +1,9 @@
 # Rango re-scored: does retrieving proofs at every step matter?
 
+[Open the website](https://harsh-rango-proof-retrieval.dhruv249983.chatgpt.site) · [Browse the source](https://github.com/Harsh23Kashyap/rango-every-step-retrieval)
+
+**Project guide:** [Results and limitations](FINDINGS.md) · [Study plan](PROTOCOL.md) · [Website setup](website/README.md) · [Release notes](SOURCE_RELEASE_NOTES.md)
+
 An independent study of "Rango: Adaptive Retrieval-Augmented Proving for Automated Software Verification" (Thompson, Saavedra, Carrott, Fisher, Sanchez-Stern, Brun, Ferreira, Lerner and First, ICSE 2025, arXiv 2412.14063, DOI 10.1109/ICSE55347.2025.00161); not affiliated with or endorsed by its authors.
 
 Study and website by Harsh Kashyap.
