@@ -1,5 +1,7 @@
 # Ideas
 
+> **Historical study plan.** This document records the original question and planned interpretations. Read [FINDINGS.md](FINDINGS.md) and [AMENDMENT-1.md](AMENDMENT-1.md) for the current conclusions. The 150-versus-111 result compares separately fine-tuned checkpoints; its interval does not isolate the effect of updating retrieval. The proposed “noise floor” interpretation of two released files was withdrawn because the second configuration could not be established. No same-checkpoint proof-search experiment has been completed. The original plan is retained below for provenance.
+
 ## Candidates
 
 1. Per-step retrieval against first-step-only retrieval. Paired, file-clustered comparison of Rango with the released but unreported `first-step` run on the 500 Table IV theorems, with a length stratum to test the mechanism. Cost: minutes, released outputs only.

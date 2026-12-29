@@ -1,5 +1,7 @@
 # Gap
 
+> **Historical study plan.** This document records the original question and planned interpretations. Read [FINDINGS.md](FINDINGS.md) and [AMENDMENT-1.md](AMENDMENT-1.md) for the current conclusions. The 150-versus-111 result compares separately fine-tuned checkpoints; its interval does not isolate the effect of updating retrieval. The proposed “noise floor” interpretation of two released files was withdrawn because the second configuration could not be established. No same-checkpoint proof-search experiment has been completed. The original plan is retained below for provenance.
+
 ## Demonstrated
 
 - Rango, a Coq proof synthesizer, retrieves similar proofs (BM-25 over proof-state identifiers) and lemmas (TF-IDF) from the current project at each proof step and feeds them to a fine-tuned DeepSeek-Coder 1.3B model inside a rollout search with a 10 minute timeout.
