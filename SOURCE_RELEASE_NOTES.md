@@ -7,3 +7,7 @@ Upstream released result files are fetched separately at the pinned commit liste
 Publication copies redact workstation paths and exclude private execution receipts. Original scientific files and seals remain unchanged in the private archive. Publication hash mappings, if needed, verify exact publication copies without resealing historical records.
 
 No same-checkpoint proof-search rerun, Coq toolchain build, or new inference was performed for publication. Private contact/outreach files, installed dependencies and working design files are excluded. The complete source archive retains every released file; the compact ZIP omits only the screenshots listed on its download page. The example site URL is a predeployment placeholder, not a live-site claim.
+
+## Website copy and interaction review
+
+Shortened the loading message, headings and comparison description without changing the reported results. The first-step-only outcome filter now reads “First-step-only wins.” Enabling reduced motion during a replay stops playback and shows the complete tally. The canonical and social URLs point to the deployed site. Saved data, claims, styles and scientific source files are unchanged. Browser checks cover theorem selection, filters, keyboard navigation, downloads and replay at desktop and phone widths; they are not a complete accessibility or performance audit.

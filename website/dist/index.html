@@ -12,17 +12,17 @@
   <meta property="og:title" content="Rango re-scored: reproducing per-step proof retrieval">
   <meta property="og:description" content="The released every-step Rango run proves 150 of 500 theorems and the first-step-only run 111; 11 of the 50 every-step-only wins are one-sentence proofs.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rango-every-step-retrieval.pages.dev/share.png">
-  <meta property="og:url" content="https://rango-every-step-retrieval.pages.dev/">
+  <meta property="og:image" content="https://harsh-rango-proof-retrieval.dhruv249983.chatgpt.site/share.png">
+  <meta property="og:url" content="https://harsh-rango-proof-retrieval.dhruv249983.chatgpt.site/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://rango-every-step-retrieval.pages.dev/">
+  <link rel="canonical" href="https://harsh-rango-proof-retrieval.dhruv249983.chatgpt.site/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>try{var p=JSON.parse(localStorage.getItem("rango-every-step-prefs")||"{}").theme}catch(e){p=null}document.documentElement.dataset.theme=(p==="dark"||p==="light")?p:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.classList.add("m-enter");setTimeout(function(){document.documentElement.classList.add("m-enter-done")},700)</script>
   <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-  <script type="module" crossorigin src="/assets/main-Cvk15i4Z.js"></script>
+  <script type="module" crossorigin src="/assets/main-DDm6Setw.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/main-t6yA-b60.css">
-  <link rel="preload" href="./assets/martian-mono-latin-wght-normal-5W32yIyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/literata-latin-wght-normal-DLxlUchJ.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/martian-mono-latin-wght-normal-5W32yIyr.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
   <!-- deal (tasteskill): kind tech; hero collage (the theorem sheet in a frame on the right); moment pinned-chapters on #method; palette and type fixed by the design registry claim (see TASTE_REVIEW.md) -->
@@ -50,7 +50,7 @@
           <div class="load-line">
           <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
             <div id="error" class="error-box" role="alert" hidden>
-              <p><strong>The saved results could not be loaded.</strong> The page reads one file, data.json, from this site; the charts, the theorem sheet and the case file need it. Check the connection and press Retry.</p>
+              <p><strong>The saved results could not be loaded.</strong> Check your connection and press Retry to load the charts and theorem sheet.</p>
               <button id="retry" class="btn btn--secondary" type="button">Retry</button>
             </div>
           </div>
@@ -304,14 +304,15 @@
 
     <section class="section" id="methods" style="--h: 1" aria-labelledby="methods-h">
       <div class="wrap">
-        <h2 id="methods-h">Methods and sources for the Rango study</h2>
+        <h2 id="methods-h">Methods and sources</h2>
         <p class="methods__intro">Every number on this page comes from the released per-theorem files at commit 0fd949a, scored with the authors' rule: proved when a proof exists and its time is under 600 s. Each claim id on the page points to its evidence in the list below.</p>
         <div class="disclosures">
           <details>
-            <summary>What was replicated, what we measured, what the sheet does</summary>
+            <summary>What we checked and what the sheet shows</summary>
             <div class="details__body">
               <p><strong>Replicated:</strong> the paper's Tables II to VIII and Fig. 5, re-scored from the released per-theorem outputs with the authors' rule. This checks the scoring and the statistics. Whether a fresh proof search gives the same outputs stays open.</p>
-              <p><strong>Extended and measured:</strong> the unreported first-step-only run against every-step Rango on the Table IV set, paired by theorem, with a margin fixed in advance, a file-cluster bootstrap inside each project, a mechanism check by human proof length, a per-project sign test and leave-one-project-out ratios; then, under a second locally hash-sealed amendment, the split of the gap by the length of the winning proof, a file-level sign-flip test, intervals with each theorem as its own unit and a check for many intervals at once; and the same paired treatment of the paper's headline and of three smaller gaps.</p>
+              <p><strong>Additional comparisons:</strong> the unreported first-step-only run against every-step Rango on the Table IV set, paired by theorem, with a margin fixed in advance, a file-cluster bootstrap inside each project, a mechanism check by human proof length, a per-project sign test and leave-one-project-out ratios.</p>
+              <p>A second locally hash-sealed amendment covered the split of the gap by the length of the winning proof, a file-level sign-flip test, intervals with each theorem as its own unit and a check for many intervals at once; and the same paired treatment of the paper's headline and of three smaller gaps.</p>
               <p><strong>The application:</strong> the theorem sheet draws every theorem of the Table IV set from the released files. For each it shows both runs' outcomes, the found proofs' times, sentence and tactic counts, the human proof's tactic count, the paper's two ablations and, for a theorem only one run proved, whether the winning proof is one sentence. It writes a case file with the data hash and claim ids, and it shows no proof text.</p>
             </div>
           </details>
@@ -325,7 +326,7 @@
               <p data-claim="C27">Many intervals at once: at the Bonferroni level for the first version's 22 intervals (99.77%), the primary is 3.07 to 12.76 and the post-cutoff difference -5.22 to 11.03. The only interval that then reaches 0, after excluding it at 95%, is the 1-to-4-tactic stratum of the mechanism check.</p>
               <p data-claim="C17 C28">Second implementations, written by the same author from the protocol texts and the raw released files and importing none of the analysis code, passed 341 of 341 checks for the first version and 384 of 384 for the amendment, and rejected 15 of 15 and 21 of 21 planted corruptions. The amendment's has its own random draws: 0.74 to 3.47 for the one-step component and 3.16 to 8.48 for the longer wins.</p>
               <p data-claim="C18 C29">Clean reruns in fresh environments reproduced 592 extension and 301 baseline values of the first version, interval bounds within 0.01, and 402 values of the amendment with 0 differences; 29 of 29 tests passed.</p>
-              <p>Registration: the protocol and the amendment were each locally hash-sealed with their code before they ran, and the first-step outcomes were not read before the first seal. The seals are local hashes; no outside registry holds them.</p>
+              <p>Protocol seals: the protocol and the amendment were each locally hash-sealed with their code before they ran, and the first-step outcomes were not read before the first seal. The seals are local hashes; no outside registry holds them.</p>
             </div>
           </details>
           <details>

@@ -22,7 +22,7 @@ const app = $("#main");
 const OUTCOME_CHIPS: [Filter["outcome"], string][] = [
   ["all", "All outcomes"],
   ["every", "Every-step only"],
-  ["first", "First-step-only only"],
+  ["first", "First-step-only wins"],
   ["both", "Both runs"],
   ["neither", "Neither run"],
   ["short", "One-sentence wins"],
@@ -338,6 +338,12 @@ $("#play").addEventListener("click", () => {
   if (reducedMotion.matches) { replayStep(state.data, 0, true); $("#playstate").textContent = "Reduced motion: showing the full tally at once"; return; }
   state.play.reset();
   state.play.play();
+});
+reducedMotion.addEventListener("change", () => {
+  if (!state || !reducedMotion.matches) return;
+  state.play.pause();
+  replayStep(state.data, 0, true);
+  $("#playstate").textContent = "Reduced motion: showing the full tally at once";
 });
 $("#pause").addEventListener("click", () => state?.play.pause());
 $("#reset").addEventListener("click", () => {
