@@ -15,3 +15,7 @@ Shortened the loading message, headings and comparison description without chang
 ## Proof-length chart keyboard access
 
 The 61 discordant theorem cells are native buttons with descriptive names. Tab enters the chart; arrow keys, Home and End move between theorems; Enter or Space opens a case and moves focus to its heading. The chart retains its original data, grouping and appearance. Local checks cover all 61 chart selections, 500 main-sheet selections, filters, replay, theme persistence and 24 checked case downloads. This is a focused interaction repair, not a full spoken screen-reader certification.
+
+## Case-file consistency checks
+
+The download checker now requires the selected theorem's own project tally, the case export's claim list and the saved source and scoring descriptions. Malformed filters and theorem identifiers produce explained validation failures. Previously a valid tally from another project or an unrelated known claim could pass; malformed filters could cause a traceback. Checks covered 73 valid cases across all 12 projects and six filters, plus 19 malformed or inconsistent files. The website's saved data and research results are unchanged.

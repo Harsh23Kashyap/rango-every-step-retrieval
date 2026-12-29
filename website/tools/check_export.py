@@ -14,6 +14,9 @@ DEFAULT_DATA = [os.path.join(HERE, "..", "dist", "data.json"), os.path.join(HERE
 KIND = "rango-every-step-case-file"
 OUTCOMES = {"both", "every", "first", "neither"}
 FILTERS = OUTCOMES | {"all", "short"}  # short: the one-sentence wins (discordant theorems in the one-step cell)
+CASE_CLAIMS = ["C1", "C2", "C3", "C20", "C22"]
+SCORING = "proved when a proof is present and its time is under 600 s"
+SENTENCES = "comments removed; the Proof and Qed lines not counted (AMENDMENT-1.md)"
 
 
 def in_filter(case, flt):
@@ -40,6 +43,8 @@ def main():
             exp = json.load(f)
     except (OSError, json.JSONDecodeError) as e:
         sys.exit(f"FAIL cannot read {a.file}: {e}")
+    if not isinstance(exp, dict):
+        sys.exit("FAIL case file must be a JSON object")
 
     problems = []
     if exp.get("schema") != 1 or exp.get("kind") != KIND:
@@ -49,25 +54,35 @@ def main():
     if exp.get("package_version") != data["package_version"]:
         problems.append("package_version differs")
     known = {c["id"] for c in data["claims"]}
-    ids = exp.get("claim_ids") or []
-    if not ids or any(i not in known for i in ids):
-        problems.append(f"claim ids missing or unknown: {ids}")
+    ids = exp.get("claim_ids")
+    if ids != CASE_CLAIMS or any(i not in known for i in CASE_CLAIMS):
+        problems.append("claim_ids differs from the case export's claim list")
+    for field, expected in (("source", data["source"]), ("scoring", SCORING), ("sentences", SENTENCES)):
+        if exp.get(field) != expected:
+            problems.append(f"{field} differs from this site's export provenance")
 
     cases = {c["id"]: c for c in data["cases"]}
     selected = exp.get("selected")
-    if not isinstance(selected, dict) or cases.get(selected.get("id")) != selected:
+    selected_id = selected.get("id") if isinstance(selected, dict) else None
+    if not isinstance(selected_id, str) or cases.get(selected_id) != selected:
         problems.append("the selected theorem differs from data.json")
     shown = exp.get("shown_ids", [])
-    if any(i not in cases for i in shown):
+    if not isinstance(shown, list) or any(not isinstance(i, str) or i not in cases for i in shown):
         problems.append("shown_ids names a theorem that is not in data.json")
     flt = exp.get("filter", {})
-    want = [c["id"] for c in data["cases"] if in_filter(c, flt)]
-    if flt.get("outcome", "all") not in FILTERS or shown != want:
-        problems.append("shown_ids does not match the filter it records")
     projects = {p["project"]: p for p in data["projects"]}
+    if (not isinstance(flt, dict) or not isinstance(flt.get("outcome"), str)
+            or flt["outcome"] not in FILTERS or not isinstance(flt.get("project"), str)
+            or flt["project"] not in projects.keys() | {"all"}):
+        problems.append("filter must name a known outcome and project")
+    else:
+        want = [c["id"] for c in data["cases"] if in_filter(c, flt)]
+        if shown != want:
+            problems.append("shown_ids does not match the filter it records")
     tally = exp.get("project_tally")
-    if not isinstance(tally, dict) or projects.get(tally.get("project")) != tally:
-        problems.append("project_tally differs from data.json")
+    selected_project = selected.get("project") if isinstance(selected, dict) else None
+    if not isinstance(selected_project, str) or projects.get(selected_project) != tally:
+        problems.append("project_tally differs from the selected theorem's project")
 
     for p in problems:
         print("FAIL", p)
