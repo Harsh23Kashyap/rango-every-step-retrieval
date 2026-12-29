@@ -309,7 +309,13 @@ async function render(data: StudyData): Promise<void> {
   const sheet = new Sheet({ data, host: $("#app-sheet"), interactive: true, onSelect });
   await yieldToMain();
   toolsChart($("#tools-chart"), data);
-  lengthChart($("#length-chart"), data, (id) => { select(id, false); $("#case").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" }); });
+  lengthChart($("#length-chart"), data, (id) => {
+    select(id, false);
+    const heading = $("#case-h");
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    $("#case").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+  });
   projectChart($("#project-chart"), data);
   table2Chart($("#table2-chart"), data);
   forestPlot($("#forest"), data);

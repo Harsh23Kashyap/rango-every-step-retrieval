@@ -161,12 +161,15 @@ export function lengthChart(host: HTMLElement, data: StudyData, onPick: (id: str
       line.append(el("span", "ledger__label", `${glabel}, ${these.length}`));
       const cells = el("span", "ledger__cells");
       for (const c of these) {
-        const s = el("span", "cell");
+        const s = el("button", "cell");
+        s.type = "button";
+        s.tabIndex = -1;
         s.dataset.o = c.outcome;
         s.dataset.id = c.id;
         if (cell === "one-step") s.dataset.cell = "one-step";
-        s.innerHTML = '<span class="cell__l"></span><span class="cell__r"></span>';
+        s.innerHTML = '<span class="cell__l" aria-hidden="true"></span><span class="cell__r" aria-hidden="true"></span>';
         s.title = `${names.get(c.project) ?? c.project} ${c.path}, line ${c.line}: winning proof of ${plural(winner(c).sentences ?? 0, "sentence")}`;
+        s.setAttribute("aria-label", `Open theorem ${c.id}: ${s.title}. ${label}.`);
         cells.append(s);
       }
       line.append(cells);
@@ -175,14 +178,33 @@ export function lengthChart(host: HTMLElement, data: StudyData, onPick: (id: str
     said.push(`${label}, ${wins.length} wins: ${parts.join(", ")}`);
     box.append(run);
   }
-  box.setAttribute("role", "img");
+  box.setAttribute("role", "group");
   box.setAttribute("aria-label", `The discordant theorems by the length of the winning proof. ${said.join(". ")}.`);
+  const buttons = Array.from(box.querySelectorAll<HTMLButtonElement>("button[data-id]"));
+  const setTabStop = (button: HTMLButtonElement): void => {
+    buttons.forEach((entry) => { entry.tabIndex = entry === button ? 0 : -1; });
+  };
+  if (buttons[0]) setTabStop(buttons[0]);
+  buttons.forEach((button) => button.addEventListener("focus", () => setTabStop(button)));
+  box.addEventListener("keydown", (e) => {
+    const button = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-id]");
+    if (!button) return;
+    const index = buttons.indexOf(button);
+    let next: number;
+    if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = buttons.length - 1;
+    else if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (index + 1) % buttons.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (index - 1 + buttons.length) % buttons.length;
+    else return;
+    e.preventDefault();
+    buttons[next].focus();
+  });
   box.addEventListener("click", (e) => {
     const id = (e.target as HTMLElement).closest<HTMLElement>(".cell")?.dataset.id;
     if (id) onPick(id);
   });
   host.replaceChildren(box, el("p", "provenance",
-    "One cell per theorem from the released files; the dot marks a one-sentence win. Select a cell to open its case. Claims C22 and C23."));
+    "One cell per theorem; the dot marks a one-sentence win. Use Tab to enter the chart and arrow keys to choose a theorem. Enter or Space opens its case. Claims C22 and C23."));
 }
 
 // Phone hero figure: the 61 discordant theorems as one strip of cells (every-step-only wins, then first-step-only wins;

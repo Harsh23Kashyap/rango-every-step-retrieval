@@ -11,3 +11,7 @@ No same-checkpoint proof-search rerun, Coq toolchain build, or new inference was
 ## Website copy and interaction review
 
 Shortened the loading message, headings and comparison description without changing the reported results. The first-step-only outcome filter now reads “First-step-only wins.” Enabling reduced motion during a replay stops playback and shows the complete tally. The canonical and social URLs point to the deployed site. Saved data, claims, styles and scientific source files are unchanged. Browser checks cover theorem selection, filters, keyboard navigation, downloads and replay at desktop and phone widths; they are not a complete accessibility or performance audit.
+
+## Proof-length chart keyboard access
+
+The 61 discordant theorem cells are native buttons with descriptive names. Tab enters the chart; arrow keys, Home and End move between theorems; Enter or Space opens a case and moves focus to its heading. The chart retains its original data, grouping and appearance. Local checks cover all 61 chart selections, 500 main-sheet selections, filters, replay, theme persistence and 24 checked case downloads. This is a focused interaction repair, not a full spoken screen-reader certification.
