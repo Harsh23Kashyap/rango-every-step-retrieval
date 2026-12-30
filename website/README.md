@@ -16,3 +16,7 @@ python3 tools/check_export.py <downloaded case file>
 Deployment variables: `SITE_BASE` (the path the host serves under, default `./`) and `SITE_URL` (the public address for the canonical link and og:image; default `https://rango-every-step-retrieval.pages.dev/`, the intended Cloudflare Pages project). Rebuild with `SITE_URL` set if the host gives another address. The page carries `noindex` until it is published, and the build writes no sitemap.
 
 Design contract: `UI-SPEC.md`. Reviews: `TASTE_REVIEW.md`, `UNSLOP_REVIEW.md`. Third-party parts: `../THIRD_PARTY_NOTICES.md`.
+
+## Public viewer build
+
+See [PUBLIC_BUILD.md](PUBLIC_BUILD.md) for the saved-viewer build and the separate research regeneration commands.
