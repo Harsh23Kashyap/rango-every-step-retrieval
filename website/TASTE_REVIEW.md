@@ -31,7 +31,7 @@ The dealt palette (stone-blueprint) and type pairing (IBM Plex) were not used: t
 | no-visual | #reproduction | The re-scoring result is a match table (Tables II to VIII exact, validator 341 of 341, clean rerun); a chart of identical paper and replay bars would add a picture without information. |
 | no-visual | #paper at 1440 | The section's visual is the Table II bar chart (three bars, claim C16); the checker counts it under the share it wants. |
 | no-visual, hero-fold | #top at 390 | The first screen must hold the question, the finding with its denominator, the control, one saved case and one action. On a phone those exceed one screen, so the hero sheet moves to the application section instead of pushing them further down. |
-| copy-footer-signoff (WARN) | footer | "Built by Harsh Kashyap with Claude Code assistance." is a required footer line. |
+| copy-footer-signoff (WARN) | footer | the former development credit was required by the historical standard and has been omitted from this release. |
 | tap-size (WARN) | the application sheet's cells | 500 theorem cells at 24px with 4px gaps; the sheet is one tab stop with arrow keys, and the case panel and filters are the 44px targets. |
 
 ## Screenshots read

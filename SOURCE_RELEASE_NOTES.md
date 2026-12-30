@@ -19,3 +19,7 @@ The 61 discordant theorem cells are native buttons with descriptive names. Tab e
 ## Case-file consistency checks
 
 The download checker now requires the selected theorem's own project tally, the case export's claim list and the saved source and scoring descriptions. Malformed filters and theorem identifiers produce explained validation failures. Previously a valid tally from another project or an unrelated known claim could pass; malformed filters could cause a traceback. Checks covered 73 valid cases across all 12 projects and six filters, plus 19 malformed or inconsistent files. The website's saved data and research results are unchanged.
+
+## Publication copy
+
+The historical footer-credit wording was omitted from the public review note. The original manifest remains a historical record. RELEASE_FILES.sha256 inventories this publication copy.
